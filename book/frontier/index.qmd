@@ -48,5 +48,29 @@ are instances *inside* these concepts, and migrate to their topic chapters as th
 
 ## Intake queue
 
-> Dated entries below, newest first — one-line claim, why it matters, the concept it lands
-> under, and target topic. *(Empty — populated during the continuous literature scan.)*
+Entries are dated, newest first. Each carries the same five fields, so the queue stays
+scannable and every item already knows where it will eventually live.
+
+| Field | What it holds |
+|---|---|
+| **Date** | When the item entered the queue (not the paper's publication date) |
+| **Claim** | One line. What the work asserts, not what it is about |
+| **Why it matters** | The position in the book it confirms, complicates, or overturns |
+| **Concept** | Which of the four cross-cutting concepts it lands under |
+| **Target** | The Part II chapter it migrates into on maturation |
+
+*(Empty. Populated during the continuous literature scan.)*
+
+### Migration rule
+
+An entry leaves the queue and joins a Part II chapter's chronological timeline when either
+condition holds:
+
+- **Superseded** — a newer approach subsumes it, so its value is now historical and belongs in
+  the timeline rather than the frontier.
+- **Matured** — the result has been replicated, adopted, or absorbed into practice, and is no
+  longer contested enough to sit on the leading edge.
+
+On migration: fold the entry into the target chapter, bump that chapter's `last-reviewed`, and
+delete the queue row. An entry that fits no concept is a signal the taxonomy is short a
+concept; flag it rather than forcing the fit.
