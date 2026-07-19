@@ -97,6 +97,34 @@ being tenable.
 | **Industry practice** | Responsible-AI GRC & red teaming — eval suites, toxicity filtering, compliance benchmarking, compute rate-limiting | AI-native DevSecOps (LLMOps) — runtime I/O firewalls, static model-file scanning, sandboxed execution |
 | **Reference standards** | NIST AI RMF [@nist2023airmf]; ISO/IEC 42001 [@iso42001]; EU AI Act [@euaiact2024]; frontier safety frameworks (RSP, Preparedness, FSF); model/system cards | OWASP Top 10 for LLMs/Agents [@owasp2025llm]; MITRE ATLAS [@mitreatlas]; Google SAIF [@googlesaif] |
 
+### The practitioner-facing parallel
+
+The safety/security split has an operational mirror in how agentic systems are actually
+built: **guardrails** shape what the model *says*; **governance and permissions** bound what
+the agent is *allowed to do*.
+
+| | Guardrails | Governance / permissions |
+|---|---|---|
+| **Shapes** | what the model says or proposes | what the agent is authorized to do |
+| **Mechanism** | behavioral, probabilistic, in-band (model-side) | structural, deterministic, out-of-band (system-side) |
+| **Stance** | make it want the right thing | assume it may be wrong; bound its authority |
+| **Maps to** | Safety | Security |
+| **Book layer** | L1–L3 in [Robustness & Security](../topics/robustness-security.qmd) | L4–L5 in [Robustness & Security](../topics/robustness-security.qmd) |
+
+This is the same split as [alignment](../topics/alignment.qmd) versus
+[AI control](../topics/monitoring-oversight.qmd), one level down at the systems layer. It also
+tracks where the field is converging: guardrails (in-band) are evadable by construction,
+which is why out-of-band, capability-based enforcement is emerging as the practitioner term
+for governance and permissions here.
+
+::: {.callout-caution title="A naming trap"}
+"AI Safety" means different things in different rooms. In the alignment/control research
+community, and in this book, it refers to whether a system pursues the *intended* goal. In
+much of industry, "AI safety" instead means content moderation and responsible-AI
+compliance, which this book treats as one slice of **governance**, not the safety track
+itself. Keep the alignment-community sense in mind when reading "safety" here.
+:::
+
 ## Formalization: objectives and threat model
 
 ### Alignment as an optimization problem
