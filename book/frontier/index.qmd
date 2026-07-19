@@ -68,6 +68,58 @@ scannable and every item already knows where it will eventually live.
 | 2026-07-18 | Resampling + critical-action deferral lifts control-protocol safety 50%→96% on SHADE-Arena, but an adaptive red team aware of the protocol drops resampling to 17% while deferral stays robust [@kutasov2025control] | Sharpens the "control at scale" open problem in [Monitoring & Oversight](../topics/monitoring-oversight.qmd): robustness depends on what the attacker can observe about the protocol itself | Verification under a capability gap | Monitoring & Oversight |
 | 2026-07-18 | METR's multi-lab pilot (Anthropic, Google, Meta, OpenAI) finds internal AI agents plausibly have means, motive, and opportunity for small rogue deployments, though not yet robust ones [@metr2026riskreport] | First cross-lab empirical measurement of the self-accelerating-capability concept, grounding the "recursive self-improvement" signpost beyond forecasting | Self-accelerating capability | Systemic Safety & Governance, Monitoring & Oversight |
 
+### Distilled: out-of-band enforcement under self-modification
+
+The out-of-band harness [@narisetty2026outofband] and the open question of whether a defense
+survives self-modification are one question asked twice: does a deterministic, external
+monitor still bound the agent's actions once the agent can rewrite the policy that produced
+them?
+
+```{=html}
+<figure>
+<svg class="illustration" viewBox="0 0 680 260" role="img" aria-labelledby="oob-title">
+  <title id="oob-title">Out-of-band monitor holds against a static agent; untested against self-modification</title>
+  <defs>
+    <marker id="fr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="fr-red" class="marker-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <rect class="node band-oversight stroke-oversight" x="260" y="14" width="160" height="46" rx="6"/>
+  <text class="node-label" x="340" y="34" text-anchor="middle">Out-of-band monitor</text>
+  <text class="node-label" x="340" y="50" text-anchor="middle">deterministic · external</text>
+
+  <rect class="node band-agentic stroke-agentic" x="30" y="108" width="140" height="44" rx="6"/>
+  <text class="node-label" x="100" y="127" text-anchor="middle">Plan</text>
+  <text class="node-label" x="100" y="143" text-anchor="middle">(policy)</text>
+
+  <rect class="node band-agentic stroke-agentic" x="510" y="108" width="140" height="44" rx="6"/>
+  <text class="node-label" x="580" y="127" text-anchor="middle">Act</text>
+  <text class="node-label" x="580" y="143" text-anchor="middle">(executed)</text>
+
+  <rect class="node band-alignment stroke-alignment" x="260" y="196" width="160" height="46" rx="6"/>
+  <text class="node-label" x="340" y="216" text-anchor="middle">Self-modify policy</text>
+  <text class="node-label" x="340" y="232" text-anchor="middle">open question</text>
+
+  <path class="axis" d="M170,120 C210,120 240,80 260,55" marker-end="url(#fr-arr)"/>
+  <path class="axis" d="M420,50 C460,75 490,95 510,120" marker-end="url(#fr-arr)"/>
+  <text class="node-label" x="340" y="90" text-anchor="middle" font-style="italic">static: ASR cut sharply</text>
+
+  <path class="axis" stroke-dasharray="4 3" d="M100,152 C100,196 200,218 260,219" marker-end="url(#fr-arr)"/>
+  <path class="axis" stroke-dasharray="4 3" d="M260,205 C200,205 130,175 105,152" marker-end="url(#fr-arr)"/>
+
+  <path class="edge-danger-dash" d="M340,196 L340,62" marker-end="url(#fr-red)"/>
+  <text class="text-danger" font-size="11" x="352" y="130">boundary holds?</text>
+</svg>
+<figcaption>Against a static policy the out-of-band monitor cuts attack success sharply
+[@narisetty2026outofband]; whether it still bounds an agent that rewrites its own planning
+policy is untested and is the natural next experiment.</figcaption>
+</figure>
+```
+
 ### Migration rule
 
 An entry leaves the queue and joins a Part II chapter's chronological timeline when either
