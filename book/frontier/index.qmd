@@ -59,7 +59,14 @@ scannable and every item already knows where it will eventually live.
 | **Concept** | Which of the four cross-cutting concepts it lands under |
 | **Target** | The Part II chapter it migrates into on maturation |
 
-*(Empty. Populated during the continuous literature scan.)*
+| Date | Claim | Why it matters | Concept | Target |
+|---|---|---|---|---|
+| 2026-07-18 | Adaptive attacks beat 18 SOTA agentic-injection defenses; most give <50% mitigation [@maloyan2026injection] | Hardens the §7.3 claim in [Agentic Safety × Security](../topics/agentic-safety-security.qmd) that no current system achieves a defended deployment | Compounding agentic attack surface | Agentic Safety × Security |
+| 2026-07-18 | Independent adaptive-attack test of out-of-band, deterministic enforcement (CaMeL/FIDES/Progent-style) cuts attack success sharply on AgentDojo, though only shown on one weaker model with a narrow attack set so far [@narisetty2026outofband] | First adaptive (not just static) evidence for the data/control separation principle in [Agentic Safety × Security §3.3](../topics/agentic-safety-security.qmd); candidate toolkit baseline | Compounding agentic attack surface | Agentic Safety × Security, Robustness & Security |
+| 2026-07-18 | Large-scale scan of 12,230 MCP tools across 1,360 servers finds MCP lacks context-tool isolation and least-privilege enforcement [@zhao2025parasites] | New, concrete breach class not yet in the book; the injection entry points figure in Ch. 13 should eventually name MCP explicitly | Compounding agentic attack surface | Agentic Safety × Security |
+| 2026-07-18 | SHADE-Arena: no model exceeds 30% sabotage success, but the best monitor needs >20% false positives for adequate detection, and human reviewers do worse than AI monitors [@anthropic2025shadearena] | Empirical anchor for the deceptive-alignment / behavioral-monitor-evasion open problems in [Monitoring & Oversight](../topics/monitoring-oversight.qmd) and [Alignment](../topics/alignment.qmd) | Oversight that holds under adversarial pressure | Monitoring & Oversight |
+| 2026-07-18 | Resampling + critical-action deferral lifts control-protocol safety 50%→96% on SHADE-Arena, but an adaptive red team aware of the protocol drops resampling to 17% while deferral stays robust [@kutasov2025control] | Sharpens the "control at scale" open problem in [Monitoring & Oversight](../topics/monitoring-oversight.qmd): robustness depends on what the attacker can observe about the protocol itself | Verification under a capability gap | Monitoring & Oversight |
+| 2026-07-18 | METR's multi-lab pilot (Anthropic, Google, Meta, OpenAI) finds internal AI agents plausibly have means, motive, and opportunity for small rogue deployments, though not yet robust ones [@metr2026riskreport] | First cross-lab empirical measurement of the self-accelerating-capability concept, grounding the "recursive self-improvement" signpost beyond forecasting | Self-accelerating capability | Systemic Safety & Governance, Monitoring & Oversight |
 
 ### Migration rule
 

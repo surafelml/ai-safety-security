@@ -385,3 +385,55 @@
   year      = {2023},
   note      = {arXiv:2306.03068; game-theoretic LLM coordination experiments}
 }
+
+% ── Frontier intake, seeded 2026-07-18 ──────────────────────────────────────
+
+@article{maloyan2026injection,
+  title   = {Prompt Injection Attacks on Agentic Coding Assistants: A Systematic Analysis of Vulnerabilities in Skills, Tools, and Protocol Ecosystems},
+  author  = {Maloyan, Narek and Namiot, Dmitry},
+  journal = {arXiv preprint arXiv:2601.17548},
+  year    = {2026},
+  note    = {SoK over 78 studies, 42 attack techniques, 18 defenses; adaptive attacks exceed 85\% success, most defenses under 50\% mitigation}
+}
+
+@article{narisetty2026outofband,
+  title   = {Adaptive Evaluation of Out-of-Band Defenses Against Prompt Injection in {LLM} Agents},
+  author  = {Narisetty, Praneeth and Kore, Shiva Nagendra Babu and Kattamanchi, Uday Kumar Reddy and Kumarapu, Jayaram},
+  journal = {arXiv preprint arXiv:2606.26479},
+  year    = {2026},
+  note    = {Independent adaptive-attack test of CaMeL/FIDES/Progent-style deterministic enforcement on AgentDojo; Progent 25.8\%->4.2\% ASR, single weaker model, limited scope}
+}
+
+@article{zhao2025parasites,
+  title   = {Parasites in the Toolchain: A Large-Scale Analysis of Attacks on the {MCP} Ecosystem},
+  author  = {Zhao, Shuli and Hou, Qinsheng and Zhan, Zihan and Wang, Yanhao and Xie, Yuchong
+             and Guo, Yu and Chen, Libo and Li, Shenghong and Xue, Zhi},
+  journal = {arXiv preprint arXiv:2509.06572},
+  year    = {2025},
+  note    = {12,230 tools across 1,360 MCP servers; MCP lacks context-tool isolation and least-privilege enforcement}
+}
+
+@misc{anthropic2025shadearena,
+  title        = {{SHADE-Arena}: Evaluating Sabotage and Monitoring in {LLM} Agents},
+  author       = {{Anthropic} and {Redwood Research} and {Scale AI}},
+  year         = {2025},
+  howpublished = {\url{https://www.anthropic.com/research/shade-arena-sabotage-monitoring}},
+  note         = {No model exceeded 30\% sabotage success; best monitor needs >20\% false-positive rate for adequate detection; human reviewers underperformed AI monitors}
+}
+
+@article{kutasov2025control,
+  title   = {Evaluating Control Protocols for Untrusted {AI} Agents},
+  author  = {Kutasov, Jon and Loughridge, Chloe and Sun, Yuqi and Sleight, Henry
+             and Shlegeris, Buck and Tracy, Tyler and Benton, Joe},
+  journal = {arXiv preprint arXiv:2511.02997},
+  year    = {2025},
+  note    = {Resampling + critical-action deferral raises SHADE-Arena safety 50\%->96\%; adaptive red team aware of protocol drops resampling to 17\%, deferral stays robust}
+}
+
+@misc{metr2026riskreport,
+  title        = {Frontier Risk Report (February to March 2026)},
+  author       = {{METR}},
+  year         = {2026},
+  howpublished = {\url{https://metr.org/blog/2026-05-19-frontier-risk-report/}},
+  note         = {Pilot with Anthropic, Google, Meta, OpenAI; internal agents plausibly had means/motive/opportunity for small rogue deployments, not robust ones}
+}
