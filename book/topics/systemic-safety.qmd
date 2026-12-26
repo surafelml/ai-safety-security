@@ -2,7 +2,7 @@
 title: "Systemic Safety & Governance"
 description: "Society-scale risk and the governance layer around deployed AI — catastrophic risk, frontier safety frameworks, standards and regulation, disclosure, and ecosystem governance."
 created: 2026-05-26
-last-reviewed: 2026-06-20
+last-reviewed: 2026-12-25
 maturity: topic
 ---
 

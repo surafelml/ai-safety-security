@@ -183,8 +183,9 @@ review, so verify against primary sources before relying on them. Tracked in
   *[Updated 2026: EO 14110 was rescinded in Jan 2025; US posture shifted toward the
   NIST/CAISI (Center for AI Standards and Innovation) standards track.]*
 - **NIST AI RMF** (+ Generative AI Profile, AI 600-1) — managing AI risk across the lifecycle.
-- **Frontier safety frameworks** — lab-side: Anthropic Responsible Scaling Policy, OpenAI
-  Preparedness Framework, DeepMind Frontier Safety Framework.
+- **Frontier safety frameworks** — lab-side: Anthropic Responsible Scaling Policy
+  [@anthropicrsp2026], OpenAI Preparedness Framework, DeepMind Frontier Safety Framework
+  [@deepmindfsf2026].
 - **Corporate Governance** — internal safety reviews, model/system cards, pre-submission gates.
 
 ### Practices for Practitioners
