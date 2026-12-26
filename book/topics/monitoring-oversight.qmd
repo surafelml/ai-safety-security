@@ -99,6 +99,14 @@ diverges from its actual computation defeats it without tripping a single rule
 [interpretability](interpretability.qmd).
 :::
 
+## Chain-of-Thought Monitoring {#sec-cot-monitoring}
+
+::: {.callout-warning title="PENDING — author draft"}
+Monitoring the reasoning trace, not just the output: what it catches, why it is fragile (optimization pressure induces obfuscation; traces can be unfaithful), and the 2026 controllability evidence (tracker ACA-14).
+
+Sources ready: [@baker2025monitoring; @korbak2025cot; @turpin2023unfaithful]
+:::
+
 ## Scalable Oversight
 
 When the agent's task exceeds human judgment, the monitor cannot be a human. **Scalable
