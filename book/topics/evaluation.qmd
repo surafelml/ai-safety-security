@@ -15,6 +15,10 @@ maturity: topic
 - Benchmark tables live in the [catalog](../supplement/benchmarks.qmd); this chapter is the framework.
 :::
 
+::: {.callout-note title="You should be able to"}
+PENDING — author draft: 3–5 learning objectives for this chapter.
+:::
+
 Evaluation determines what deployed AI systems can and cannot do — including what they
 can and cannot be *made* to do. It is not a single methodology but a research discipline
 that has passed through distinct generations, each revealing blind spots in the generation
@@ -278,6 +282,10 @@ trajectory-level safety cannot be reduced to per-step output classification. Gen
 not whether the model behaves safely, but whether it has acquired capabilities that are
 dangerous regardless of intent.
 
+::: {.callout-warning title="PENDING — author draft"}
+Route-B update (tracker ACA-06): the 2026 agent-safety-benchmark wave — model-level alignment does not transfer to agent-level safety, and benchmark choice yields contradictory verdicts.
+:::
+
 ## Generation 5 — Dangerous-Capability Evaluations (2024–present)
 
 The question shifts from "can the model do X usefully?" to "can the model do X
@@ -309,6 +317,14 @@ that appear harmful to a human reviewer but contain subtle inaccuracies that red
 actual harm. This defeats output-based monitors entirely — the model behaves differently
 under evaluation than under deployment. Activation-pattern analysis detected the
 deception where text-based monitors could not.
+
+### Capability trend: time horizons {#sec-time-horizons}
+
+::: {.callout-warning title="PENDING — author draft"}
+METR's task-length metric as the field's headline capability-trend measure, and why a doubling time matters for threshold triggers.
+
+Sources ready: [@kwa2025horizons]
+:::
 
 ## Frontier Safety Frameworks and Threshold Triggers
 
@@ -427,3 +443,9 @@ rather than properties of any component — is an open problem.
 | **Autonomous R&D evaluation** | RE-Bench [@wijk2024rebench] is a starting point; the self-improvement regime (where the agent improves the evaluation itself) has no established benchmark |
 
 The deeper problem: the model under evaluation and the models used to evaluate it are trained on overlapping data. Capability improvements that make a model better at tasks also make it better at evading evaluation — the benchmark and the subject improve together.
+
+## Check yourself {.unnumbered}
+
+::: {.callout-warning title="PENDING — author draft"}
+3–5 self-check questions, answerable from this chapter alone.
+:::

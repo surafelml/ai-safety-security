@@ -13,6 +13,10 @@ maturity: topic
 - For agents, the payoff is a monitor grounded in **mechanism rather than stated reasoning**.
 :::
 
+::: {.callout-note title="You should be able to"}
+PENDING — author draft: 3–5 learning objectives for this chapter.
+:::
+
 [Alignment](alignment.qmd) leaves an unobserved variable: the goal the model actually
 internalized. Interpretability is the attempt to *read* that variable — to recover
 mechanism from weights and activations rather than infer it from behavior. It is the only
@@ -245,3 +249,9 @@ Interpretability is the pillar the others depend on but cannot yet rely on: it i
 [monitoring](monitoring-oversight.qmd) would ground itself in mechanism rather than
 behavior, and how [evaluation](evaluation.qmd) would close the gap between what a model
 says under test and what it would do in deployment.
+
+## Check yourself {.unnumbered}
+
+::: {.callout-warning title="PENDING — author draft"}
+3–5 self-check questions, answerable from this chapter alone.
+:::

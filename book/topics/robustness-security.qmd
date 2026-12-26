@@ -14,6 +14,10 @@ jupyter: python3
 - Defense is a **five-layer stack** (L1–L5). Only **L4 architectural isolation** is structural; the rest are probabilistic.
 :::
 
+::: {.callout-note title="You should be able to"}
+PENDING — author draft: 3–5 learning objectives for this chapter.
+:::
+
 Where the [foundation](../foundations/security-foundations.qmd) established the
 two-track taxonomy and the dissolved code/data boundary, this chapter goes inside the
 threat: specific attack classes, their mechanics, and the defenses that contain them.
@@ -506,3 +510,9 @@ The field consensus: defense-in-depth raises the cost of successful attack witho
 eliminating it. The research agenda — representation-level controls, attribution graphs,
 AI control, safety cases — is the systematic attempt to close the gaps the current stack
 leaves open.
+
+## Check yourself {.unnumbered}
+
+::: {.callout-warning title="PENDING — author draft"}
+3–5 self-check questions, answerable from this chapter alone.
+:::

@@ -8,6 +8,9 @@ number-sections: false
 *Published May 27, 2026 (updated: June 21, 2026)*
 
 ::: {.callout-tip title="Update log"}
+- **2026-12-26** — Citation and accuracy pass across Parts I–II (14 landmark sources added,
+  debate re-attributed); frontier additions (UK AISI incident, EU AI Act enforcement,
+  International AI Safety Report 2026); teaching-layer and frontier-structure skeleton.
 - **2026-06-21** — Part II (Topics) complete: Alignment, Interpretability, Monitoring &
   Oversight, Evaluation, Systemic Safety, and Agentic Safety × Security, each with core
   formalizations and illustrations. Benchmark catalog and tooling moved to a Supplement.
@@ -40,6 +43,21 @@ The book is organized **by topic (primary axis), chronologically within each top
 - **Part III — Frontier:** rolling intake of the last ~12 months. When a frontier item
   is superseded or matures, it migrates into its topic chapter — this is what makes the
   book continuously evolving.
+- **Part IV — Supplementary:** reference material — technical notes, benchmark catalog,
+  tooling, and glossary — to consult on demand rather than read in order.
+
+### Reading paths
+
+| Reader | Suggested route |
+|---|---|
+| Newcomer | PENDING |
+| Practitioner | PENDING |
+| Researcher | PENDING |
+| Instructor | PENDING |
+
+::: {.callout-warning title="PENDING — author draft"}
+Reading-paths table: the chapter route for each reader, plus one line on what each path skips and why.
+:::
 
 ## The field at a glance
 

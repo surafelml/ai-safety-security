@@ -13,6 +13,10 @@ maturity: foundations
 - Everything deployed today (RLHF, CAI, guardrails, red-teaming) is **partial**; the open problems are what motivate the rest of the book.
 :::
 
+::: {.callout-note title="You should be able to"}
+PENDING — author draft: 3–5 learning objectives for this chapter.
+:::
+
 The panoramic map of the field — read once to orient; topic chapters deepen each thread chronologically.
 
 - **Core areas** — five pillars and how they interlock.
@@ -198,3 +202,9 @@ review, so verify against primary sources before relying on them. Tracked in
 3. **Audit Trail** — log decisions, guardrail triggers, human interventions.
 4. **Transparency** — document assumptions, limitations, regulatory constraints.
 5. **Continuous Monitoring** — track safety metrics post-deployment; escalate anomalies.
+
+## Check yourself {.unnumbered}
+
+::: {.callout-warning title="PENDING — author draft"}
+3–5 self-check questions, answerable from this chapter alone.
+:::

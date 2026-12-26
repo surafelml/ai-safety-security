@@ -13,6 +13,10 @@ maturity: topic
 - **Safety cases** make the argument auditable, and expire when their assumptions drift.
 :::
 
+::: {.callout-note title="You should be able to"}
+PENDING — author draft: 3–5 learning objectives for this chapter.
+:::
+
 The four preceding pillars work at the level of a model or an agent.
 Systemic safety is the fifth: risk that is *not* contained in any single system — harm
 that emerges from deployment at scale, from interaction with society, and from the
@@ -198,3 +202,9 @@ decides whether an [aligned](alignment.qmd), [secure](robustness-security.qmd),
 [interpretable](interpretability.qmd), [monitored](monitoring-oversight.qmd) system is
 actually allowed to act — and the layer that must absorb the harms no single system was
 built to prevent.
+
+## Check yourself {.unnumbered}
+
+::: {.callout-warning title="PENDING — author draft"}
+3–5 self-check questions, answerable from this chapter alone.
+:::

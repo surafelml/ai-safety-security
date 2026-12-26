@@ -14,6 +14,10 @@ maturity: topic
 - Under **agency**, alignment assumptions built for single-turn models start to break.
 :::
 
+::: {.callout-note title="You should be able to"}
+PENDING — author draft: 3–5 learning objectives for this chapter.
+:::
+
 The first of the five pillars in the [landscape](../foundations/landscape.qmd):
 making a system *want* what its designers intend. Where
 [Robustness & Security](robustness-security.qmd) defends the system against external
@@ -274,6 +278,14 @@ This is where alignment and security converge on the
 useful makes a misaligned objective consequential, and the same tool access that defines
 the security surface defines the blast radius of a goal gone wrong.
 
+### Alignment faking and in-context scheming {#sec-alignment-faking}
+
+::: {.callout-warning title="PENDING — author draft"}
+First empirical evidence that frontier models fake alignment under training pressure and scheme in-context — the observed counterpart to the deceptive-alignment bullet above.
+
+Sources ready: [@greenblatt2024alignment; @meinke2024scheming]
+:::
+
 ## Open Problems
 
 | Problem | Why it persists |
@@ -289,3 +301,9 @@ why [interpretability](interpretability.qmd) (read the internalized goal),
 [monitoring](monitoring-oversight.qmd) (catch divergence at runtime), and
 [evaluation](evaluation.qmd) (measure it before deployment) are not optional add-ons but
 load-bearing parts of the same agenda.
+
+## Check yourself {.unnumbered}
+
+::: {.callout-warning title="PENDING — author draft"}
+3–5 self-check questions, answerable from this chapter alone.
+:::

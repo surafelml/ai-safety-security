@@ -14,6 +14,10 @@ maturity: topic
 - Monitoring without the power to intervene is only **logging**.
 :::
 
+::: {.callout-note title="You should be able to"}
+PENDING — author draft: 3–5 learning objectives for this chapter.
+:::
+
 [Alignment](alignment.qmd) shapes the objective before deployment;
 [interpretability](interpretability.qmd) reads mechanism. Monitoring is the *runtime* line
 of defense — the assumption that the first two are imperfect, and that a deployed agent
@@ -93,6 +97,14 @@ diverges from its actual computation defeats it without tripping a single rule
 [@panfilov2025strategic]. This is why robust monitoring increasingly means reading
 *activations* instead of outputs, and why the frontier here runs straight into
 [interpretability](interpretability.qmd).
+:::
+
+## Chain-of-Thought Monitoring {#sec-cot-monitoring}
+
+::: {.callout-warning title="PENDING — author draft"}
+Monitoring the reasoning trace, not just the output: what it catches, why it is fragile (optimization pressure induces obfuscation; traces can be unfaithful), and the 2026 controllability evidence (tracker ACA-14).
+
+Sources ready: [@baker2025monitoring; @korbak2025cot; @turpin2023unfaithful]
 :::
 
 ## Scalable Oversight
@@ -181,6 +193,10 @@ restricting the untrusted model's high-stakes actions, escalating suspicious cas
 human review — give safety guarantees that *do not depend on the model being aligned*,
 making control the natural complement to alignment rather than a substitute.
 
+::: {.callout-warning title="PENDING — author draft"}
+Migration due under the 12-month rule: fold the SHADE-Arena frontier entry [@anthropic2025shadearena] into this section, then delete its row from the frontier queue.
+:::
+
 ## Intervention Architectures
 
 Monitoring without the power to act is only logging. The control surface:
@@ -213,3 +229,9 @@ the limit, must hold against a model actively working to defeat it. That is why 
 runs straight into [interpretability](interpretability.qmd) (monitor mechanism, not
 behavior) and [agentic safety × security](agentic-safety-security.qmd) (oversee the
 composed system, not just its parts).
+
+## Check yourself {.unnumbered}
+
+::: {.callout-warning title="PENDING — author draft"}
+3–5 self-check questions, answerable from this chapter alone.
+:::
