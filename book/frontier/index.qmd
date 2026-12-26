@@ -115,7 +115,7 @@ them?
   <text class="text-danger" font-size="11" x="352" y="130">boundary holds?</text>
 </svg>
 <figcaption>Against a static policy the out-of-band monitor cuts attack success sharply
-[@narisetty2026outofband]; whether it still bounds an agent that rewrites its own planning
+(Narisetty et al., 2026); whether it still bounds an agent that rewrites its own planning
 policy is untested and is the natural next experiment.</figcaption>
 </figure>
 ```
