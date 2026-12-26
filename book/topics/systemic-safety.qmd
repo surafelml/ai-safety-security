@@ -106,8 +106,9 @@ governance, not engineering, is the operative instrument.
 ## Frontier Safety Frameworks
 
 The lab-side response: voluntary commitments tying deployment to *capability thresholds*.
-Anthropic's Responsible Scaling Policy, OpenAI's Preparedness Framework, and DeepMind's
-Frontier Safety Framework share a structure — define dangerous-capability levels (CBRN,
+Anthropic's Responsible Scaling Policy (RSP) [@anthropicrsp2026], OpenAI's Preparedness
+Framework, and DeepMind's Frontier Safety Framework (FSF) [@deepmindfsf2026] share a
+structure — define dangerous-capability levels (CBRN,
 cyber, autonomy), commit to evaluations that detect when a model crosses one, and gate
 deployment on safeguards matched to that level. The [evaluation](evaluation.qmd) chapter
 covers the measurement side; here the point is governance: thresholds turn an open-ended
