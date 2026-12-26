@@ -26,8 +26,8 @@ book:
         - topics/robustness-security.qmd
         - topics/interpretability.qmd
         - topics/monitoring-oversight.qmd
-        - topics/systemic-safety.qmd
         - topics/evaluation.qmd
+        - topics/systemic-safety.qmd
         - topics/agentic-safety-security.qmd
     - part: "III — Frontier"
       chapters:
