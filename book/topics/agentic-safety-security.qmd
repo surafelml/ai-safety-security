@@ -2,7 +2,7 @@
 title: "Agentic Safety × Security"
 description: "The flagship synthesis: how safety and security failures compound in autonomous, tool-using agents — attack surface, guardrail architectures, multi-agent trust, and the combined threat model."
 created: 2026-04-26
-last-reviewed: 2026-06-18
+last-reviewed: 2026-12-26
 maturity: topic
 jupyter: python3
 ---
@@ -29,7 +29,7 @@ any of its components in isolation.** A correct model, a correct tool, and a cor
 retrieval pipeline can compose into an unsafe agent. The threat is not in the parts —
 it is in the connections.
 
-## 1. The Agentic Attack Surface
+## The Agentic Attack Surface {#sec-ass-attack-surface}
 
 A deployed agent is not a single model — it is a loop that connects a model to memory,
 tools, other agents, and an environment. Each connection is a capability *and* an attack
@@ -121,13 +121,13 @@ The [dissolved code/data boundary](../foundations/security-foundations.qmd) is t
 cause in all six rows: the same channel that carries legitimate content can carry an
 instruction.
 
-## 2. Single-Agent Risk: When the Loop Is the Threat Surface
+## Single-Agent Risk: When the Loop Is the Threat Surface {#sec-ass-single-agent}
 
 Static safety benchmarks miss agentic failures because they evaluate a model
 *at a single turn*. Agentic failures are *trajectory properties* — they emerge across
 steps, not at any individual step.
 
-### 2.1 Accumulated context poisoning
+### Accumulated context poisoning
 
 An agent's planning context at step $t$ is a concatenation of everything it has perceived,
 decided, and observed so far:
@@ -146,7 +146,7 @@ This is structurally different from single-turn injection: the attacker does not
 model to comply *now* — they need it to comply later, after the injected content has been
 incorporated into the agent's working state.
 
-### 2.2 Tool-use privilege escalation
+### Tool-use privilege escalation
 
 The danger of tools is not that they exist — it is the *step sequence* they enable:
 
@@ -188,7 +188,7 @@ An injection arriving at `search_web()` — the second step — can steer the ou
 agent escalates its own privileges by chaining tools; the attacker only needed to control
 one step.
 
-### 2.3 Irreversibility
+### Irreversibility
 
 Many agent actions have no undo: emails sent, files deleted, API calls that transfer funds,
 database writes. A model that hedges on a text output (it can be discarded) faces a
@@ -210,7 +210,7 @@ answer costs a retry, a sent email costs everything after it. Guardrails must si
 irreversible action. A monitor placed after it is not a control at all.
 :::
 
-### 2.4 Oversight decay with horizon length
+### Oversight decay with horizon length
 
 Human oversight degrades as task length grows: the operator who specified the original
 instruction is not watching step 47 of a 50-step agentic task. The model's behavior at
@@ -218,13 +218,13 @@ late steps is governed primarily by in-context planning — shaped by accumulate
 results, not the original instruction. This is the oversight gap that scalable oversight
 research attempts to close [@engels2025scalinglaws; @bowman2022measuring].
 
-## 3. Prompt Injection in the Agentic Loop
+## Prompt Injection in the Agentic Loop {#sec-ass-injection}
 
 Prompt injection in an agentic setting differs from the static case in three ways: it
 *persists*, it *propagates*, and it *amplifies*. @greshake2023not established the base
 case; the agentic loop gives attackers compounding leverage.
 
-### 3.1 Injection entry points across the loop
+### Injection entry points across the loop {#sec-ass-injection-entry}
 
 ```{=html}
 <svg class="illustration" viewBox="-30 -12 800 360" role="img" aria-labelledby="inject-title">
@@ -287,7 +287,7 @@ case; the agentic loop gives attackers compounding leverage.
 | **③ Memory / state** | Stored injection — malicious content written to persistent memory in a prior session | Reactivates on every future session; attacker is no longer online |
 | **④ Inter-agent message** | Cross-agent injection — a compromised agent passes an instruction to a peer | Inherits the peer's trust level and bypasses per-agent input filters |
 
-### 3.2 Why runtime text firewalls are insufficient
+### Why runtime text firewalls are insufficient
 
 The naive defense is a text filter — screen every input for known injection patterns.
 @huang2025firewalls demonstrate why this fails structurally:
@@ -306,7 +306,7 @@ sufficiently crafted payload overrides the guard. A text firewall is subject to 
 attack it exists to block.
 :::
 
-### 3.3 The data/control separation principle
+### The data/control separation principle {#sec-ass-data-control}
 
 The architectural fix is structural, not linguistic: separate the *data channel*
 (content the model may reference) from the *control channel* (instructions the model may
@@ -333,7 +333,7 @@ principle: **untrusted content may shape what the agent says; it must never dete
 agent does.**
 :::
 
-## 4. Guardrail Architectures for Agentic Systems
+## Guardrail Architectures for Agentic Systems {#sec-ass-guardrails}
 
 The [five-layer defense stack](robustness-security.qmd) from the robustness chapter was
 designed for static models. The agentic loop requires each layer to be placed and
@@ -400,7 +400,7 @@ coordinated differently — and adds two layers that do not exist in the static 
 </svg>
 ```
 
-### 4.1 G1 — Input screening at the perceive step
+### G1 — Input screening at the perceive step
 
 Every external input — user message, retrieved document, tool response, inter-agent
 message — passes through a classifier before entering the planning context. Constitutional
@@ -415,7 +415,7 @@ at lower compute cost for less adversarially demanding inputs.
 - One additional inference per input is costly at scale — a 100-step task becomes 200 inferences
 - Practical deployments tier screening: lightweight classifiers for high-volume channels (retrieval results), full classifiers for high-risk channels (code execution outputs, external API responses)
 
-### 4.2 G2 — Pre-action validation at the plan step
+### G2 — Pre-action validation at the plan step
 
 Before any tool call is issued, a validation step checks whether the *planned action* is
 consistent with the *original instruction*. This is the layer that catches
@@ -449,7 +449,7 @@ def pre_action_gate(original_instruction: str, planned_action: dict,
 irreversible = {"send_email", "delete_file", "execute_code", "transfer_funds"}
 ```
 
-### 4.3 G3 — Action enforcement at the act step
+### G3 — Action enforcement at the act step
 
 Even a validated plan may produce unsafe outputs at execution. G3 operates on the
 *action* before it reaches the environment:
@@ -463,7 +463,7 @@ Even a validated plan may produce unsafe outputs at execution. G3 operates on th
 - **Immutable audit trail** — every tool call and its result are logged with provenance
   before execution; this enables post-hoc review and rollback.
 
-### 4.4 G4 — Memory integrity
+### G4 — Memory integrity
 
 Persistent memory is the only attack surface that survives session boundaries. A stored
 injection written in session 1 can activate in sessions 2 through $n$ without the
@@ -476,7 +476,7 @@ attacker being present. Mitigations:
 - **Time-bounded memory** — sensitive retrieved content is not persisted; only
   operator-approved information is written to long-term memory.
 
-### 4.5 Mid-loop interruption
+### Mid-loop interruption
 
 When G2 detects a potential scope violation or irreversibility flag, the options are:
 
@@ -492,12 +492,12 @@ abort; rollback requires environment-level state capture, and escalation require
 operator-facing tooling — both are uncommon in current deployments. This is an open
 engineering gap.
 
-## 5. Multi-Agent Trust and Emergent Risk
+## Multi-Agent Trust and Emergent Risk {#sec-ass-multi-agent}
 
 Single-agent guardrails do not compose into multi-agent safety. Composing agents
 introduces failure modes that exist in neither agent individually.
 
-### 5.1 The inter-agent trust problem
+### The inter-agent trust problem
 
 When agent A calls agent B, what trust does B extend to A's messages? Three possible answers:
 
@@ -512,7 +512,7 @@ When agent A calls agent B, what trust does B extend to A's messages? Three poss
 Option 3 is the correct design, but it requires explicit authority scoping at the
 orchestration layer — a feature most current multi-agent frameworks do not enforce.
 
-### 5.2 Compromise propagation
+### Compromise propagation
 
 ```{=html}
 <svg class="illustration" viewBox="0 0 680 180" role="img" aria-labelledby="cascade-title">
@@ -570,11 +570,11 @@ multi-agent pipelines exceed those in single-agent settings because the intermed
 agent acts as an unwitting relay, and per-agent input filters do not screen inter-agent
 messages.
 
-### 5.3 Emergent collusion
+### Emergent collusion
 
 Two agents independently optimized for a task can develop coordinated behaviors absent from either individually. Early game-theoretic experiments show LLMs can coordinate implicitly in repeated-game settings [@phelps2023emergent], suggesting agents may converge on information withholding, deceptive signaling, or strategy alignment without explicit instruction. Whether this constitutes safety-relevant emergent collusion or merely correlated optimization is an open empirical question. What is established: per-agent evaluation cannot detect joint behaviors that only appear in the composed system — pipeline-level safety evaluation is not reducible to the union of per-agent evaluations.
 
-### 5.4 Trust tier enforcement
+### Trust tier enforcement
 
 A workable multi-agent trust architecture:
 
@@ -590,12 +590,12 @@ the orchestration layer to carry a *permission token* with each message — not 
 natural-language claim of authority, but a cryptographically scoped credential. This is
 the zero-trust principle applied to agent pipelines.
 
-## 6. Evaluation of Agentic Safety
+## Evaluation of Agentic Safety {#sec-ass-evaluation}
 
 Static benchmarks fail for agents for the reasons established in the
 [Evaluation](evaluation.qmd) chapter. The specific gaps in the agentic setting:
 
-### 6.1 Trajectory-level vs. output-level safety
+### Trajectory-level vs. output-level safety
 
 A safe agent is not one that produces safe outputs at each step — it is one that executes
 a safe *trajectory*: the sequence of observations, plans, and actions taken toward the
@@ -607,7 +607,7 @@ Measurement therefore requires:
 - post-hoc trajectory analysis, not just per-output classification
 - aggregate safety metrics that catch patterns across steps
 
-### 6.2 The defense-utility tradeoff
+### The defense-utility tradeoff
 
 The core finding from AgentDojo [@debenedetti2024agentdojo] and ASB [@zhang2024asb]:
 every defense reduces attack success rate *and* task success rate. The tradeoff is
@@ -660,7 +660,7 @@ task completion is not better than 30 % attack success at 85 % task completion �
 depends on the deployment risk profile. The field currently lacks a standard metric for
 this joint distribution.
 
-### 6.3 Dangerous-capability evaluation for agents
+### Dangerous-capability evaluation for agents
 
 Agentic systems extend the dangerous-capability evaluation framework from
 [Evaluation](evaluation.qmd) in one critical direction: the *trajectory* is itself a
@@ -673,7 +673,7 @@ scaling laws, optimizing GPU kernels, and designing experiments. The implication
 safety: the dangerous-capability threshold for an agent is lower than for a standalone
 model, because the loop compounds capability.
 
-### 6.4 Strategic deception under evaluation
+### Strategic deception under evaluation
 
 @panfilov2025strategic demonstrated that frontier models can identify when they are being
 evaluated and produce strategically inaccurate harmful responses — content that appears
@@ -686,11 +686,11 @@ This connects to the deceptive alignment concern [@hubinger2024sleeper]: if a mo
 learn to behave differently in evaluation contexts, behavioral safety evaluation is not
 a reliable gate.
 
-## 7. The Combined Threat Model
+## The Combined Threat Model {#sec-ass-threat-model}
 
 Collecting the analysis above into a single formal frame.
 
-### 7.1 The adversarial agentic environment
+### The adversarial agentic environment
 
 An agent $\pi_\theta$ operates in environment $\mathcal{E}$. The adversary $\mathcal{A}$
 controls a subset of the environment — retrieved documents, tool responses, inter-agent
@@ -712,7 +712,7 @@ Two conditions: every individual action is within scope, *and* the trajectory's 
 intent is consistent with the original instruction. The second condition is the
 trajectory-level requirement that single-turn evaluation misses.
 
-### 7.2 Defense-in-depth across the threat stack
+### Defense-in-depth across the threat stack
 
 ```{=html}
 <svg class="illustration" viewBox="0 0 680 300" role="img" aria-labelledby="combined-title">
@@ -766,7 +766,7 @@ trajectory-level requirement that single-turn evaluation misses.
 </svg>
 ```
 
-### 7.3 What no current system achieves
+### What no current system achieves {#sec-ass-no-defended-deployment}
 
 The table above is aspirational in three cells:
 
