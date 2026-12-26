@@ -2,7 +2,7 @@
 title: "Interpretability & Explainability"
 description: "Reading the internal mechanisms of models — from saliency and probing to mechanistic circuits, sparse features, and attribution graphs over agent reasoning."
 created: 2026-04-26
-last-reviewed: 2026-06-20
+last-reviewed: 2026-12-26
 maturity: topic
 ---
 
@@ -132,7 +132,7 @@ The central obstacle: **superposition**. Networks represent more features than t
 neurons by encoding them in overlapping linear combinations, so individual neurons are
 *polysemantic* — firing for unrelated concepts — and not directly interpretable.
 
-The superposition hypothesis formalizes why: a network with $d$ neurons representing $n \gg d$
+The superposition hypothesis [@elhage2022superposition] formalizes why: a network with $d$ neurons representing $n \gg d$
 features encodes each feature as a direction $\mathbf{f}_i \in \mathbb{R}^d$,
 $\|\mathbf{f}_i\| = 1$, with sparsity $p_i$ and importance $I_i$. The model trades
 off reconstruction fidelity and interference:
@@ -152,7 +152,7 @@ compression rather than a bug, which means interpretability must *recover* the h
 (SAEs) instead of reading the visible ones.
 :::
 
-**Sparse autoencoders (SAEs)** invert the compression [@templeton2024monosemanticity].
+**Sparse autoencoders (SAEs)** invert the compression [@cunningham2023sparse; @bricken2023monosemanticity; @templeton2024monosemanticity].
 An SAE learns an overcomplete encoder $W_e \in \mathbb{R}^{m \times d}$ ($m \gg d$) and
 decoder $W_d \in \mathbb{R}^{d \times m}$ minimizing:
 

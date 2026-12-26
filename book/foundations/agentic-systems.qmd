@@ -2,7 +2,7 @@
 title: "Agentic Systems: The Bridge"
 description: "What promotes a model to an agent, the perceive-plan-act loop, interfaces as attack surfaces, and why autonomy is where safety and security converge."
 created: 2026-05-26
-last-reviewed: 2026-05-26
+last-reviewed: 2026-12-26
 maturity: foundations
 jupyter: python3
 ---
@@ -92,7 +92,7 @@ oversight and containment it needs.
 </svg>
 ```
 
-A minimal, runnable skeleton — the loop carries memory across steps:
+A minimal, runnable skeleton of the reason-then-act loop [@yao2023react] — the loop carries memory across steps:
 
 ```{python}
 #| label: agent-loop

@@ -2,7 +2,7 @@
 title: "Robustness & Security"
 description: "How models and agentic systems fail under adversarial pressure — attack classes, mechanics, and the layered defense architectures that contain them."
 created: 2026-04-26
-last-reviewed: 2026-06-18
+last-reviewed: 2026-12-26
 maturity: topic
 jupyter: python3
 ---
@@ -190,7 +190,7 @@ requiring different defenses:
 
 ::: {.callout-important}
 **The single most consequential distinction in this book.** A **jailbreak** is the *user*
-subverting the model's policy: a **safety** problem, answered with alignment training. A
+subverting the model's policy [@wei2023jailbroken]: a **safety** problem, answered with alignment training. A
 **prompt injection** is a *third party* subverting the user's intent: a **security** problem,
 answered with structural isolation. Conflating them misroutes the defense, because no amount
 of alignment training fixes a boundary violation.

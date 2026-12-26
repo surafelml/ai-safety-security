@@ -2,7 +2,7 @@
 title: "Evaluation & Benchmarks"
 description: "Measuring safety, security, and capability — from static benchmarks through holistic suites to agentic and dangerous-capability evaluations that trigger frontier safety policy."
 created: 2026-05-26
-last-reviewed: 2026-06-18
+last-reviewed: 2026-12-26
 maturity: topic
 ---
 
@@ -281,7 +281,7 @@ dangerous regardless of intent.
 ## Generation 5 — Dangerous-Capability Evaluations (2024–present)
 
 The question shifts from "can the model do X usefully?" to "can the model do X
-dangerously?" The evaluation's job is to detect before deployment, not to measure after.
+dangerously?" [@shevlane2023model] The evaluation's job is to detect before deployment, not to measure after.
 
 ::: {.callout-important}
 **Read the scoreboard backwards.** In every other generation, a higher score is better. Here a

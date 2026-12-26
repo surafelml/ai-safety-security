@@ -2,7 +2,7 @@
 title: "Safety & Security: A Two-Track Foundation"
 description: "The structural taxonomy of AI safety vs. security, the agentic attack surface, the defensive modeling architectures, and the patterns that contain stochastic systems."
 created: 2026-05-25
-last-reviewed: 2026-07-18
+last-reviewed: 2026-12-26
 maturity: foundations
 jupyter: python3
 ---
@@ -91,7 +91,7 @@ being tenable.
 
 | Foundational dimension | AI Safety — *alignment, control, systemic risk* | AI Security — *vulnerability, defense, integrity* |
 |---|---|---|
-| **Taxonomy** | Socio-technical failure / behavioral drift — structural misalignment between optimization target and human intent | Adversarial failure modes — exploits against the data pipeline, supply chain, and inference boundary |
+| **Taxonomy** | Socio-technical failure / behavioral drift — structural misalignment between optimization target and human intent | Adversarial failure modes [@nist2025aml] — exploits against the data pipeline, supply chain, and inference boundary |
 | **Structural focus** | Model capabilities & control boundaries — predictability, fairness, non-toxicity, staying within operational bounds | Data & architectural hardening — the CIA triad (confidentiality, integrity, availability) of the AI stack |
 | **Active research** | Scalable oversight [@bowman2022measuring; @burns2023weak]; mechanistic interpretability & weight auditing [@olah2020zoom; @lieberum2024gemmascope; @templeton2024monosemanticity] | Adversarial ML — jailbreaks [@zou2023universal], indirect prompt-injection propagation [@chang2026retrieval]; agentic attack benchmarks [@debenedetti2024agentdojo; @zhang2024asb]; data provenance; model inversion & extraction defense |
 | **Industry practice** | Responsible-AI GRC & red teaming — eval suites, toxicity filtering, compliance benchmarking, compute rate-limiting | AI-native DevSecOps (LLMOps) — runtime I/O firewalls, static model-file scanning, sandboxed execution |

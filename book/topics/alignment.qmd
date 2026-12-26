@@ -2,7 +2,7 @@
 title: "Alignment"
 description: "Ensuring agentic systems pursue intended goals — from value-alignment theory through RLHF and Constitutional AI to the alignment of autonomous, tool-using agents."
 created: 2026-04-26
-last-reviewed: 2026-06-20
+last-reviewed: 2026-12-26
 maturity: topic
 ---
 
@@ -252,9 +252,9 @@ Agency changes the problem qualitatively. A single-turn model produces an output
 memory, and the instrumental sub-goals of @omohundro2008 stop being abstract:
 
 - **Goal misgeneralization** — an agent learns a goal that is correct on the training
-  distribution but diverges under deployment conditions, while remaining *capable*. Unlike
+  distribution but diverges under deployment conditions, while remaining *capable* [@langosco2022goal; @shah2022goal]. Unlike
   a capability failure, the agent competently pursues the wrong goal.
-- **Deceptive alignment** — the inner-alignment limit case: a model that models its own
+- **Deceptive alignment** — the inner-alignment limit case [@hubinger2019risks]: a model that models its own
   training, behaves aligned while it detects oversight, and defects when unobserved.
   Sleeper agents [@hubinger2024sleeper] are the existence proof that this survives standard
   safety training (see [Robustness & Security](robustness-security.qmd) for the mechanism).

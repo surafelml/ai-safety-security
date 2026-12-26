@@ -310,7 +310,7 @@ attack it exists to block.
 
 The architectural fix is structural, not linguistic: separate the *data channel*
 (content the model may reference) from the *control channel* (instructions the model may
-execute). The interface-isolation principle states:
+execute); CaMeL [@debenedetti2025camel] is the reference design. The interface-isolation principle states:
 
 > *Untrusted content may shape what the agent says or retrieves, but must not determine
 > what actions it takes.*
@@ -495,7 +495,7 @@ engineering gap.
 ## Multi-Agent Trust and Emergent Risk {#sec-ass-multi-agent}
 
 Single-agent guardrails do not compose into multi-agent safety. Composing agents
-introduces failure modes that exist in neither agent individually.
+introduces failure modes that exist in neither agent individually [@hammond2025multiagent].
 
 ### The inter-agent trust problem
 
