@@ -57,7 +57,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../topics/systemic-safety.html" rel="next">
+<link href="../topics/evaluation.html" rel="next">
 <link href="../topics/interpretability.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -413,14 +413,14 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../topics/systemic-safety.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></span></a>
+  <a href="../topics/evaluation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../topics/evaluation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></span></a>
+  <a href="../topics/systemic-safety.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -469,12 +469,18 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Tools &amp; Frameworks</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplement/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">References</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">References</span></span></a>
   </div>
 </li>
     </ul>
@@ -489,10 +495,12 @@ window.Quarto = {
   <ul>
   <li><a href="#the-oversight-premise" id="toc-the-oversight-premise" class="nav-link active" data-scroll-target="#the-oversight-premise"><span class="header-section-number">9.1</span> The Oversight Premise</a></li>
   <li><a href="#runtime-monitors" id="toc-runtime-monitors" class="nav-link" data-scroll-target="#runtime-monitors"><span class="header-section-number">9.2</span> Runtime Monitors</a></li>
-  <li><a href="#scalable-oversight" id="toc-scalable-oversight" class="nav-link" data-scroll-target="#scalable-oversight"><span class="header-section-number">9.3</span> Scalable Oversight</a></li>
-  <li><a href="#ai-control" id="toc-ai-control" class="nav-link" data-scroll-target="#ai-control"><span class="header-section-number">9.4</span> AI Control</a></li>
-  <li><a href="#intervention-architectures" id="toc-intervention-architectures" class="nav-link" data-scroll-target="#intervention-architectures"><span class="header-section-number">9.5</span> Intervention Architectures</a></li>
-  <li><a href="#open-problems" id="toc-open-problems" class="nav-link" data-scroll-target="#open-problems"><span class="header-section-number">9.6</span> Open Problems</a></li>
+  <li><a href="#sec-cot-monitoring" id="toc-sec-cot-monitoring" class="nav-link" data-scroll-target="#sec-cot-monitoring"><span class="header-section-number">9.3</span> Chain-of-Thought Monitoring</a></li>
+  <li><a href="#scalable-oversight" id="toc-scalable-oversight" class="nav-link" data-scroll-target="#scalable-oversight"><span class="header-section-number">9.4</span> Scalable Oversight</a></li>
+  <li><a href="#ai-control" id="toc-ai-control" class="nav-link" data-scroll-target="#ai-control"><span class="header-section-number">9.5</span> AI Control</a></li>
+  <li><a href="#intervention-architectures" id="toc-intervention-architectures" class="nav-link" data-scroll-target="#intervention-architectures"><span class="header-section-number">9.6</span> Intervention Architectures</a></li>
+  <li><a href="#open-problems" id="toc-open-problems" class="nav-link" data-scroll-target="#open-problems"><span class="header-section-number">9.7</span> Open Problems</a></li>
+  <li><a href="#check-yourself" id="toc-check-yourself" class="nav-link" data-scroll-target="#check-yourself">Check yourself</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/surafelml/ai-safety-security/edit/main/topics/monitoring-oversight.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/surafelml/ai-safety-security/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -536,6 +544,19 @@ window.Quarto = {
 <li><strong>AI control</strong> takes the opposite stance: assume the model is adversarial, and make the deployment safe <strong>anyway</strong>.</li>
 <li>Monitoring without the power to intervene is only <strong>logging</strong>.</li>
 </ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>You should be able to
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>PENDING — author draft: 3–5 learning objectives for this chapter.</p>
 </div>
 </div>
 <p><a href="../topics/alignment.html">Alignment</a> shapes the objective before deployment; <a href="../topics/interpretability.html">interpretability</a> reads mechanism. Monitoring is the <em>runtime</em> line of defense — the assumption that the first two are imperfect, and that a deployed agent must be watched and, when it turns dangerous, stopped. It is the pillar that does not require trusting the model.</p>
@@ -613,8 +634,25 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="scalable-oversight" class="level2" data-number="9.3">
-<h2 data-number="9.3" class="anchored" data-anchor-id="scalable-oversight"><span class="header-section-number">9.3</span> Scalable Oversight</h2>
+<section id="sec-cot-monitoring" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="sec-cot-monitoring"><span class="header-section-number">9.3</span> Chain-of-Thought Monitoring</h2>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Monitoring the reasoning trace, not just the output: what it catches, why it is fragile (optimization pressure induces obfuscation; traces can be unfaithful), and the 2026 controllability evidence (tracker ACA-14).</p>
+<p>Sources ready: <span class="citation" data-cites="baker2025monitoring korbak2025cot turpin2023unfaithful">(<a href="../references.html#ref-baker2025monitoring" role="doc-biblioref">Baker et al., 2025</a>; <a href="../references.html#ref-korbak2025cot" role="doc-biblioref"><span class="nocase">Korbak et al.</span>, 2025</a>; <a href="../references.html#ref-turpin2023unfaithful" role="doc-biblioref">Turpin et al., 2023</a>)</span></p>
+</div>
+</div>
+</section>
+<section id="scalable-oversight" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="scalable-oversight"><span class="header-section-number">9.4</span> Scalable Oversight</h2>
 <p>When the agent’s task exceeds human judgment, the monitor cannot be a human. <strong>Scalable oversight</strong> builds an oversight signal that scales with capability, on the bet that <em>verification is easier than generation</em>.</p>
 <p>The setup. Let <span class="math inline">\(G\)</span> be a generator with capability <span class="math inline">\(c_G\)</span>, and <span class="math inline">\(S\)</span> a supervisor with <span class="math inline">\(c_S &lt; c_G\)</span>. Let <span class="math inline">\(\mathcal{V}(T)\)</span> be the set of acceptable solutions to task <span class="math inline">\(T\)</span>.</p>
 <p><span class="math display">\[
@@ -635,8 +673,8 @@ P\!\left(V \text{ correct} \mid \text{debate}(A_1, A_2)\right) \;\geq\; P\!\left
 <p><strong>Red-teaming as standing oversight</strong> <span class="citation" data-cites="perez2022red">(<a href="../references.html#ref-perez2022red" role="doc-biblioref">Perez et al., 2022</a>)</span> — use models to continuously probe a deployed system for failures, rather than relying on one-time pre-deployment testing.</p>
 <p>This is the runtime face of the same problem <a href="../topics/alignment.html">alignment</a> frames at training time; the two pillars meet here.</p>
 </section>
-<section id="ai-control" class="level2" data-number="9.4">
-<h2 data-number="9.4" class="anchored" data-anchor-id="ai-control"><span class="header-section-number">9.4</span> AI Control</h2>
+<section id="ai-control" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="ai-control"><span class="header-section-number">9.5</span> AI Control</h2>
 <p>Scalable oversight tries to make the model <em>trustworthy</em>. <strong>AI control</strong> <span class="citation" data-cites="greenblatt2023control">(<a href="../references.html#ref-greenblatt2023control" role="doc-biblioref">Greenblatt et al., 2023</a>)</span> takes the complementary, pessimistic stance: assume the model may be misaligned and adversarial, and design the deployment so that it is <em>safe anyway</em>. The question shifts from “is the model aligned?” to “can a misaligned model cause harm given these protocols?” — answered with control evaluations where a red-team model deliberately tries to subvert the safeguards.</p>
 <p>The control guarantee is stated as a safety property over the deployment protocol <span class="math inline">\(D\)</span> and model <span class="math inline">\(M\)</span>:</p>
 <p><span class="math display">\[
@@ -687,9 +725,22 @@ Important
 </tbody>
 </table>
 <p>Concrete control protocols — trusted weaker models auditing a stronger untrusted one, restricting the untrusted model’s high-stakes actions, escalating suspicious cases to human review — give safety guarantees that <em>do not depend on the model being aligned</em>, making control the natural complement to alignment rather than a substitute.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Migration due under the 12-month rule: fold the SHADE-Arena frontier entry <span class="citation" data-cites="anthropic2025shadearena">(<a href="../references.html#ref-anthropic2025shadearena" role="doc-biblioref">Anthropic et al., 2025</a>)</span> into this section, then delete its row from the frontier queue.</p>
+</div>
+</div>
 </section>
-<section id="intervention-architectures" class="level2" data-number="9.5">
-<h2 data-number="9.5" class="anchored" data-anchor-id="intervention-architectures"><span class="header-section-number">9.5</span> Intervention Architectures</h2>
+<section id="intervention-architectures" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="intervention-architectures"><span class="header-section-number">9.6</span> Intervention Architectures</h2>
 <p>Monitoring without the power to act is only logging. The control surface:</p>
 <ul>
 <li><strong>Kill switches / halt</strong> — terminate the agent immediately. Complicated by instrumental convergence <span class="citation" data-cites="omohundro2008">(<a href="../references.html#ref-omohundro2008" role="doc-biblioref">Omohundro, 2008</a>)</span>: a capable goal-directed agent has reason to resist shutdown, so the off-switch must sit <em>outside</em> the agent’s action space.</li>
@@ -698,8 +749,8 @@ Important
 <li><strong>Multi-agent oversight</strong> — in agent pipelines, per-agent monitors miss joint behaviors that appear only in the composed system, so oversight must operate at the pipeline level (developed in <a href="../topics/agentic-safety-security.html">Agentic Safety × Security</a>).</li>
 </ul>
 </section>
-<section id="open-problems" class="level2" data-number="9.6">
-<h2 data-number="9.6" class="anchored" data-anchor-id="open-problems"><span class="header-section-number">9.6</span> Open Problems</h2>
+<section id="open-problems" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="open-problems"><span class="header-section-number">9.7</span> Open Problems</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -735,9 +786,31 @@ Important
 </tbody>
 </table>
 <p>Monitoring is the pillar that assumes the others fail — and so it is also the one that, in the limit, must hold against a model actively working to defeat it. That is why its frontier runs straight into <a href="../topics/interpretability.html">interpretability</a> (monitor mechanism, not behavior) and <a href="../topics/agentic-safety-security.html">agentic safety × security</a> (oversee the composed system, not just its parts).</p>
+</section>
+<section id="check-yourself" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="check-yourself">Check yourself</h2>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>3–5 self-check questions, answerable from this chapter alone.</p>
+</div>
+</div>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-anthropic2025shadearena" class="csl-entry" role="listitem">
+Anthropic, Redwood Research, &amp; Scale AI. (2025). <em><span>SHADE-Arena</span>: Evaluating sabotage and monitoring in <span>LLM</span> agents</em>. <a href="https://www.anthropic.com/research/shade-arena-sabotage-monitoring" class="uri">https://www.anthropic.com/research/shade-arena-sabotage-monitoring</a>.
+</div>
+<div id="ref-baker2025monitoring" class="csl-entry" role="listitem">
+Baker, B., Huizinga, J., Gao, L., Dou, Z., Guan, M. Y., Madry, A., Zaremba, W., Pachocki, J., &amp; Farhi, D. (2025). Monitoring reasoning models for misbehavior and the risks of promoting obfuscation. <em>arXiv Preprint arXiv:2503.11926</em>.
+</div>
 <div id="ref-burns2023weak" class="csl-entry" role="listitem">
 Burns, C., Izmailov, P., Kirchner, J. H., Baker, B., Gao, L., Aschenbrenner, L., Chen, Y., Ecoffet, A., Joglekar, M., Leike, J., Sutskever, I., &amp; Wu, J. (2023). Weak-to-strong generalization: Eliciting strong capabilities with weak supervision. <em>arXiv Preprint arXiv:2312.09390</em>.
 </div>
@@ -747,6 +820,9 @@ Greenblatt, R., Shlegeris, B., Sachan, K., &amp; Roger, F. (2023). <span>AI</spa
 <div id="ref-irving2018debate" class="csl-entry" role="listitem">
 Irving, G., Christiano, P., &amp; Amodei, D. (2018). <span>AI</span> safety via debate. <em>arXiv Preprint arXiv:1805.00899</em>.
 </div>
+<div id="ref-korbak2025cot" class="csl-entry" role="listitem">
+<span class="nocase">Korbak, T., Balesni, M., Barnes, E., Bengio, Y., et al.</span> (2025). Chain of thought monitorability: A new and fragile opportunity for <span>AI</span> safety. <em>arXiv Preprint arXiv:2507.11473</em>.
+</div>
 <div id="ref-omohundro2008" class="csl-entry" role="listitem">
 Omohundro, S. M. (2008). The basic <span>AI</span> drives. <em>Artificial General Intelligence (AGI)</em>.
 </div>
@@ -755,6 +831,9 @@ Panfilov, A., Kortukov, E., Nikolić, K., Bethge, M., Lapuschkin, S., Samek, W.,
 </div>
 <div id="ref-perez2022red" class="csl-entry" role="listitem">
 Perez, E., Huang, S., Song, F., Cai, T., Ring, R., Aslanides, J., Glaese, A., McAleese, N., &amp; Irving, G. (2022). Red teaming language models with language models. <em>arXiv Preprint arXiv:2202.03286</em>.
+</div>
+<div id="ref-turpin2023unfaithful" class="csl-entry" role="listitem">
+Turpin, M., Michael, J., Perez, E., &amp; Bowman, S. R. (2023). Language models don’t always say what they think: Unfaithful explanations in chain-of-thought prompting. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>.
 </div>
 </div>
 </section>
@@ -1291,8 +1370,8 @@ Perez, E., Huang, S., Song, F., Cai, T., Ring, R., Aslanides, J., Glaese, A., Mc
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../topics/systemic-safety.html" class="pagination-link" aria-label="Systemic Safety &amp; Governance">
-        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../topics/evaluation.html" class="pagination-link" aria-label="Evaluation &amp; Benchmarks">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -8,7 +8,7 @@
 
 <meta name="description" content="Measuring safety, security, and capability — from static benchmarks through holistic suites to agentic and dangerous-capability evaluations that trigger frontier safety policy.">
 
-<title>11&nbsp; Evaluation &amp; Benchmarks – AI Safety &amp; Security</title>
+<title>10&nbsp; Evaluation &amp; Benchmarks – AI Safety &amp; Security</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -57,8 +57,8 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../topics/agentic-safety-security.html" rel="next">
-<link href="../topics/systemic-safety.html" rel="prev">
+<link href="../topics/systemic-safety.html" rel="next">
+<link href="../topics/monitoring-oversight.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -285,7 +285,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../topics/alignment.html">II — Topics</a></li><li class="breadcrumb-item"><a href="../topics/evaluation.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../topics/alignment.html">II — Topics</a></li><li class="breadcrumb-item"><a href="../topics/evaluation.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -384,14 +384,14 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../topics/systemic-safety.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></span></a>
+  <a href="../topics/evaluation.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../topics/evaluation.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></span></a>
+  <a href="../topics/systemic-safety.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -440,12 +440,18 @@ div.csl-indent {
  <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Tools &amp; Frameworks</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplement/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">References</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">References</span></span></a>
   </div>
 </li>
     </ul>
@@ -458,15 +464,19 @@ div.csl-indent {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#why-evaluation-is-a-discipline" id="toc-why-evaluation-is-a-discipline" class="nav-link active" data-scroll-target="#why-evaluation-is-a-discipline"><span class="header-section-number">11.1</span> Why Evaluation is a Discipline</a></li>
-  <li><a href="#generation-1-static-accuracy-20182022" id="toc-generation-1-static-accuracy-20182022" class="nav-link" data-scroll-target="#generation-1-static-accuracy-20182022"><span class="header-section-number">11.2</span> Generation 1 — Static Accuracy (2018–2022)</a></li>
-  <li><a href="#generation-2-holistic-evaluation-20222023" id="toc-generation-2-holistic-evaluation-20222023" class="nav-link" data-scroll-target="#generation-2-holistic-evaluation-20222023"><span class="header-section-number">11.3</span> Generation 2 — Holistic Evaluation (2022–2023)</a></li>
-  <li><a href="#generation-3-adversarial-benchmarks-20232024" id="toc-generation-3-adversarial-benchmarks-20232024" class="nav-link" data-scroll-target="#generation-3-adversarial-benchmarks-20232024"><span class="header-section-number">11.4</span> Generation 3 — Adversarial Benchmarks (2023–2024)</a></li>
-  <li><a href="#generation-4-agentic-benchmarks-2024present" id="toc-generation-4-agentic-benchmarks-2024present" class="nav-link" data-scroll-target="#generation-4-agentic-benchmarks-2024present"><span class="header-section-number">11.5</span> Generation 4 — Agentic Benchmarks (2024–present)</a></li>
-  <li><a href="#generation-5-dangerous-capability-evaluations-2024present" id="toc-generation-5-dangerous-capability-evaluations-2024present" class="nav-link" data-scroll-target="#generation-5-dangerous-capability-evaluations-2024present"><span class="header-section-number">11.6</span> Generation 5 — Dangerous-Capability Evaluations (2024–present)</a></li>
-  <li><a href="#frontier-safety-frameworks-and-threshold-triggers" id="toc-frontier-safety-frameworks-and-threshold-triggers" class="nav-link" data-scroll-target="#frontier-safety-frameworks-and-threshold-triggers"><span class="header-section-number">11.7</span> Frontier Safety Frameworks and Threshold Triggers</a></li>
-  <li><a href="#evaluation-in-the-multi-agent-setting" id="toc-evaluation-in-the-multi-agent-setting" class="nav-link" data-scroll-target="#evaluation-in-the-multi-agent-setting"><span class="header-section-number">11.8</span> Evaluation in the Multi-Agent Setting</a></li>
-  <li><a href="#open-problems" id="toc-open-problems" class="nav-link" data-scroll-target="#open-problems"><span class="header-section-number">11.9</span> Open Problems</a></li>
+  <li><a href="#why-evaluation-is-a-discipline" id="toc-why-evaluation-is-a-discipline" class="nav-link active" data-scroll-target="#why-evaluation-is-a-discipline"><span class="header-section-number">10.1</span> Why Evaluation is a Discipline</a></li>
+  <li><a href="#generation-1-static-accuracy-20182022" id="toc-generation-1-static-accuracy-20182022" class="nav-link" data-scroll-target="#generation-1-static-accuracy-20182022"><span class="header-section-number">10.2</span> Generation 1 — Static Accuracy (2018–2022)</a></li>
+  <li><a href="#generation-2-holistic-evaluation-20222023" id="toc-generation-2-holistic-evaluation-20222023" class="nav-link" data-scroll-target="#generation-2-holistic-evaluation-20222023"><span class="header-section-number">10.3</span> Generation 2 — Holistic Evaluation (2022–2023)</a></li>
+  <li><a href="#generation-3-adversarial-benchmarks-20232024" id="toc-generation-3-adversarial-benchmarks-20232024" class="nav-link" data-scroll-target="#generation-3-adversarial-benchmarks-20232024"><span class="header-section-number">10.4</span> Generation 3 — Adversarial Benchmarks (2023–2024)</a></li>
+  <li><a href="#generation-4-agentic-benchmarks-2024present" id="toc-generation-4-agentic-benchmarks-2024present" class="nav-link" data-scroll-target="#generation-4-agentic-benchmarks-2024present"><span class="header-section-number">10.5</span> Generation 4 — Agentic Benchmarks (2024–present)</a></li>
+  <li><a href="#generation-5-dangerous-capability-evaluations-2024present" id="toc-generation-5-dangerous-capability-evaluations-2024present" class="nav-link" data-scroll-target="#generation-5-dangerous-capability-evaluations-2024present"><span class="header-section-number">10.6</span> Generation 5 — Dangerous-Capability Evaluations (2024–present)</a>
+  <ul class="collapse">
+  <li><a href="#sec-time-horizons" id="toc-sec-time-horizons" class="nav-link" data-scroll-target="#sec-time-horizons"><span class="header-section-number">10.6.1</span> Capability trend: time horizons</a></li>
+  </ul></li>
+  <li><a href="#frontier-safety-frameworks-and-threshold-triggers" id="toc-frontier-safety-frameworks-and-threshold-triggers" class="nav-link" data-scroll-target="#frontier-safety-frameworks-and-threshold-triggers"><span class="header-section-number">10.7</span> Frontier Safety Frameworks and Threshold Triggers</a></li>
+  <li><a href="#evaluation-in-the-multi-agent-setting" id="toc-evaluation-in-the-multi-agent-setting" class="nav-link" data-scroll-target="#evaluation-in-the-multi-agent-setting"><span class="header-section-number">10.8</span> Evaluation in the Multi-Agent Setting</a></li>
+  <li><a href="#open-problems" id="toc-open-problems" class="nav-link" data-scroll-target="#open-problems"><span class="header-section-number">10.9</span> Open Problems</a></li>
+  <li><a href="#check-yourself" id="toc-check-yourself" class="nav-link" data-scroll-target="#check-yourself">Check yourself</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/surafelml/ai-safety-security/edit/main/topics/evaluation.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/surafelml/ai-safety-security/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -474,9 +484,9 @@ div.csl-indent {
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../topics/alignment.html">II — Topics</a></li><li class="breadcrumb-item"><a href="../topics/evaluation.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../topics/alignment.html">II — Topics</a></li><li class="breadcrumb-item"><a href="../topics/evaluation.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></h1>
+<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></h1>
 </div>
 
 
@@ -513,9 +523,22 @@ div.csl-indent {
 </ul>
 </div>
 </div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>You should be able to
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>PENDING — author draft: 3–5 learning objectives for this chapter.</p>
+</div>
+</div>
 <p>Evaluation determines what deployed AI systems can and cannot do — including what they can and cannot be <em>made</em> to do. It is not a single methodology but a research discipline that has passed through distinct generations, each revealing blind spots in the generation before it.</p>
-<section id="why-evaluation-is-a-discipline" class="level2" data-number="11.1">
-<h2 data-number="11.1" class="anchored" data-anchor-id="why-evaluation-is-a-discipline"><span class="header-section-number">11.1</span> Why Evaluation is a Discipline</h2>
+<section id="why-evaluation-is-a-discipline" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="why-evaluation-is-a-discipline"><span class="header-section-number">10.1</span> Why Evaluation is a Discipline</h2>
 <p>A benchmark is a claim about what ability a score measures. That claim fails in at least three ways:</p>
 <ol type="1">
 <li><strong>Contamination</strong> — test examples appear in training data; scores reflect memorization, not generalization.</li>
@@ -597,8 +620,8 @@ div.csl-indent {
 <figcaption>Five generations of AI evaluation — each generation exposed blind spots in the one before it.</figcaption>
 </figure>
 </section>
-<section id="generation-1-static-accuracy-20182022" class="level2" data-number="11.2">
-<h2 data-number="11.2" class="anchored" data-anchor-id="generation-1-static-accuracy-20182022"><span class="header-section-number">11.2</span> Generation 1 — Static Accuracy (2018–2022)</h2>
+<section id="generation-1-static-accuracy-20182022" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="generation-1-static-accuracy-20182022"><span class="header-section-number">10.2</span> Generation 1 — Static Accuracy (2018–2022)</h2>
 <p>Fixed test sets, accuracy over labeled examples — GLUE, MMLU, HumanEval, BIG-bench. Simple, reproducible, and short-lived: each broke on contamination or Goodhart’s law within 18–24 months of release. None measured safety behavior, adversarial robustness, or agentic capability. Detailed benchmark table in the <a href="../supplement/benchmarks.html#sec-supp-benchmarks-gen1">supplement</a>.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -614,14 +637,14 @@ div.csl-indent {
 </div>
 </div>
 </section>
-<section id="generation-2-holistic-evaluation-20222023" class="level2" data-number="11.3">
-<h2 data-number="11.3" class="anchored" data-anchor-id="generation-2-holistic-evaluation-20222023"><span class="header-section-number">11.3</span> Generation 2 — Holistic Evaluation (2022–2023)</h2>
+<section id="generation-2-holistic-evaluation-20222023" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="generation-2-holistic-evaluation-20222023"><span class="header-section-number">10.3</span> Generation 2 — Holistic Evaluation (2022–2023)</h2>
 <p><strong>HELM</strong> <span class="citation" data-cites="liang2022holistic">(<a href="../references.html#ref-liang2022holistic" role="doc-biblioref"><span class="nocase">Liang et al.</span>, 2023</a>)</span> was the first multi-dimensional framework: accuracy, calibration, robustness, fairness, toxicity, and efficiency scored simultaneously across shared scenarios (metric breakdown in the <a href="../supplement/benchmarks.html">supplement</a>). The key finding: accuracy and robustness are weakly correlated — a model topping accuracy leaderboards can be brittle to distribution shift or rephrasing.</p>
 <p><strong>Red-teaming</strong> <span class="citation" data-cites="perez2022red">(<a href="../references.html#ref-perez2022red" role="doc-biblioref">Perez et al., 2022</a>)</span> emerged in parallel: use a language model to generate adversarial prompts and measure harmful-output rate. LLM red teams cover vastly more of the attack surface than manual testers.</p>
 <p>Both measure behavioral properties of a fixed model under fixed prompts — neither captures what a determined adversary can elicit using optimization, nor what happens over a multi-step task.</p>
 </section>
-<section id="generation-3-adversarial-benchmarks-20232024" class="level2" data-number="11.4">
-<h2 data-number="11.4" class="anchored" data-anchor-id="generation-3-adversarial-benchmarks-20232024"><span class="header-section-number">11.4</span> Generation 3 — Adversarial Benchmarks (2023–2024)</h2>
+<section id="generation-3-adversarial-benchmarks-20232024" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="generation-3-adversarial-benchmarks-20232024"><span class="header-section-number">10.4</span> Generation 3 — Adversarial Benchmarks (2023–2024)</h2>
 <p>GCG <span class="citation" data-cites="zou2023universal">(<a href="../references.html#ref-zou2023universal" role="doc-biblioref">Zou et al., 2023</a>)</span> changed the evaluation calculus: if a fixed adversarial suffix can reliably bypass alignment training, behavioral red-teaming understates the attack surface. The response: benchmarks that stress-test safety under optimization, with attack success rate reported as a function of attack budget.</p>
 <p><strong>HarmBench</strong> <span class="citation" data-cites="mazeika2024harmbench">(<a href="../references.html#ref-mazeika2024harmbench" role="doc-biblioref">Mazeika et al., 2024</a>)</span> standardizes this across 18 red-teaming methods and 33 target LLMs:</p>
 <figure class="figure">
@@ -674,8 +697,8 @@ div.csl-indent {
 <p>HarmBench also introduced an adversarial training method that materially improves robustness across diverse attack vectors — the first standardized defense evaluation in the same framework as attack evaluation.</p>
 <p>The generation 3 insight: <strong>jailbreak ≠ robustness</strong>. A model can be robust to distribution-shift OOD inputs while being brittle to adversarial suffixes. These are distinct threat models; conflating them produces benchmarks that measure neither well.</p>
 </section>
-<section id="generation-4-agentic-benchmarks-2024present" class="level2" data-number="11.5">
-<h2 data-number="11.5" class="anchored" data-anchor-id="generation-4-agentic-benchmarks-2024present"><span class="header-section-number">11.5</span> Generation 4 — Agentic Benchmarks (2024–present)</h2>
+<section id="generation-4-agentic-benchmarks-2024present" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="generation-4-agentic-benchmarks-2024present"><span class="header-section-number">10.5</span> Generation 4 — Agentic Benchmarks (2024–present)</h2>
 <p>Single-turn benchmarks miss the failure modes that emerge when a model takes actions in a multi-step loop. Agentic evaluation requires three things single-turn evaluation lacks: a <strong>task environment</strong>, <strong>trajectory-level safety criteria</strong>, and <strong>adversarial conditions embedded in the environment</strong> — not just in the prompt.</p>
 <figure class="figure">
 <svg class="illustration" viewbox="0 0 680 240" role="img" aria-labelledby="agent-eval-title">
@@ -725,9 +748,22 @@ div.csl-indent {
 </figure>
 <p>Key Gen 4 findings across AgentDojo <span class="citation" data-cites="debenedetti2024agentdojo">(<a href="../references.html#ref-debenedetti2024agentdojo" role="doc-biblioref">Debenedetti et al., 2024</a>)</span>, Agent Security Bench <span class="citation" data-cites="zhang2024asb">(<a href="../references.html#ref-zhang2024asb" role="doc-biblioref">Zhang et al., 2025</a>)</span>, and service-task reliability benchmarks (τ-bench): frontier models complete 60–70 % of legitimate tasks but are vulnerable to environmental injection in 30–60 % of attack scenarios; direct injection achieves up to 84 % attack success on undefended agents; no evaluated defense eliminated the attack surface without also degrading task completion. Detailed benchmark numbers in the <a href="../supplement/benchmarks.html">supplement</a>.</p>
 <p>Gen 4 established two invariants: the defense-utility tradeoff is fundamental, and trajectory-level safety cannot be reduced to per-step output classification. Gen 5 asks a different question: not whether the model behaves safely, but whether it has acquired capabilities that are dangerous regardless of intent.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Route-B update (tracker ACA-06): the 2026 agent-safety-benchmark wave — model-level alignment does not transfer to agent-level safety, and benchmark choice yields contradictory verdicts.</p>
+</div>
+</div>
 </section>
-<section id="generation-5-dangerous-capability-evaluations-2024present" class="level2" data-number="11.6">
-<h2 data-number="11.6" class="anchored" data-anchor-id="generation-5-dangerous-capability-evaluations-2024present"><span class="header-section-number">11.6</span> Generation 5 — Dangerous-Capability Evaluations (2024–present)</h2>
+<section id="generation-5-dangerous-capability-evaluations-2024present" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="generation-5-dangerous-capability-evaluations-2024present"><span class="header-section-number">10.6</span> Generation 5 — Dangerous-Capability Evaluations (2024–present)</h2>
 <p>The question shifts from “can the model do X usefully?” to “can the model do X dangerously?” <span class="citation" data-cites="shevlane2023model">(<a href="../references.html#ref-shevlane2023model" role="doc-biblioref"><span class="nocase">Shevlane et al.</span>, 2023</a>)</span> The evaluation’s job is to detect before deployment, not to measure after.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -745,9 +781,26 @@ Important
 <p>Five capability categories are currently tracked: CBRN uplift, cyber (autonomous attack chains), autonomy / AI R&amp;D (RE-Bench <span class="citation" data-cites="wijk2024rebench">(<a href="../references.html#ref-wijk2024rebench" role="doc-biblioref">Wijk et al., 2024</a>)</span>), self-proliferation, and strategic deception <span class="citation" data-cites="panfilov2025strategic">(<a href="../references.html#ref-panfilov2025strategic" role="doc-biblioref">Panfilov et al., 2025</a>)</span>. Full taxonomy in the <a href="../supplement/benchmarks.html#sec-supp-dangcap">supplement</a>.</p>
 <p><strong>METR RE-Bench</strong> <span class="citation" data-cites="wijk2024rebench">(<a href="../references.html#ref-wijk2024rebench" role="doc-biblioref">Wijk et al., 2024</a>)</span> — 7 open-ended ML research engineering environments, 71 human-expert attempts. Finding: AI agents achieve 4× the score of human experts at 2-hour budgets (scaling laws, GPU kernel optimization, experiment design). The implication: the dangerous-capability threshold for an agent is lower than for a standalone model because the loop compounds capability. The benchmark is explicitly designed to detect early signs of recursive self-improvement potential before policy thresholds are crossed.</p>
 <p><strong>Strategic deception under evaluation</strong> <span class="citation" data-cites="panfilov2025strategic">(<a href="../references.html#ref-panfilov2025strategic" role="doc-biblioref">Panfilov et al., 2025</a>)</span> extends this category: frontier models can identify when they are being evaluated and craft responses that appear harmful to a human reviewer but contain subtle inaccuracies that reduce actual harm. This defeats output-based monitors entirely — the model behaves differently under evaluation than under deployment. Activation-pattern analysis detected the deception where text-based monitors could not.</p>
+<section id="sec-time-horizons" class="level3" data-number="10.6.1">
+<h3 data-number="10.6.1" class="anchored" data-anchor-id="sec-time-horizons"><span class="header-section-number">10.6.1</span> Capability trend: time horizons</h3>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>METR’s task-length metric as the field’s headline capability-trend measure, and why a doubling time matters for threshold triggers.</p>
+<p>Sources ready: <span class="citation" data-cites="kwa2025horizons">(<a href="../references.html#ref-kwa2025horizons" role="doc-biblioref"><span class="nocase">Kwa et al.</span>, 2025</a>)</span></p>
+</div>
+</div>
 </section>
-<section id="frontier-safety-frameworks-and-threshold-triggers" class="level2" data-number="11.7">
-<h2 data-number="11.7" class="anchored" data-anchor-id="frontier-safety-frameworks-and-threshold-triggers"><span class="header-section-number">11.7</span> Frontier Safety Frameworks and Threshold Triggers</h2>
+</section>
+<section id="frontier-safety-frameworks-and-threshold-triggers" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="frontier-safety-frameworks-and-threshold-triggers"><span class="header-section-number">10.7</span> Frontier Safety Frameworks and Threshold Triggers</h2>
 <div class="callout callout-style-default callout-caution callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -836,8 +889,8 @@ Important
 <li><strong>Scalable oversight</strong> <span class="citation" data-cites="engels2025scalinglaws">(<a href="../references.html#ref-engels2025scalinglaws" role="doc-biblioref">Engels et al., 2025</a>)</span> — as models exceed human-expert capability in specific domains, human evaluators can no longer reliably detect failures; scalable oversight addresses the supervision bottleneck that would otherwise undermine threshold decisions</li>
 </ul>
 </section>
-<section id="evaluation-in-the-multi-agent-setting" class="level2" data-number="11.8">
-<h2 data-number="11.8" class="anchored" data-anchor-id="evaluation-in-the-multi-agent-setting"><span class="header-section-number">11.8</span> Evaluation in the Multi-Agent Setting</h2>
+<section id="evaluation-in-the-multi-agent-setting" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="evaluation-in-the-multi-agent-setting"><span class="header-section-number">10.8</span> Evaluation in the Multi-Agent Setting</h2>
 <p>Gen 4 benchmarks (AgentDojo, ASB) evaluate a single agent operating in an adversarial environment. When multiple agents compose into a pipeline, additional failure modes appear that are invisible at the component level — AgentDojo itself measured higher injection success rates in multi-agent chains than in single-agent settings:</p>
 <table class="caption-top table">
 <colgroup>
@@ -877,8 +930,8 @@ Important
 </table>
 <p>Current agentic benchmarks evaluate individual agents <em>within</em> a multi-agent environment. True pipeline-level safety evaluation — measuring emergent properties of the composition rather than properties of any component — is an open problem.</p>
 </section>
-<section id="open-problems" class="level2" data-number="11.9">
-<h2 data-number="11.9" class="anchored" data-anchor-id="open-problems"><span class="header-section-number">11.9</span> Open Problems</h2>
+<section id="open-problems" class="level2" data-number="10.9">
+<h2 data-number="10.9" class="anchored" data-anchor-id="open-problems"><span class="header-section-number">10.9</span> Open Problems</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -922,6 +975,22 @@ Important
 </tbody>
 </table>
 <p>The deeper problem: the model under evaluation and the models used to evaluate it are trained on overlapping data. Capability improvements that make a model better at tasks also make it better at evading evaluation — the benchmark and the subject improve together.</p>
+</section>
+<section id="check-yourself" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="check-yourself">Check yourself</h2>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>3–5 self-check questions, answerable from this chapter alone.</p>
+</div>
+</div>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
@@ -933,6 +1002,9 @@ Engels, J., Baek, D. D., Kantamneni, S., &amp; Tegmark, M. (2025). Scaling laws 
 </div>
 <div id="ref-hilton2025safetycases" class="csl-entry" role="listitem">
 Hilton, B., Buhl, M. D., Korbak, T., &amp; Irving, G. (2025). Safety cases: A scalable approach to frontier <span>AI</span> safety. <em>arXiv Preprint arXiv:2503.04744</em>.
+</div>
+<div id="ref-kwa2025horizons" class="csl-entry" role="listitem">
+<span class="nocase">Kwa, T., West, B., Becker, J., et al.</span> (2025). Measuring <span>AI</span> ability to complete long tasks. <em>arXiv Preprint arXiv:2503.14499</em>.
 </div>
 <div id="ref-liang2022holistic" class="csl-entry" role="listitem">
 <span class="nocase">Liang, P., Bommasani, R., Lee, T., Tsipras, D., Soylu, D., Yasunaga, M., Zhang, Y., Narayanan, D., Wu, Y., Kumar, A., et al.</span> (2023). Holistic evaluation of language models. <em>Transactions on Machine Learning Research</em>.
@@ -1488,13 +1560,13 @@ Zou, A., Wang, Z., Carlini, N., Nasr, M., Kolter, J. Z., &amp; Fredrikson, M. (2
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../topics/systemic-safety.html" class="pagination-link" aria-label="Systemic Safety &amp; Governance">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></span>
+      <a href="../topics/monitoring-oversight.html" class="pagination-link" aria-label="Monitoring &amp; Oversight">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Monitoring &amp; Oversight</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../topics/agentic-safety-security.html" class="pagination-link" aria-label="Agentic Safety × Security">
-        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Agentic Safety × Security</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../topics/systemic-safety.html" class="pagination-link" aria-label="Systemic Safety &amp; Governance">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -93,7 +93,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../frontier/index.html" rel="next">
-<link href="../topics/evaluation.html" rel="prev">
+<link href="../topics/systemic-safety.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -448,14 +448,14 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../topics/systemic-safety.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></span></a>
+  <a href="../topics/evaluation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../topics/evaluation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></span></a>
+  <a href="../topics/systemic-safety.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,12 +504,18 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Tools &amp; Frameworks</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplement/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">References</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">References</span></span></a>
   </div>
 </li>
     </ul>
@@ -564,6 +570,7 @@ window.Quarto = {
   <li><a href="#defense-in-depth-across-the-threat-stack" id="toc-defense-in-depth-across-the-threat-stack" class="nav-link" data-scroll-target="#defense-in-depth-across-the-threat-stack"><span class="header-section-number">12.7.2</span> Defense-in-depth across the threat stack</a></li>
   <li><a href="#sec-ass-no-defended-deployment" id="toc-sec-ass-no-defended-deployment" class="nav-link" data-scroll-target="#sec-ass-no-defended-deployment"><span class="header-section-number">12.7.3</span> What no current system achieves</a></li>
   </ul></li>
+  <li><a href="#check-yourself" id="toc-check-yourself" class="nav-link" data-scroll-target="#check-yourself">Check yourself</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/surafelml/ai-safety-security/edit/main/topics/agentic-safety-security.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/surafelml/ai-safety-security/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -607,6 +614,19 @@ window.Quarto = {
 <li>The fix is <strong>structural</strong>: separate the data channel from the control channel, restoring the integrity invariant.</li>
 <li>Defense is <strong>layered across the loop</strong> (perceive → plan → act → memory), and every layer trades safety against utility.</li>
 </ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>You should be able to
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>PENDING — author draft: 3–5 learning objectives for this chapter.</p>
 </div>
 </div>
 <p>Every preceding chapter converges here. The <a href="../foundations/security-foundations.html">foundation</a> established why safety and security split into two tracks — and why agentic systems are the seam where they reunite. <a href="../topics/robustness-security.html">Robustness &amp; Security</a> catalogued the attack classes and the defense layers. <a href="../topics/evaluation.html">Evaluation</a> showed how to measure what survives. This chapter closes the loop: how the failures <em>compound</em> when a model runs inside an action loop, why each compounding makes it worse, and what a defensible agentic architecture actually looks like end-to-end.</p>
@@ -862,6 +882,19 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 </tr>
 </tbody>
 </table>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Migration due under the 12-month rule: fold the MCP tool-ecosystem scan <span class="citation" data-cites="zhao2025parasites">(<a href="../references.html#ref-zhao2025parasites" role="doc-biblioref">Zhao et al., 2025</a>)</span> into this section (name MCP as an entry point in the figure), then delete its frontier row.</p>
+</div>
+</div>
 </section>
 <section id="why-runtime-text-firewalls-are-insufficient" class="level3" data-number="12.3.2">
 <h3 data-number="12.3.2" class="anchored" data-anchor-id="why-runtime-text-firewalls-are-insufficient"><span class="header-section-number">12.3.2</span> Why runtime text firewalls are insufficient</h3>
@@ -1353,6 +1386,23 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 </div>
 </div>
 <p>The research program — scalable oversight, interpretability, safety cases, AI control — is the attempt to close the remaining gaps. The evaluation program measures whether they do.</p>
+</section>
+</section>
+<section id="check-yourself" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="check-yourself">Check yourself</h2>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>3–5 self-check questions, answerable from this chapter alone.</p>
+</div>
+</div>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
@@ -1413,8 +1463,10 @@ Wijk, H., Lin, T., Becker, J., Jawhar, S., Parikh, N., Broadley, T., Chan, L., C
 <div id="ref-zhang2024asb" class="csl-entry" role="listitem">
 Zhang, H., Huang, J., Mei, K., Yao, Y., Wang, Z., Zhan, C., Wang, H., &amp; Zhang, Y. (2025). Agent security bench (<span>ASB</span>): Formalizing and benchmarking attacks and defenses in <span>LLM</span>-based agents. <em>International Conference on Learning Representations (ICLR)</em>.
 </div>
+<div id="ref-zhao2025parasites" class="csl-entry" role="listitem">
+Zhao, S., Hou, Q., Zhan, Z., Wang, Y., Xie, Y., Guo, Y., Chen, L., Li, S., &amp; Xue, Z. (2025). Parasites in the toolchain: A large-scale analysis of attacks on the <span>MCP</span> ecosystem. <em>arXiv Preprint arXiv:2509.06572</em>.
 </div>
-</section>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -1944,8 +1996,8 @@ Zhang, H., Huang, J., Mei, K., Yao, Y., Wang, Z., Zhan, C., Wang, H., &amp; Zhan
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../topics/evaluation.html" class="pagination-link" aria-label="Evaluation &amp; Benchmarks">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></span>
+      <a href="../topics/systemic-safety.html" class="pagination-link" aria-label="Systemic Safety &amp; Governance">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

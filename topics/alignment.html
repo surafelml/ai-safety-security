@@ -413,14 +413,14 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../topics/systemic-safety.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></span></a>
+  <a href="../topics/evaluation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../topics/evaluation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></span></a>
+  <a href="../topics/systemic-safety.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -469,12 +469,18 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Tools &amp; Frameworks</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplement/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">References</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">References</span></span></a>
   </div>
 </li>
     </ul>
@@ -491,8 +497,12 @@ window.Quarto = {
   <li><a href="#learning-from-feedback" id="toc-learning-from-feedback" class="nav-link" data-scroll-target="#learning-from-feedback"><span class="header-section-number">6.2</span> Learning from Feedback</a></li>
   <li><a href="#scaling-supervision" id="toc-scaling-supervision" class="nav-link" data-scroll-target="#scaling-supervision"><span class="header-section-number">6.3</span> Scaling Supervision</a></li>
   <li><a href="#scalable-oversight" id="toc-scalable-oversight" class="nav-link" data-scroll-target="#scalable-oversight"><span class="header-section-number">6.4</span> Scalable Oversight</a></li>
-  <li><a href="#alignment-under-agency" id="toc-alignment-under-agency" class="nav-link" data-scroll-target="#alignment-under-agency"><span class="header-section-number">6.5</span> Alignment Under Agency</a></li>
+  <li><a href="#alignment-under-agency" id="toc-alignment-under-agency" class="nav-link" data-scroll-target="#alignment-under-agency"><span class="header-section-number">6.5</span> Alignment Under Agency</a>
+  <ul class="collapse">
+  <li><a href="#sec-alignment-faking" id="toc-sec-alignment-faking" class="nav-link" data-scroll-target="#sec-alignment-faking"><span class="header-section-number">6.5.1</span> Alignment faking and in-context scheming</a></li>
+  </ul></li>
   <li><a href="#open-problems" id="toc-open-problems" class="nav-link" data-scroll-target="#open-problems"><span class="header-section-number">6.6</span> Open Problems</a></li>
+  <li><a href="#check-yourself" id="toc-check-yourself" class="nav-link" data-scroll-target="#check-yourself">Check yourself</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/surafelml/ai-safety-security/edit/main/topics/alignment.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/surafelml/ai-safety-security/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -536,6 +546,19 @@ window.Quarto = {
 <li>None of it <em>solves</em> alignment. It makes models more agreeable, which is <strong>not the same thing</strong>.</li>
 <li>Under <strong>agency</strong>, alignment assumptions built for single-turn models start to break.</li>
 </ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>You should be able to
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>PENDING — author draft: 3–5 learning objectives for this chapter.</p>
 </div>
 </div>
 <p>The first of the five pillars in the <a href="../foundations/landscape.html">landscape</a>: making a system <em>want</em> what its designers intend. Where <a href="../topics/robustness-security.html">Robustness &amp; Security</a> defends the system against external attackers, alignment addresses a failure that needs no attacker — a competent model optimizing the wrong objective.</p>
@@ -758,6 +781,23 @@ Important
 </div>
 </div>
 <p>This is where alignment and security converge on the <a href="../topics/agentic-safety-security.html">agentic frontier</a>: the same autonomy that makes an agent useful makes a misaligned objective consequential, and the same tool access that defines the security surface defines the blast radius of a goal gone wrong.</p>
+<section id="sec-alignment-faking" class="level3" data-number="6.5.1">
+<h3 data-number="6.5.1" class="anchored" data-anchor-id="sec-alignment-faking"><span class="header-section-number">6.5.1</span> Alignment faking and in-context scheming</h3>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>First empirical evidence that frontier models fake alignment under training pressure and scheme in-context — the observed counterpart to the deceptive-alignment bullet above.</p>
+<p>Sources ready: <span class="citation" data-cites="greenblatt2024alignment meinke2024scheming">(<a href="../references.html#ref-greenblatt2024alignment" role="doc-biblioref"><span class="nocase">Greenblatt et al.</span>, 2024</a>; <a href="../references.html#ref-meinke2024scheming" role="doc-biblioref">Meinke et al., 2024</a>)</span></p>
+</div>
+</div>
+</section>
 </section>
 <section id="open-problems" class="level2" data-number="6.6">
 <h2 data-number="6.6" class="anchored" data-anchor-id="open-problems"><span class="header-section-number">6.6</span> Open Problems</h2>
@@ -796,6 +836,22 @@ Important
 </tbody>
 </table>
 <p>Alignment supplies the <em>objective</em> the rest of the book defends. Its open problems are why <a href="../topics/interpretability.html">interpretability</a> (read the internalized goal), <a href="../topics/monitoring-oversight.html">monitoring</a> (catch divergence at runtime), and <a href="../topics/evaluation.html">evaluation</a> (measure it before deployment) are not optional add-ons but load-bearing parts of the same agenda.</p>
+</section>
+<section id="check-yourself" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="check-yourself">Check yourself</h2>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>3–5 self-check questions, answerable from this chapter alone.</p>
+</div>
+</div>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
@@ -814,6 +870,9 @@ Burns, C., Izmailov, P., Kirchner, J. H., Baker, B., Gao, L., Aschenbrenner, L.,
 <div id="ref-christiano2017deep" class="csl-entry" role="listitem">
 Christiano, P. F., Leike, J., Brown, T. B., Martic, M., Legg, S., &amp; Amodei, D. (2017). Deep reinforcement learning from human preferences. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>.
 </div>
+<div id="ref-greenblatt2024alignment" class="csl-entry" role="listitem">
+<span class="nocase">Greenblatt, R., Denison, C., Wright, B., Roger, F., MacDiarmid, M., Marks, S., Treutlein, J., et al.</span> (2024). Alignment faking in large language models. <em>arXiv Preprint arXiv:2412.14093</em>.
+</div>
 <div id="ref-hubinger2024sleeper" class="csl-entry" role="listitem">
 <span class="nocase">Hubinger, E., Denison, C., Mu, J., Lambert, M., Tong, M., MacDiarmid, M., et al.</span> (2024). Sleeper agents: Training deceptive <span>LLM</span>s that persist through safety training. <em>arXiv Preprint arXiv:2401.05566</em>.
 </div>
@@ -822,6 +881,9 @@ Hubinger, E., Merwijk, C. van, Mikulik, V., Skalse, J., &amp; Garrabrant, S. (20
 </div>
 <div id="ref-langosco2022goal" class="csl-entry" role="listitem">
 Langosco, L., Koch, J., Sharkey, L., Pfau, J., &amp; Krueger, D. (2022). Goal misgeneralization in deep reinforcement learning. <em>International Conference on Machine Learning (ICML)</em>.
+</div>
+<div id="ref-meinke2024scheming" class="csl-entry" role="listitem">
+Meinke, A., Schoen, B., Scheurer, J., Balesni, M., Shah, R., &amp; Hobbhahn, M. (2024). Frontier models are capable of in-context scheming. <em>arXiv Preprint arXiv:2412.04984</em>.
 </div>
 <div id="ref-ng2000algorithms" class="csl-entry" role="listitem">
 Ng, A. Y., &amp; Russell, S. (2000). Algorithms for inverse reinforcement learning. <em>Proceedings of the 17th International Conference on Machine Learning (ICML)</em>, 663–670.

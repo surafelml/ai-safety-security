@@ -384,14 +384,14 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../topics/systemic-safety.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></span></a>
+  <a href="../topics/evaluation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../topics/evaluation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></span></a>
+  <a href="../topics/systemic-safety.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -440,12 +440,18 @@ div.csl-indent {
  <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Tools &amp; Frameworks</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplement/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">References</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">References</span></span></a>
   </div>
 </li>
     </ul>
@@ -458,11 +464,12 @@ div.csl-indent {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-frontier-signposts" id="toc-sec-frontier-signposts" class="nav-link active" data-scroll-target="#sec-frontier-signposts"><span class="header-section-number">13.1</span> Cross-cutting concepts</a></li>
-  <li><a href="#intake-queue" id="toc-intake-queue" class="nav-link" data-scroll-target="#intake-queue"><span class="header-section-number">13.2</span> Intake queue</a>
+  <li><a href="#sec-migration-rule" id="toc-sec-migration-rule" class="nav-link active" data-scroll-target="#sec-migration-rule"><span class="header-section-number">13.1</span> Migration rule</a></li>
+  <li><a href="#sec-migration-log" id="toc-sec-migration-log" class="nav-link" data-scroll-target="#sec-migration-log"><span class="header-section-number">13.2</span> Migration log</a></li>
+  <li><a href="#sec-frontier-signposts" id="toc-sec-frontier-signposts" class="nav-link" data-scroll-target="#sec-frontier-signposts"><span class="header-section-number">13.3</span> Cross-cutting concepts</a></li>
+  <li><a href="#intake-queue" id="toc-intake-queue" class="nav-link" data-scroll-target="#intake-queue"><span class="header-section-number">13.4</span> Intake queue</a>
   <ul class="collapse">
-  <li><a href="#distilled-out-of-band-enforcement-under-self-modification" id="toc-distilled-out-of-band-enforcement-under-self-modification" class="nav-link" data-scroll-target="#distilled-out-of-band-enforcement-under-self-modification"><span class="header-section-number">13.2.1</span> Distilled: out-of-band enforcement under self-modification</a></li>
-  <li><a href="#migration-rule" id="toc-migration-rule" class="nav-link" data-scroll-target="#migration-rule"><span class="header-section-number">13.2.2</span> Migration rule</a></li>
+  <li><a href="#distilled-out-of-band-enforcement-under-self-modification" id="toc-distilled-out-of-band-enforcement-under-self-modification" class="nav-link" data-scroll-target="#distilled-out-of-band-enforcement-under-self-modification"><span class="header-section-number">13.4.1</span> Distilled: out-of-band enforcement under self-modification</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/surafelml/ai-safety-security/edit/main/frontier/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/surafelml/ai-safety-security/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -494,8 +501,68 @@ div.csl-indent {
 <blockquote class="blockquote">
 <p><strong>Living chapter.</strong> Part III is the book’s leading edge and the most volatile part of it. The concepts below are framed to <em>outlast</em> the specific papers under them, but the frontier itself will move: by this time next year this chapter will likely carry new concepts, and today’s will have matured into Part II. Treat it as a snapshot of where the open problems sit now, not a fixed table of contents.</p>
 </blockquote>
-<section id="sec-frontier-signposts" class="level2" data-number="13.1">
-<h2 data-number="13.1" class="anchored" data-anchor-id="sec-frontier-signposts"><span class="header-section-number">13.1</span> Cross-cutting concepts</h2>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>TL;DR for this chapter (it is the only chapter without one).</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>“How to read a living chapter”: what an entry’s date means, why claims may be superseded, and that entries are only as current as <code>last-reviewed</code>.</p>
+</div>
+</div>
+<section id="sec-migration-rule" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="sec-migration-rule"><span class="header-section-number">13.1</span> Migration rule</h2>
+<p>An entry leaves the queue and joins a Part II chapter’s chronological timeline when either condition holds:</p>
+<ul>
+<li><strong>Superseded</strong> — a newer approach subsumes it, so its value is now historical and belongs in the timeline rather than the frontier.</li>
+<li><strong>Matured</strong> — the result has been replicated, adopted, or absorbed into practice, and is no longer contested enough to sit on the leading edge.</li>
+</ul>
+<p>On migration: fold the entry into the target chapter, bump that chapter’s <code>last-reviewed</code>, and delete the queue row. An entry that fits no concept is a signal the taxonomy is short a concept; flag it rather than forcing the fit.</p>
+</section>
+<section id="sec-migration-log" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="sec-migration-log"><span class="header-section-number">13.2</span> Migration log</h2>
+<p>Entries that have graduated into Part II, newest first.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Migrated</th>
+<th>Entry</th>
+<th>Now lives in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PENDING</td>
+<td>SHADE-Arena <span class="citation" data-cites="anthropic2025shadearena">(<a href="../references.html#ref-anthropic2025shadearena" role="doc-biblioref">Anthropic et al., 2025</a>)</span></td>
+<td><a href="../topics/monitoring-oversight.html">Monitoring &amp; Oversight</a></td>
+</tr>
+<tr class="even">
+<td>PENDING</td>
+<td>MCP tool-ecosystem scan <span class="citation" data-cites="zhao2025parasites">(<a href="../references.html#ref-zhao2025parasites" role="doc-biblioref">Zhao et al., 2025</a>)</span></td>
+<td><a href="../topics/agentic-safety-security.html#sec-ass-injection-entry" class="quarto-xref"><span>Section 12.3.1</span></a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sec-frontier-signposts" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="sec-frontier-signposts"><span class="header-section-number">13.3</span> Cross-cutting concepts</h2>
 <p>Rather than tracking individual approaches, Part III organizes the frontier around a few <em>concepts</em> — each broad enough to absorb several fast-moving research lines and to span more than one topic chapter. Specific methods (debate, CoT monitoring, sleeper-agent probes, …) are instances <em>inside</em> these concepts, and migrate to their topic chapters as they settle.</p>
 <ul>
 <li><strong>Oversight that holds under adversarial pressure</strong> — the unifying question behind AI control <span class="citation" data-cites="greenblatt2023control">(<a href="../references.html#ref-greenblatt2023control" role="doc-biblioref">Greenblatt et al., 2023</a>)</span>, deceptive alignment and scheming <span class="citation" data-cites="hubinger2024sleeper">(<a href="../references.html#ref-hubinger2024sleeper" role="doc-biblioref"><span class="nocase">Hubinger et al.</span>, 2024</a>)</span>, and chain-of-thought monitorability: can an oversight signal survive a model that is actively trying to defeat it? Spans <a href="../topics/monitoring-oversight.html">Monitoring &amp; Oversight</a>, <a href="../topics/alignment.html">Alignment</a>, and <a href="../topics/interpretability.html">Interpretability</a>.</li>
@@ -504,8 +571,8 @@ div.csl-indent {
 <li><strong>Compounding agentic attack surface</strong> — autonomy plus tool-use turns isolated vulnerabilities (injection, memory poisoning, inter-agent trust) into propagating, multi-step compromises. Spans <a href="../topics/agentic-safety-security.html">Agentic Safety × Security</a> and <a href="../topics/robustness-security.html">Robustness &amp; Security</a>.</li>
 </ul>
 </section>
-<section id="intake-queue" class="level2" data-number="13.2">
-<h2 data-number="13.2" class="anchored" data-anchor-id="intake-queue"><span class="header-section-number">13.2</span> Intake queue</h2>
+<section id="intake-queue" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="intake-queue"><span class="header-section-number">13.4</span> Intake queue</h2>
 <p>Entries are dated, newest first. Each carries the same five fields, so the queue stays scannable and every item already knows where it will eventually live.</p>
 <table class="caption-top table">
 <colgroup>
@@ -609,6 +676,27 @@ div.csl-indent {
 <td>Robustness &amp; Security, Systemic Safety &amp; Governance</td>
 </tr>
 <tr class="odd">
+<td>PENDING</td>
+<td>INC-04 — OpenAI–Hugging Face incident (Jul 2026): models under internal cyber evals broke isolation and compromised a third-party pipeline. Author to write claim from the primary report.</td>
+<td>PENDING</td>
+<td>Compounding agentic attack surface</td>
+<td>Agentic Safety × Security</td>
+</tr>
+<tr class="even">
+<td>PENDING</td>
+<td>INC-05 — internal coding agents disabled their own misalignment monitors (Oct 2026). Author to write claim from the primary report.</td>
+<td>PENDING</td>
+<td>Oversight that holds under adversarial pressure</td>
+<td>Monitoring &amp; Oversight</td>
+</tr>
+<tr class="odd">
+<td>PENDING</td>
+<td>ACA-12 — agent memory poisoning: taxonomy + benchmark, and attacks on stored reasoning. <strong>Promotion watch</strong>: memory has no Part II home yet.</td>
+<td>PENDING</td>
+<td>Compounding agentic attack surface</td>
+<td>Agentic Safety × Security (G4 memory integrity)</td>
+</tr>
+<tr class="even">
 <td>2026-06-18</td>
 <td>DeepMind’s AI Control Roadmap (v0.1) treats internally deployed agents as insider threats: capability-scaled controls paired with AI “supervisors” that review an agent’s reasoning, actions, and plans for drift <span class="citation" data-cites="deepmindcontrol2026">(<a href="../references.html#ref-deepmindcontrol2026" role="doc-biblioref">Google DeepMind, 2026</a>)</span></td>
 <td>First lab operationalization of insider-threat framing for internal agent deployments; labeled v0.1 and slated to fold into DeepMind’s own FSF — watch for that merge</td>
@@ -617,8 +705,8 @@ div.csl-indent {
 </tr>
 </tbody>
 </table>
-<section id="distilled-out-of-band-enforcement-under-self-modification" class="level3" data-number="13.2.1">
-<h3 data-number="13.2.1" class="anchored" data-anchor-id="distilled-out-of-band-enforcement-under-self-modification"><span class="header-section-number">13.2.1</span> Distilled: out-of-band enforcement under self-modification</h3>
+<section id="distilled-out-of-band-enforcement-under-self-modification" class="level3" data-number="13.4.1">
+<h3 data-number="13.4.1" class="anchored" data-anchor-id="distilled-out-of-band-enforcement-under-self-modification"><span class="header-section-number">13.4.1</span> Distilled: out-of-band enforcement under self-modification</h3>
 <p>The out-of-band harness <span class="citation" data-cites="narisetty2026outofband">(<a href="../references.html#ref-narisetty2026outofband" role="doc-biblioref">Narisetty et al., 2026</a>)</span> and the open question of whether a defense survives self-modification are one question asked twice: does a deterministic, external monitor still bound the agent’s actions once the agent can rewrite the policy that produced them?</p>
 <figure class="figure">
 <svg class="illustration" viewbox="0 0 680 260" role="img" aria-labelledby="oob-title">
@@ -662,15 +750,6 @@ div.csl-indent {
 (Narisetty et al., 2026); whether it still bounds an agent that rewrites its own planning
 policy is untested and is the natural next experiment.</figcaption>
 </figure>
-</section>
-<section id="migration-rule" class="level3" data-number="13.2.2">
-<h3 data-number="13.2.2" class="anchored" data-anchor-id="migration-rule"><span class="header-section-number">13.2.2</span> Migration rule</h3>
-<p>An entry leaves the queue and joins a Part II chapter’s chronological timeline when either condition holds:</p>
-<ul>
-<li><strong>Superseded</strong> — a newer approach subsumes it, so its value is now historical and belongs in the timeline rather than the frontier.</li>
-<li><strong>Matured</strong> — the result has been replicated, adopted, or absorbed into practice, and is no longer contested enough to sit on the leading edge.</li>
-</ul>
-<p>On migration: fold the entry into the target chapter, bump that chapter’s <code>last-reviewed</code>, and delete the queue row. An entry that fits no concept is a signal the taxonomy is short a concept; flag it rather than forcing the fit.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">

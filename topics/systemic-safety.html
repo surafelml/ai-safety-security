@@ -8,7 +8,7 @@
 
 <meta name="description" content="Society-scale risk and the governance layer around deployed AI — catastrophic risk, frontier safety frameworks, standards and regulation, disclosure, and ecosystem governance.">
 
-<title>10&nbsp; Systemic Safety &amp; Governance – AI Safety &amp; Security</title>
+<title>11&nbsp; Systemic Safety &amp; Governance – AI Safety &amp; Security</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -57,8 +57,8 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../topics/evaluation.html" rel="next">
-<link href="../topics/monitoring-oversight.html" rel="prev">
+<link href="../topics/agentic-safety-security.html" rel="next">
+<link href="../topics/evaluation.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -314,7 +314,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../topics/alignment.html">II — Topics</a></li><li class="breadcrumb-item"><a href="../topics/systemic-safety.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../topics/alignment.html">II — Topics</a></li><li class="breadcrumb-item"><a href="../topics/systemic-safety.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -413,14 +413,14 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../topics/systemic-safety.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></span></a>
+  <a href="../topics/evaluation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../topics/evaluation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></span></a>
+  <a href="../topics/systemic-safety.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -469,12 +469,18 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Tools &amp; Frameworks</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../supplement/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">References</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">References</span></span></a>
   </div>
 </li>
     </ul>
@@ -487,12 +493,13 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#why-a-separate-pillar" id="toc-why-a-separate-pillar" class="nav-link active" data-scroll-target="#why-a-separate-pillar"><span class="header-section-number">10.1</span> Why a Separate Pillar</a></li>
-  <li><a href="#frontier-safety-frameworks" id="toc-frontier-safety-frameworks" class="nav-link" data-scroll-target="#frontier-safety-frameworks"><span class="header-section-number">10.2</span> Frontier Safety Frameworks</a></li>
-  <li><a href="#standards-regulation" id="toc-standards-regulation" class="nav-link" data-scroll-target="#standards-regulation"><span class="header-section-number">10.3</span> Standards &amp; Regulation</a></li>
-  <li><a href="#disclosure-safety-cases" id="toc-disclosure-safety-cases" class="nav-link" data-scroll-target="#disclosure-safety-cases"><span class="header-section-number">10.4</span> Disclosure &amp; Safety Cases</a></li>
-  <li><a href="#ecosystem-compute-governance" id="toc-ecosystem-compute-governance" class="nav-link" data-scroll-target="#ecosystem-compute-governance"><span class="header-section-number">10.5</span> Ecosystem &amp; Compute Governance</a></li>
-  <li><a href="#open-problems" id="toc-open-problems" class="nav-link" data-scroll-target="#open-problems"><span class="header-section-number">10.6</span> Open Problems</a></li>
+  <li><a href="#why-a-separate-pillar" id="toc-why-a-separate-pillar" class="nav-link active" data-scroll-target="#why-a-separate-pillar"><span class="header-section-number">11.1</span> Why a Separate Pillar</a></li>
+  <li><a href="#frontier-safety-frameworks" id="toc-frontier-safety-frameworks" class="nav-link" data-scroll-target="#frontier-safety-frameworks"><span class="header-section-number">11.2</span> Frontier Safety Frameworks</a></li>
+  <li><a href="#standards-regulation" id="toc-standards-regulation" class="nav-link" data-scroll-target="#standards-regulation"><span class="header-section-number">11.3</span> Standards &amp; Regulation</a></li>
+  <li><a href="#disclosure-safety-cases" id="toc-disclosure-safety-cases" class="nav-link" data-scroll-target="#disclosure-safety-cases"><span class="header-section-number">11.4</span> Disclosure &amp; Safety Cases</a></li>
+  <li><a href="#ecosystem-compute-governance" id="toc-ecosystem-compute-governance" class="nav-link" data-scroll-target="#ecosystem-compute-governance"><span class="header-section-number">11.5</span> Ecosystem &amp; Compute Governance</a></li>
+  <li><a href="#open-problems" id="toc-open-problems" class="nav-link" data-scroll-target="#open-problems"><span class="header-section-number">11.6</span> Open Problems</a></li>
+  <li><a href="#check-yourself" id="toc-check-yourself" class="nav-link" data-scroll-target="#check-yourself">Check yourself</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/surafelml/ai-safety-security/edit/main/topics/systemic-safety.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/surafelml/ai-safety-security/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -500,9 +507,9 @@ window.Quarto = {
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../topics/alignment.html">II — Topics</a></li><li class="breadcrumb-item"><a href="../topics/systemic-safety.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../topics/alignment.html">II — Topics</a></li><li class="breadcrumb-item"><a href="../topics/systemic-safety.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></h1>
+<h1 class="title"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Systemic Safety &amp; Governance</span></h1>
 </div>
 
 
@@ -537,9 +544,22 @@ window.Quarto = {
 </ul>
 </div>
 </div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>You should be able to
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>PENDING — author draft: 3–5 learning objectives for this chapter.</p>
+</div>
+</div>
 <p>The four preceding pillars work at the level of a model or an agent. Systemic safety is the fifth: risk that is <em>not</em> contained in any single system — harm that emerges from deployment at scale, from interaction with society, and from the incentives of the actors who build and run these systems. Its toolkit is not loss functions and monitors but frameworks, standards, and disclosure — the layer that decides <em>whether and how</em> a capable system reaches the world.</p>
-<section id="why-a-separate-pillar" class="level2" data-number="10.1">
-<h2 data-number="10.1" class="anchored" data-anchor-id="why-a-separate-pillar"><span class="header-section-number">10.1</span> Why a Separate Pillar</h2>
+<section id="why-a-separate-pillar" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="why-a-separate-pillar"><span class="header-section-number">11.1</span> Why a Separate Pillar</h2>
 <p>A perfectly <a href="../topics/alignment.html">aligned</a>, <a href="../topics/robustness-security.html">robust</a>, well-<a href="../topics/monitoring-oversight.html">monitored</a> model can still produce society-scale harm. Standard risk decomposition makes the aggregate exposure explicit:</p>
 <p><span class="math display">\[
 \mathcal{R} = \sum_i P(\text{hazard}_i) \times P(\text{safeguard fails} \mid \text{hazard}_i) \times \text{Severity}_i
@@ -611,8 +631,8 @@ window.Quarto = {
 <figcaption>Governance runs from voluntary lab commitments through consensus standards and disclosure to binding regulation — increasing bindingness, decreasing agility.</figcaption>
 </figure>
 </section>
-<section id="frontier-safety-frameworks" class="level2" data-number="10.2">
-<h2 data-number="10.2" class="anchored" data-anchor-id="frontier-safety-frameworks"><span class="header-section-number">10.2</span> Frontier Safety Frameworks</h2>
+<section id="frontier-safety-frameworks" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="frontier-safety-frameworks"><span class="header-section-number">11.2</span> Frontier Safety Frameworks</h2>
 <p>The lab-side response: voluntary commitments tying deployment to <em>capability thresholds</em>. Anthropic’s Responsible Scaling Policy (RSP) <span class="citation" data-cites="anthropicrsp2026">(<a href="../references.html#ref-anthropicrsp2026" role="doc-biblioref">Anthropic, 2026</a>)</span>, OpenAI’s Preparedness Framework <span class="citation" data-cites="openai2026governance">(<a href="../references.html#ref-openai2026governance" role="doc-biblioref">OpenAI, 2026</a>)</span>, and DeepMind’s Frontier Safety Framework (FSF) <span class="citation" data-cites="deepmindfsf2026">(<a href="../references.html#ref-deepmindfsf2026" role="doc-biblioref">Google DeepMind, 2026</a>)</span> share a structure — define dangerous-capability levels (CBRN, cyber, autonomy), commit to evaluations that detect when a model crosses one, and gate deployment on safeguards matched to that level. The <a href="../topics/evaluation.html">evaluation</a> chapter covers the measurement side; here the point is governance: thresholds turn an open-ended risk question into a pre-committed <em>if-capability-then-safeguard</em> rule. Their weakness is also structural — voluntary, self-assessed, and only as strong as the evaluations that trigger them.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -628,8 +648,8 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="standards-regulation" class="level2" data-number="10.3">
-<h2 data-number="10.3" class="anchored" data-anchor-id="standards-regulation"><span class="header-section-number">10.3</span> Standards &amp; Regulation</h2>
+<section id="standards-regulation" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="standards-regulation"><span class="header-section-number">11.3</span> Standards &amp; Regulation</h2>
 <div class="callout callout-style-default callout-caution callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -701,8 +721,8 @@ window.Quarto = {
 </table>
 <p>The through-line: standards convert the technical pillars into <em>auditable process</em> and regulation makes some of that process mandatory — the mechanism by which safety research becomes deployment constraint.</p>
 </section>
-<section id="disclosure-safety-cases" class="level2" data-number="10.4">
-<h2 data-number="10.4" class="anchored" data-anchor-id="disclosure-safety-cases"><span class="header-section-number">10.4</span> Disclosure &amp; Safety Cases</h2>
+<section id="disclosure-safety-cases" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="disclosure-safety-cases"><span class="header-section-number">11.4</span> Disclosure &amp; Safety Cases</h2>
 <p>Governance needs evidence. The disclosure layer supplies it:</p>
 <ul>
 <li><p><strong>Model &amp; system cards</strong> — documented capabilities, limitations, evaluations, and intended use; the baseline transparency artifact.</p></li>
@@ -726,16 +746,16 @@ Important
 </div>
 </div>
 </section>
-<section id="ecosystem-compute-governance" class="level2" data-number="10.5">
-<h2 data-number="10.5" class="anchored" data-anchor-id="ecosystem-compute-governance"><span class="header-section-number">10.5</span> Ecosystem &amp; Compute Governance</h2>
+<section id="ecosystem-compute-governance" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="ecosystem-compute-governance"><span class="header-section-number">11.5</span> Ecosystem &amp; Compute Governance</h2>
 <p>Governance also targets the supply chain and the information environment:</p>
 <ul>
 <li><strong>Provenance &amp; content authenticity</strong> — watermarking and C2PA-style signed provenance to keep the information ecosystem legible as synthetic content scales (tooled in <a href="../supplement/tooling.html">Tools &amp; Frameworks</a>).</li>
 <li><strong>Compute &amp; hardware-enabled mechanisms</strong> <span class="citation" data-cites="sastry2024computing">(<a href="../references.html#ref-sastry2024computing" role="doc-biblioref"><span class="nocase">Sastry et al.</span>, 2024</a>)</span> — using the concentration of frontier training in identifiable compute as a governance lever (reporting thresholds, hardware-level verification).</li>
 </ul>
 </section>
-<section id="open-problems" class="level2" data-number="10.6">
-<h2 data-number="10.6" class="anchored" data-anchor-id="open-problems"><span class="header-section-number">10.6</span> Open Problems</h2>
+<section id="open-problems" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="open-problems"><span class="header-section-number">11.6</span> Open Problems</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -767,6 +787,22 @@ Important
 </tbody>
 </table>
 <p>Systemic safety is where the book’s technical content meets the world: it is the layer that decides whether an <a href="../topics/alignment.html">aligned</a>, <a href="../topics/robustness-security.html">secure</a>, <a href="../topics/interpretability.html">interpretable</a>, <a href="../topics/monitoring-oversight.html">monitored</a> system is actually allowed to act — and the layer that must absorb the harms no single system was built to prevent.</p>
+</section>
+<section id="check-yourself" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="check-yourself">Check yourself</h2>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>3–5 self-check questions, answerable from this chapter alone.</p>
+</div>
+</div>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
@@ -1339,13 +1375,13 @@ OpenAI. (2026). <em><span>OpenAI</span> frontier governance framework</em>. <a h
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../topics/monitoring-oversight.html" class="pagination-link" aria-label="Monitoring &amp; Oversight">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Monitoring &amp; Oversight</span></span>
+      <a href="../topics/evaluation.html" class="pagination-link" aria-label="Evaluation &amp; Benchmarks">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../topics/evaluation.html" class="pagination-link" aria-label="Evaluation &amp; Benchmarks">
-        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../topics/agentic-safety-security.html" class="pagination-link" aria-label="Agentic Safety × Security">
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Agentic Safety × Security</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
