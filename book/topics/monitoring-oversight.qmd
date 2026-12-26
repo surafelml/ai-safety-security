@@ -2,7 +2,7 @@
 title: "Monitoring & Oversight"
 description: "Overseeing deployed agents and intervening when behavior turns dangerous — runtime monitors, scalable oversight, AI control, and intervention architectures."
 created: 2026-04-26
-last-reviewed: 2026-06-20
+last-reviewed: 2026-12-26
 maturity: topic
 ---
 
@@ -122,7 +122,7 @@ $$
 
 Cheap supervision transfers — $\Delta$ shrinks substantially — but never closes.
 
-**Debate** [@bowman2022measuring] — two agents argue opposing positions; a weaker verifier
+**Debate** [@irving2018debate] — two agents argue opposing positions; a weaker verifier
 $V$ judges. The bet: an honest debater can always rebut a false claim, so $V$ detects
 dishonesty even on tasks it cannot solve directly. If the bet holds,
 
