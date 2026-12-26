@@ -6,6 +6,7 @@ on:
     paths:
       - 'book/**'
       - 'environment.yml'
+      - 'scripts/**'
       - '.github/workflows/publish.yml'
   workflow_dispatch:
 
@@ -31,6 +32,9 @@ jobs:
 
       - name: Install Jupyter (for executable Python cells)
         run: pip install --quiet jupyter ipykernel
+
+      - name: Integrity check (blocks deploy on failure)
+        run: bash scripts/check.sh
 
       - name: Render & publish to gh-pages
         uses: quarto-dev/quarto-actions/publish@v2
