@@ -14,6 +14,10 @@ maturity: topic
 - Monitoring without the power to intervene is only **logging**.
 :::
 
+::: {.callout-note title="You should be able to"}
+PENDING — author draft: 3–5 learning objectives for this chapter.
+:::
+
 [Alignment](alignment.qmd) shapes the objective before deployment;
 [interpretability](interpretability.qmd) reads mechanism. Monitoring is the *runtime* line
 of defense — the assumption that the first two are imperfect, and that a deployed agent
@@ -217,3 +221,9 @@ the limit, must hold against a model actively working to defeat it. That is why 
 runs straight into [interpretability](interpretability.qmd) (monitor mechanism, not
 behavior) and [agentic safety × security](agentic-safety-security.qmd) (oversee the
 composed system, not just its parts).
+
+## Check yourself {.unnumbered}
+
+::: {.callout-warning title="PENDING — author draft"}
+3–5 self-check questions, answerable from this chapter alone.
+:::

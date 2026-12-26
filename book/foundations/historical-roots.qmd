@@ -14,6 +14,10 @@ maturity: foundations
 - All three hand off to *Concrete Problems in AI Safety* (2016), where the empirical era begins.
 :::
 
+::: {.callout-note title="You should be able to"}
+PENDING — author draft: 3–5 learning objectives for this chapter.
+:::
+
 AI safety is not new — the problem was named decades before the methods. Three lineages
 converge into today's field.
 
@@ -106,4 +110,10 @@ reframed them as tractable empirical ML problems — where the
 The 2016 shift from *philosophical* to *empirical* framing is what made the field tractable,
 and what makes every later chapter possible. Problems that were arguments became problems
 that could be **measured, benchmarked, and defended against**.
+:::
+
+## Check yourself {.unnumbered}
+
+::: {.callout-warning title="PENDING — author draft"}
+3–5 self-check questions, answerable from this chapter alone.
 :::

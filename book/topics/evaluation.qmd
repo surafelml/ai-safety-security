@@ -15,6 +15,10 @@ maturity: topic
 - Benchmark tables live in the [catalog](../supplement/benchmarks.qmd); this chapter is the framework.
 :::
 
+::: {.callout-note title="You should be able to"}
+PENDING — author draft: 3–5 learning objectives for this chapter.
+:::
+
 Evaluation determines what deployed AI systems can and cannot do — including what they
 can and cannot be *made* to do. It is not a single methodology but a research discipline
 that has passed through distinct generations, each revealing blind spots in the generation
@@ -427,3 +431,9 @@ rather than properties of any component — is an open problem.
 | **Autonomous R&D evaluation** | RE-Bench [@wijk2024rebench] is a starting point; the self-improvement regime (where the agent improves the evaluation itself) has no established benchmark |
 
 The deeper problem: the model under evaluation and the models used to evaluate it are trained on overlapping data. Capability improvements that make a model better at tasks also make it better at evading evaluation — the benchmark and the subject improve together.
+
+## Check yourself {.unnumbered}
+
+::: {.callout-warning title="PENDING — author draft"}
+3–5 self-check questions, answerable from this chapter alone.
+:::

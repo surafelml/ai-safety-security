@@ -14,6 +14,10 @@ maturity: topic
 - Under **agency**, alignment assumptions built for single-turn models start to break.
 :::
 
+::: {.callout-note title="You should be able to"}
+PENDING — author draft: 3–5 learning objectives for this chapter.
+:::
+
 The first of the five pillars in the [landscape](../foundations/landscape.qmd):
 making a system *want* what its designers intend. Where
 [Robustness & Security](robustness-security.qmd) defends the system against external
@@ -289,3 +293,9 @@ why [interpretability](interpretability.qmd) (read the internalized goal),
 [monitoring](monitoring-oversight.qmd) (catch divergence at runtime), and
 [evaluation](evaluation.qmd) (measure it before deployment) are not optional add-ons but
 load-bearing parts of the same agenda.
+
+## Check yourself {.unnumbered}
+
+::: {.callout-warning title="PENDING — author draft"}
+3–5 self-check questions, answerable from this chapter alone.
+:::

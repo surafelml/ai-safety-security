@@ -15,6 +15,10 @@ jupyter: python3
 - Defense is **layered across the loop** (perceive → plan → act → memory), and every layer trades safety against utility.
 :::
 
+::: {.callout-note title="You should be able to"}
+PENDING — author draft: 3–5 learning objectives for this chapter.
+:::
+
 Every preceding chapter converges here. The
 [foundation](../foundations/security-foundations.qmd) established why safety and security
 split into two tracks — and why agentic systems are the seam where they reunite.
@@ -791,3 +795,9 @@ as of last review, and the gap the [Frontier](../frontier/index.qmd) chapter tra
 The research program — scalable oversight, interpretability, safety cases, AI control —
 is the attempt to close the remaining gaps. The evaluation program measures whether
 they do.
+
+## Check yourself {.unnumbered}
+
+::: {.callout-warning title="PENDING — author draft"}
+3–5 self-check questions, answerable from this chapter alone.
+:::

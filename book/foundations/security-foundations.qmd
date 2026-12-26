@@ -14,6 +14,10 @@ jupyter: python3
 - The dominant failure mode shifts from "model says something wrong" to **system-level compromise**.
 :::
 
+::: {.callout-note title="You should be able to"}
+PENDING — author draft: 3–5 learning objectives for this chapter.
+:::
+
 The structural baseline for the rest of the book — where [landscape](landscape.qmd) gave chronology, this gives the taxonomy topic chapters build on:
 
 - safety vs. security — how they divide and interlock
@@ -372,3 +376,9 @@ The global synthesis in the *International AI Safety Report* [@intlaisafety2025;
 this matters at scale: risk spans malicious use, malfunction, and structural systemic
 failure — the same three bands the topic chapters return to. The systemic, catastrophic end
 of that spectrum is mapped in detail by the Center for AI Safety [@hendrycks2023catastrophic].
+
+## Check yourself {.unnumbered}
+
+::: {.callout-warning title="PENDING — author draft"}
+3–5 self-check questions, answerable from this chapter alone.
+:::
