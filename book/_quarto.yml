@@ -37,6 +37,7 @@ book:
         - supplement/technical-notes.qmd
         - supplement/benchmarks.qmd
         - supplement/tooling.qmd
+        - supplement/glossary.qmd
     - references.qmd
 
 bibliography: references.bib

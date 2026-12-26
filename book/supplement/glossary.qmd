@@ -1,0 +1,11 @@
+---
+title: "Glossary"
+description: "Terms used across the book, with the chapter that defines each."
+created: 2026-12-26
+last-reviewed: 2026-12-26
+maturity: foundations
+---
+
+::: {.callout-warning title="PENDING — author draft"}
+Term | one-line definition | defining chapter. Seed candidates: agent, autonomy level, prompt injection, jailbreak, scalable oversight, AI control, superposition, SAE, safety case, capability threshold, migration (frontier).
+:::
