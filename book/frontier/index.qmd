@@ -15,6 +15,29 @@ continuously evolving.
 > itself will move: by this time next year this chapter will likely carry new concepts, and
 > today's will have matured into Part II. Treat it as a snapshot of where the open problems
 > sit now, not a fixed table of contents.
+## Migration rule {#sec-migration-rule}
+
+An entry leaves the queue and joins a Part II chapter's chronological timeline when either
+condition holds:
+
+- **Superseded** — a newer approach subsumes it, so its value is now historical and belongs in
+  the timeline rather than the frontier.
+- **Matured** — the result has been replicated, adopted, or absorbed into practice, and is no
+  longer contested enough to sit on the leading edge.
+
+On migration: fold the entry into the target chapter, bump that chapter's `last-reviewed`, and
+delete the queue row. An entry that fits no concept is a signal the taxonomy is short a
+concept; flag it rather than forcing the fit.
+
+## Migration log {#sec-migration-log}
+
+Entries that have graduated into Part II, newest first.
+
+| Migrated | Entry | Now lives in |
+|---|---|---|
+| PENDING | SHADE-Arena [@anthropic2025shadearena] | [Monitoring & Oversight](../topics/monitoring-oversight.qmd) |
+| PENDING | MCP tool-ecosystem scan [@zhao2025parasites] | @sec-ass-injection-entry |
+
 
 ## Cross-cutting concepts {#sec-frontier-signposts}
 
@@ -122,17 +145,3 @@ them?
 policy is untested and is the natural next experiment.</figcaption>
 </figure>
 ```
-
-### Migration rule
-
-An entry leaves the queue and joins a Part II chapter's chronological timeline when either
-condition holds:
-
-- **Superseded** — a newer approach subsumes it, so its value is now historical and belongs in
-  the timeline rather than the frontier.
-- **Matured** — the result has been replicated, adopted, or absorbed into practice, and is no
-  longer contested enough to sit on the leading edge.
-
-On migration: fold the entry into the target chapter, bump that chapter's `last-reviewed`, and
-delete the queue row. An entry that fits no concept is a signal the taxonomy is short a
-concept; flag it rather than forcing the fit.

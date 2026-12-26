@@ -181,6 +181,10 @@ restricting the untrusted model's high-stakes actions, escalating suspicious cas
 human review — give safety guarantees that *do not depend on the model being aligned*,
 making control the natural complement to alignment rather than a substitute.
 
+::: {.callout-warning title="PENDING — author draft"}
+Migration due under the 12-month rule: fold the SHADE-Arena frontier entry [@anthropic2025shadearena] into this section, then delete its row from the frontier queue.
+:::
+
 ## Intervention Architectures
 
 Monitoring without the power to act is only logging. The control surface:
