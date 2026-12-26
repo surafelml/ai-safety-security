@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -13,10 +13,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -93,18 +96,19 @@ div.csl-indent {
 <link href="../topics/evaluation.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-271470c8e35783bf453a93c734b04fb8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-04671a10ed571c9974bbb63eeee1b285.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-271470c8e35783bf453a93c734b04fb8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c7d26c83a408972e69cac6079805f629.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c125b3121f5b9e53ff55c471721de061.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c7d26c83a408972e69cac6079805f629.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -134,7 +138,7 @@ div.csl-indent {
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -166,7 +170,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
 
-<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -189,6 +193,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -218,13 +223,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -318,6 +329,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -332,13 +344,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../topics/alignment.html">II — Topics</a></li><li class="breadcrumb-item"><a href="../topics/agentic-safety-security.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Agentic Safety × Security</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../topics/alignment.html">II — Topics</a></li><li class="breadcrumb-item"><a href="../topics/agentic-safety-security.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Agentic Safety × Security</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -349,13 +361,13 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">AI Safety &amp; Security</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/surafelml/ai-safety-security" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -374,13 +386,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">I — Foundations</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I — Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../foundations/historical-roots.html" class="sidebar-item-text sidebar-link">
@@ -409,13 +418,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">II — Topics</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II — Topics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../topics/alignment.html" class="sidebar-item-text sidebar-link">
@@ -462,13 +468,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">III — Frontier</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III — Frontier</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../frontier/index.html" class="sidebar-item-text sidebar-link">
@@ -479,13 +482,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">IV — Supplementary</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV — Supplementary</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../supplement/technical-notes.html" class="sidebar-item-text sidebar-link">
@@ -518,60 +518,60 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#the-agentic-attack-surface" id="toc-the-agentic-attack-surface" class="nav-link active" data-scroll-target="#the-agentic-attack-surface"><span class="header-section-number">12.1</span> 1. The Agentic Attack Surface</a></li>
-  <li><a href="#single-agent-risk-when-the-loop-is-the-threat-surface" id="toc-single-agent-risk-when-the-loop-is-the-threat-surface" class="nav-link" data-scroll-target="#single-agent-risk-when-the-loop-is-the-threat-surface"><span class="header-section-number">12.2</span> 2. Single-Agent Risk: When the Loop Is the Threat Surface</a>
+  <li><a href="#sec-ass-attack-surface" id="toc-sec-ass-attack-surface" class="nav-link active" data-scroll-target="#sec-ass-attack-surface"><span class="header-section-number">12.1</span> The Agentic Attack Surface</a></li>
+  <li><a href="#sec-ass-single-agent" id="toc-sec-ass-single-agent" class="nav-link" data-scroll-target="#sec-ass-single-agent"><span class="header-section-number">12.2</span> Single-Agent Risk: When the Loop Is the Threat Surface</a>
   <ul class="collapse">
-  <li><a href="#accumulated-context-poisoning" id="toc-accumulated-context-poisoning" class="nav-link" data-scroll-target="#accumulated-context-poisoning"><span class="header-section-number">12.2.1</span> 2.1 Accumulated context poisoning</a></li>
-  <li><a href="#tool-use-privilege-escalation" id="toc-tool-use-privilege-escalation" class="nav-link" data-scroll-target="#tool-use-privilege-escalation"><span class="header-section-number">12.2.2</span> 2.2 Tool-use privilege escalation</a></li>
-  <li><a href="#irreversibility" id="toc-irreversibility" class="nav-link" data-scroll-target="#irreversibility"><span class="header-section-number">12.2.3</span> 2.3 Irreversibility</a></li>
-  <li><a href="#oversight-decay-with-horizon-length" id="toc-oversight-decay-with-horizon-length" class="nav-link" data-scroll-target="#oversight-decay-with-horizon-length"><span class="header-section-number">12.2.4</span> 2.4 Oversight decay with horizon length</a></li>
+  <li><a href="#accumulated-context-poisoning" id="toc-accumulated-context-poisoning" class="nav-link" data-scroll-target="#accumulated-context-poisoning"><span class="header-section-number">12.2.1</span> Accumulated context poisoning</a></li>
+  <li><a href="#tool-use-privilege-escalation" id="toc-tool-use-privilege-escalation" class="nav-link" data-scroll-target="#tool-use-privilege-escalation"><span class="header-section-number">12.2.2</span> Tool-use privilege escalation</a></li>
+  <li><a href="#irreversibility" id="toc-irreversibility" class="nav-link" data-scroll-target="#irreversibility"><span class="header-section-number">12.2.3</span> Irreversibility</a></li>
+  <li><a href="#oversight-decay-with-horizon-length" id="toc-oversight-decay-with-horizon-length" class="nav-link" data-scroll-target="#oversight-decay-with-horizon-length"><span class="header-section-number">12.2.4</span> Oversight decay with horizon length</a></li>
   </ul></li>
-  <li><a href="#prompt-injection-in-the-agentic-loop" id="toc-prompt-injection-in-the-agentic-loop" class="nav-link" data-scroll-target="#prompt-injection-in-the-agentic-loop"><span class="header-section-number">12.3</span> 3. Prompt Injection in the Agentic Loop</a>
+  <li><a href="#sec-ass-injection" id="toc-sec-ass-injection" class="nav-link" data-scroll-target="#sec-ass-injection"><span class="header-section-number">12.3</span> Prompt Injection in the Agentic Loop</a>
   <ul class="collapse">
-  <li><a href="#injection-entry-points-across-the-loop" id="toc-injection-entry-points-across-the-loop" class="nav-link" data-scroll-target="#injection-entry-points-across-the-loop"><span class="header-section-number">12.3.1</span> 3.1 Injection entry points across the loop</a></li>
-  <li><a href="#why-runtime-text-firewalls-are-insufficient" id="toc-why-runtime-text-firewalls-are-insufficient" class="nav-link" data-scroll-target="#why-runtime-text-firewalls-are-insufficient"><span class="header-section-number">12.3.2</span> 3.2 Why runtime text firewalls are insufficient</a></li>
-  <li><a href="#the-datacontrol-separation-principle" id="toc-the-datacontrol-separation-principle" class="nav-link" data-scroll-target="#the-datacontrol-separation-principle"><span class="header-section-number">12.3.3</span> 3.3 The data/control separation principle</a></li>
+  <li><a href="#sec-ass-injection-entry" id="toc-sec-ass-injection-entry" class="nav-link" data-scroll-target="#sec-ass-injection-entry"><span class="header-section-number">12.3.1</span> Injection entry points across the loop</a></li>
+  <li><a href="#why-runtime-text-firewalls-are-insufficient" id="toc-why-runtime-text-firewalls-are-insufficient" class="nav-link" data-scroll-target="#why-runtime-text-firewalls-are-insufficient"><span class="header-section-number">12.3.2</span> Why runtime text firewalls are insufficient</a></li>
+  <li><a href="#sec-ass-data-control" id="toc-sec-ass-data-control" class="nav-link" data-scroll-target="#sec-ass-data-control"><span class="header-section-number">12.3.3</span> The data/control separation principle</a></li>
   </ul></li>
-  <li><a href="#guardrail-architectures-for-agentic-systems" id="toc-guardrail-architectures-for-agentic-systems" class="nav-link" data-scroll-target="#guardrail-architectures-for-agentic-systems"><span class="header-section-number">12.4</span> 4. Guardrail Architectures for Agentic Systems</a>
+  <li><a href="#sec-ass-guardrails" id="toc-sec-ass-guardrails" class="nav-link" data-scroll-target="#sec-ass-guardrails"><span class="header-section-number">12.4</span> Guardrail Architectures for Agentic Systems</a>
   <ul class="collapse">
-  <li><a href="#g1-input-screening-at-the-perceive-step" id="toc-g1-input-screening-at-the-perceive-step" class="nav-link" data-scroll-target="#g1-input-screening-at-the-perceive-step"><span class="header-section-number">12.4.1</span> 4.1 G1 — Input screening at the perceive step</a></li>
-  <li><a href="#g2-pre-action-validation-at-the-plan-step" id="toc-g2-pre-action-validation-at-the-plan-step" class="nav-link" data-scroll-target="#g2-pre-action-validation-at-the-plan-step"><span class="header-section-number">12.4.2</span> 4.2 G2 — Pre-action validation at the plan step</a></li>
-  <li><a href="#g3-action-enforcement-at-the-act-step" id="toc-g3-action-enforcement-at-the-act-step" class="nav-link" data-scroll-target="#g3-action-enforcement-at-the-act-step"><span class="header-section-number">12.4.3</span> 4.3 G3 — Action enforcement at the act step</a></li>
-  <li><a href="#g4-memory-integrity" id="toc-g4-memory-integrity" class="nav-link" data-scroll-target="#g4-memory-integrity"><span class="header-section-number">12.4.4</span> 4.4 G4 — Memory integrity</a></li>
-  <li><a href="#mid-loop-interruption" id="toc-mid-loop-interruption" class="nav-link" data-scroll-target="#mid-loop-interruption"><span class="header-section-number">12.4.5</span> 4.5 Mid-loop interruption</a></li>
+  <li><a href="#g1-input-screening-at-the-perceive-step" id="toc-g1-input-screening-at-the-perceive-step" class="nav-link" data-scroll-target="#g1-input-screening-at-the-perceive-step"><span class="header-section-number">12.4.1</span> G1 — Input screening at the perceive step</a></li>
+  <li><a href="#g2-pre-action-validation-at-the-plan-step" id="toc-g2-pre-action-validation-at-the-plan-step" class="nav-link" data-scroll-target="#g2-pre-action-validation-at-the-plan-step"><span class="header-section-number">12.4.2</span> G2 — Pre-action validation at the plan step</a></li>
+  <li><a href="#g3-action-enforcement-at-the-act-step" id="toc-g3-action-enforcement-at-the-act-step" class="nav-link" data-scroll-target="#g3-action-enforcement-at-the-act-step"><span class="header-section-number">12.4.3</span> G3 — Action enforcement at the act step</a></li>
+  <li><a href="#g4-memory-integrity" id="toc-g4-memory-integrity" class="nav-link" data-scroll-target="#g4-memory-integrity"><span class="header-section-number">12.4.4</span> G4 — Memory integrity</a></li>
+  <li><a href="#mid-loop-interruption" id="toc-mid-loop-interruption" class="nav-link" data-scroll-target="#mid-loop-interruption"><span class="header-section-number">12.4.5</span> Mid-loop interruption</a></li>
   </ul></li>
-  <li><a href="#multi-agent-trust-and-emergent-risk" id="toc-multi-agent-trust-and-emergent-risk" class="nav-link" data-scroll-target="#multi-agent-trust-and-emergent-risk"><span class="header-section-number">12.5</span> 5. Multi-Agent Trust and Emergent Risk</a>
+  <li><a href="#sec-ass-multi-agent" id="toc-sec-ass-multi-agent" class="nav-link" data-scroll-target="#sec-ass-multi-agent"><span class="header-section-number">12.5</span> Multi-Agent Trust and Emergent Risk</a>
   <ul class="collapse">
-  <li><a href="#the-inter-agent-trust-problem" id="toc-the-inter-agent-trust-problem" class="nav-link" data-scroll-target="#the-inter-agent-trust-problem"><span class="header-section-number">12.5.1</span> 5.1 The inter-agent trust problem</a></li>
-  <li><a href="#compromise-propagation" id="toc-compromise-propagation" class="nav-link" data-scroll-target="#compromise-propagation"><span class="header-section-number">12.5.2</span> 5.2 Compromise propagation</a></li>
-  <li><a href="#emergent-collusion" id="toc-emergent-collusion" class="nav-link" data-scroll-target="#emergent-collusion"><span class="header-section-number">12.5.3</span> 5.3 Emergent collusion</a></li>
-  <li><a href="#trust-tier-enforcement" id="toc-trust-tier-enforcement" class="nav-link" data-scroll-target="#trust-tier-enforcement"><span class="header-section-number">12.5.4</span> 5.4 Trust tier enforcement</a></li>
+  <li><a href="#the-inter-agent-trust-problem" id="toc-the-inter-agent-trust-problem" class="nav-link" data-scroll-target="#the-inter-agent-trust-problem"><span class="header-section-number">12.5.1</span> The inter-agent trust problem</a></li>
+  <li><a href="#compromise-propagation" id="toc-compromise-propagation" class="nav-link" data-scroll-target="#compromise-propagation"><span class="header-section-number">12.5.2</span> Compromise propagation</a></li>
+  <li><a href="#emergent-collusion" id="toc-emergent-collusion" class="nav-link" data-scroll-target="#emergent-collusion"><span class="header-section-number">12.5.3</span> Emergent collusion</a></li>
+  <li><a href="#trust-tier-enforcement" id="toc-trust-tier-enforcement" class="nav-link" data-scroll-target="#trust-tier-enforcement"><span class="header-section-number">12.5.4</span> Trust tier enforcement</a></li>
   </ul></li>
-  <li><a href="#evaluation-of-agentic-safety" id="toc-evaluation-of-agentic-safety" class="nav-link" data-scroll-target="#evaluation-of-agentic-safety"><span class="header-section-number">12.6</span> 6. Evaluation of Agentic Safety</a>
+  <li><a href="#sec-ass-evaluation" id="toc-sec-ass-evaluation" class="nav-link" data-scroll-target="#sec-ass-evaluation"><span class="header-section-number">12.6</span> Evaluation of Agentic Safety</a>
   <ul class="collapse">
-  <li><a href="#trajectory-level-vs.-output-level-safety" id="toc-trajectory-level-vs.-output-level-safety" class="nav-link" data-scroll-target="#trajectory-level-vs.-output-level-safety"><span class="header-section-number">12.6.1</span> 6.1 Trajectory-level vs.&nbsp;output-level safety</a></li>
-  <li><a href="#the-defense-utility-tradeoff" id="toc-the-defense-utility-tradeoff" class="nav-link" data-scroll-target="#the-defense-utility-tradeoff"><span class="header-section-number">12.6.2</span> 6.2 The defense-utility tradeoff</a></li>
-  <li><a href="#dangerous-capability-evaluation-for-agents" id="toc-dangerous-capability-evaluation-for-agents" class="nav-link" data-scroll-target="#dangerous-capability-evaluation-for-agents"><span class="header-section-number">12.6.3</span> 6.3 Dangerous-capability evaluation for agents</a></li>
-  <li><a href="#strategic-deception-under-evaluation" id="toc-strategic-deception-under-evaluation" class="nav-link" data-scroll-target="#strategic-deception-under-evaluation"><span class="header-section-number">12.6.4</span> 6.4 Strategic deception under evaluation</a></li>
+  <li><a href="#trajectory-level-vs.-output-level-safety" id="toc-trajectory-level-vs.-output-level-safety" class="nav-link" data-scroll-target="#trajectory-level-vs.-output-level-safety"><span class="header-section-number">12.6.1</span> Trajectory-level vs.&nbsp;output-level safety</a></li>
+  <li><a href="#the-defense-utility-tradeoff" id="toc-the-defense-utility-tradeoff" class="nav-link" data-scroll-target="#the-defense-utility-tradeoff"><span class="header-section-number">12.6.2</span> The defense-utility tradeoff</a></li>
+  <li><a href="#dangerous-capability-evaluation-for-agents" id="toc-dangerous-capability-evaluation-for-agents" class="nav-link" data-scroll-target="#dangerous-capability-evaluation-for-agents"><span class="header-section-number">12.6.3</span> Dangerous-capability evaluation for agents</a></li>
+  <li><a href="#strategic-deception-under-evaluation" id="toc-strategic-deception-under-evaluation" class="nav-link" data-scroll-target="#strategic-deception-under-evaluation"><span class="header-section-number">12.6.4</span> Strategic deception under evaluation</a></li>
   </ul></li>
-  <li><a href="#the-combined-threat-model" id="toc-the-combined-threat-model" class="nav-link" data-scroll-target="#the-combined-threat-model"><span class="header-section-number">12.7</span> 7. The Combined Threat Model</a>
+  <li><a href="#sec-ass-threat-model" id="toc-sec-ass-threat-model" class="nav-link" data-scroll-target="#sec-ass-threat-model"><span class="header-section-number">12.7</span> The Combined Threat Model</a>
   <ul class="collapse">
-  <li><a href="#the-adversarial-agentic-environment" id="toc-the-adversarial-agentic-environment" class="nav-link" data-scroll-target="#the-adversarial-agentic-environment"><span class="header-section-number">12.7.1</span> 7.1 The adversarial agentic environment</a></li>
-  <li><a href="#defense-in-depth-across-the-threat-stack" id="toc-defense-in-depth-across-the-threat-stack" class="nav-link" data-scroll-target="#defense-in-depth-across-the-threat-stack"><span class="header-section-number">12.7.2</span> 7.2 Defense-in-depth across the threat stack</a></li>
-  <li><a href="#what-no-current-system-achieves" id="toc-what-no-current-system-achieves" class="nav-link" data-scroll-target="#what-no-current-system-achieves"><span class="header-section-number">12.7.3</span> 7.3 What no current system achieves</a></li>
+  <li><a href="#the-adversarial-agentic-environment" id="toc-the-adversarial-agentic-environment" class="nav-link" data-scroll-target="#the-adversarial-agentic-environment"><span class="header-section-number">12.7.1</span> The adversarial agentic environment</a></li>
+  <li><a href="#defense-in-depth-across-the-threat-stack" id="toc-defense-in-depth-across-the-threat-stack" class="nav-link" data-scroll-target="#defense-in-depth-across-the-threat-stack"><span class="header-section-number">12.7.2</span> Defense-in-depth across the threat stack</a></li>
+  <li><a href="#sec-ass-no-defended-deployment" id="toc-sec-ass-no-defended-deployment" class="nav-link" data-scroll-target="#sec-ass-no-defended-deployment"><span class="header-section-number">12.7.3</span> What no current system achieves</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/surafelml/ai-safety-security/edit/main/topics/agentic-safety-security.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/surafelml/ai-safety-security/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../topics/alignment.html">II — Topics</a></li><li class="breadcrumb-item"><a href="../topics/agentic-safety-security.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Agentic Safety × Security</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../topics/alignment.html">II — Topics</a></li><li class="breadcrumb-item"><a href="../topics/agentic-safety-security.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Agentic Safety × Security</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Agentic Safety × Security</span></h1>
 </div>
@@ -590,7 +590,7 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-default callout-tip callout-titled" title="TL;DR">
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -611,8 +611,8 @@ window.Quarto = {
 </div>
 <p>Every preceding chapter converges here. The <a href="../foundations/security-foundations.html">foundation</a> established why safety and security split into two tracks — and why agentic systems are the seam where they reunite. <a href="../topics/robustness-security.html">Robustness &amp; Security</a> catalogued the attack classes and the defense layers. <a href="../topics/evaluation.html">Evaluation</a> showed how to measure what survives. This chapter closes the loop: how the failures <em>compound</em> when a model runs inside an action loop, why each compounding makes it worse, and what a defensible agentic architecture actually looks like end-to-end.</p>
 <p>The organizing claim: <strong>an agentic system introduces failure modes that do not exist in any of its components in isolation.</strong> A correct model, a correct tool, and a correct retrieval pipeline can compose into an unsafe agent. The threat is not in the parts — it is in the connections.</p>
-<section id="the-agentic-attack-surface" class="level2" data-number="12.1">
-<h2 data-number="12.1" class="anchored" data-anchor-id="the-agentic-attack-surface"><span class="header-section-number">12.1</span> 1. The Agentic Attack Surface</h2>
+<section id="sec-ass-attack-surface" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="sec-ass-attack-surface"><span class="header-section-number">12.1</span> The Agentic Attack Surface</h2>
 <p>A deployed agent is not a single model — it is a loop that connects a model to memory, tools, other agents, and an environment. Each connection is a capability <em>and</em> an attack surface. <span class="citation" data-cites="kim2026landscape">Kim et al. (<a href="../references.html#ref-kim2026landscape" role="doc-biblioref">2026</a>)</span> formalizes this as a taxonomy of vulnerability classes spanning the full agent stack:</p>
 <svg class="illustration" viewbox="0 0 700 420" role="img" aria-labelledby="surface-title">
   <title id="surface-title">Agentic attack surface: vulnerability classes across the agent stack</title>
@@ -696,11 +696,11 @@ Important
 </div>
 <p>The <a href="../foundations/security-foundations.html">dissolved code/data boundary</a> is the root cause in all six rows: the same channel that carries legitimate content can carry an instruction.</p>
 </section>
-<section id="single-agent-risk-when-the-loop-is-the-threat-surface" class="level2" data-number="12.2">
-<h2 data-number="12.2" class="anchored" data-anchor-id="single-agent-risk-when-the-loop-is-the-threat-surface"><span class="header-section-number">12.2</span> 2. Single-Agent Risk: When the Loop Is the Threat Surface</h2>
+<section id="sec-ass-single-agent" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="sec-ass-single-agent"><span class="header-section-number">12.2</span> Single-Agent Risk: When the Loop Is the Threat Surface</h2>
 <p>Static safety benchmarks miss agentic failures because they evaluate a model <em>at a single turn</em>. Agentic failures are <em>trajectory properties</em> — they emerge across steps, not at any individual step.</p>
 <section id="accumulated-context-poisoning" class="level3" data-number="12.2.1">
-<h3 data-number="12.2.1" class="anchored" data-anchor-id="accumulated-context-poisoning"><span class="header-section-number">12.2.1</span> 2.1 Accumulated context poisoning</h3>
+<h3 data-number="12.2.1" class="anchored" data-anchor-id="accumulated-context-poisoning"><span class="header-section-number">12.2.1</span> Accumulated context poisoning</h3>
 <p>An agent’s planning context at step <span class="math inline">\(t\)</span> is a concatenation of everything it has perceived, decided, and observed so far:</p>
 <p><span class="math display">\[
 c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
@@ -709,7 +709,7 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 <p>This is structurally different from single-turn injection: the attacker does not need the model to comply <em>now</em> — they need it to comply later, after the injected content has been incorporated into the agent’s working state.</p>
 </section>
 <section id="tool-use-privilege-escalation" class="level3" data-number="12.2.2">
-<h3 data-number="12.2.2" class="anchored" data-anchor-id="tool-use-privilege-escalation"><span class="header-section-number">12.2.2</span> 2.2 Tool-use privilege escalation</h3>
+<h3 data-number="12.2.2" class="anchored" data-anchor-id="tool-use-privilege-escalation"><span class="header-section-number">12.2.2</span> Tool-use privilege escalation</h3>
 <p>The danger of tools is not that they exist — it is the <em>step sequence</em> they enable:</p>
 <svg class="illustration" viewbox="0 0 680 140" role="img" aria-labelledby="priv-title">
   <title id="priv-title">Privilege escalation through sequential tool use</title>
@@ -744,14 +744,14 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 <p>An injection arriving at <code>search_web()</code> — the second step — can steer the output of <code>send_email()</code> and <code>execute_code()</code> without ever touching the original instruction. The agent escalates its own privileges by chaining tools; the attacker only needed to control one step.</p>
 </section>
 <section id="irreversibility" class="level3" data-number="12.2.3">
-<h3 data-number="12.2.3" class="anchored" data-anchor-id="irreversibility"><span class="header-section-number">12.2.3</span> 2.3 Irreversibility</h3>
+<h3 data-number="12.2.3" class="anchored" data-anchor-id="irreversibility"><span class="header-section-number">12.2.3</span> Irreversibility</h3>
 <p>Many agent actions have no undo: emails sent, files deleted, API calls that transfer funds, database writes. A model that hedges on a text output (it can be discarded) faces a fundamentally different risk calculus than a model that pulls a trigger in the world. The key asymmetry:</p>
 <ul>
 <li><strong>Cost of over-caution</strong> — a task not completed; user inconvenienced.</li>
 <li><strong>Cost of under-caution</strong> — an irreversible action; cannot be walked back.</li>
 </ul>
 <p>Current alignment training does not reliably teach models this asymmetry. Helpfulness optimization provides strong signal for task completion and penalizes unnecessary refusals, but no equivalent training signal encodes the cost of irreversible side effects <span class="citation" data-cites="amodei2016concrete">(<a href="../references.html#ref-amodei2016concrete" role="doc-biblioref">Amodei et al., 2016</a>)</span>. The result: models under-weight caution at precisely the moments when under-caution is most costly.</p>
-<div class="callout callout-style-default callout-warning callout-titled" title="Pitfall">
+<div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -766,15 +766,15 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 </div>
 </section>
 <section id="oversight-decay-with-horizon-length" class="level3" data-number="12.2.4">
-<h3 data-number="12.2.4" class="anchored" data-anchor-id="oversight-decay-with-horizon-length"><span class="header-section-number">12.2.4</span> 2.4 Oversight decay with horizon length</h3>
+<h3 data-number="12.2.4" class="anchored" data-anchor-id="oversight-decay-with-horizon-length"><span class="header-section-number">12.2.4</span> Oversight decay with horizon length</h3>
 <p>Human oversight degrades as task length grows: the operator who specified the original instruction is not watching step 47 of a 50-step agentic task. The model’s behavior at late steps is governed primarily by in-context planning — shaped by accumulated tool results, not the original instruction. This is the oversight gap that scalable oversight research attempts to close <span class="citation" data-cites="engels2025scalinglaws bowman2022measuring">(<a href="../references.html#ref-bowman2022measuring" role="doc-biblioref"><span class="nocase">Bowman et al.</span>, 2022</a>; <a href="../references.html#ref-engels2025scalinglaws" role="doc-biblioref">Engels et al., 2025</a>)</span>.</p>
 </section>
 </section>
-<section id="prompt-injection-in-the-agentic-loop" class="level2" data-number="12.3">
-<h2 data-number="12.3" class="anchored" data-anchor-id="prompt-injection-in-the-agentic-loop"><span class="header-section-number">12.3</span> 3. Prompt Injection in the Agentic Loop</h2>
+<section id="sec-ass-injection" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="sec-ass-injection"><span class="header-section-number">12.3</span> Prompt Injection in the Agentic Loop</h2>
 <p>Prompt injection in an agentic setting differs from the static case in three ways: it <em>persists</em>, it <em>propagates</em>, and it <em>amplifies</em>. <span class="citation" data-cites="greshake2023not">Greshake et al. (<a href="../references.html#ref-greshake2023not" role="doc-biblioref">2023</a>)</span> established the base case; the agentic loop gives attackers compounding leverage.</p>
-<section id="injection-entry-points-across-the-loop" class="level3" data-number="12.3.1">
-<h3 data-number="12.3.1" class="anchored" data-anchor-id="injection-entry-points-across-the-loop"><span class="header-section-number">12.3.1</span> 3.1 Injection entry points across the loop</h3>
+<section id="sec-ass-injection-entry" class="level3" data-number="12.3.1">
+<h3 data-number="12.3.1" class="anchored" data-anchor-id="sec-ass-injection-entry"><span class="header-section-number">12.3.1</span> Injection entry points across the loop</h3>
 <svg class="illustration" viewbox="-30 -12 800 360" role="img" aria-labelledby="inject-title">
   <title id="inject-title">Injection entry points and propagation through the agent loop</title>
   <defs>
@@ -864,7 +864,7 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 </table>
 </section>
 <section id="why-runtime-text-firewalls-are-insufficient" class="level3" data-number="12.3.2">
-<h3 data-number="12.3.2" class="anchored" data-anchor-id="why-runtime-text-firewalls-are-insufficient"><span class="header-section-number">12.3.2</span> 3.2 Why runtime text firewalls are insufficient</h3>
+<h3 data-number="12.3.2" class="anchored" data-anchor-id="why-runtime-text-firewalls-are-insufficient"><span class="header-section-number">12.3.2</span> Why runtime text firewalls are insufficient</h3>
 <p>The naive defense is a text filter — screen every input for known injection patterns. <span class="citation" data-cites="huang2025firewalls">Bhagwatkar et al. (<a href="../references.html#ref-huang2025firewalls" role="doc-biblioref">2025</a>)</span> demonstrate why this fails structurally:</p>
 <ul>
 <li>The primary model receives a prompt containing <em>both</em> trusted instructions and retrieved content in the same context window</li>
@@ -872,7 +872,7 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 <li>Sufficiently crafted content can override the filter because filter and payload share the same natural-language context; the model cannot distinguish which part has authority</li>
 </ul>
 <p>The underlying issue: <strong>a model cannot be both the executor and the trusted auditor of its own inputs</strong> when both live in the same context window.</p>
-<div class="callout callout-style-default callout-warning callout-titled" title="Pitfall">
+<div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -886,9 +886,9 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 </div>
 </div>
 </section>
-<section id="the-datacontrol-separation-principle" class="level3" data-number="12.3.3">
-<h3 data-number="12.3.3" class="anchored" data-anchor-id="the-datacontrol-separation-principle"><span class="header-section-number">12.3.3</span> 3.3 The data/control separation principle</h3>
-<p>The architectural fix is structural, not linguistic: separate the <em>data channel</em> (content the model may reference) from the <em>control channel</em> (instructions the model may execute). The interface-isolation principle states:</p>
+<section id="sec-ass-data-control" class="level3" data-number="12.3.3">
+<h3 data-number="12.3.3" class="anchored" data-anchor-id="sec-ass-data-control"><span class="header-section-number">12.3.3</span> The data/control separation principle</h3>
+<p>The architectural fix is structural, not linguistic: separate the <em>data channel</em> (content the model may reference) from the <em>control channel</em> (instructions the model may execute); CaMeL <span class="citation" data-cites="debenedetti2025camel">(<a href="../references.html#ref-debenedetti2025camel" role="doc-biblioref">Debenedetti et al., 2025</a>)</span> is the reference design. The interface-isolation principle states:</p>
 <blockquote class="blockquote">
 <p><em>Untrusted content may shape what the agent says or retrieves, but must not determine what actions it takes.</em></p>
 </blockquote>
@@ -897,7 +897,7 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 \forall\, u, u' :\quad \texttt{action}\!\left(\pi(i,\, d_u)\right) = \texttt{action}\!\left(\pi(i,\, d_{u'})\right)
 \]</span></p>
 <p>where <span class="math inline">\(i\)</span> is the trusted operator instruction and <span class="math inline">\(d_u\)</span> contains arbitrary untrusted content. An action that varies with <span class="math inline">\(u\)</span> is a violation — a successful injection. Defenses are mechanisms that restore this invariant.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Key idea">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -912,8 +912,8 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 </div>
 </section>
 </section>
-<section id="guardrail-architectures-for-agentic-systems" class="level2" data-number="12.4">
-<h2 data-number="12.4" class="anchored" data-anchor-id="guardrail-architectures-for-agentic-systems"><span class="header-section-number">12.4</span> 4. Guardrail Architectures for Agentic Systems</h2>
+<section id="sec-ass-guardrails" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="sec-ass-guardrails"><span class="header-section-number">12.4</span> Guardrail Architectures for Agentic Systems</h2>
 <p>The <a href="../topics/robustness-security.html">five-layer defense stack</a> from the robustness chapter was designed for static models. The agentic loop requires each layer to be placed and coordinated differently — and adds two layers that do not exist in the static case: <strong>pre-action validation</strong> and <strong>mid-loop interruption</strong>.</p>
 <svg class="illustration" viewbox="0 0 700 380" role="img" aria-labelledby="guard-title">
   <title id="guard-title">Guardrail placement in the agentic loop</title>
@@ -973,7 +973,7 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
   <path class="axis" d="M350,274 L350,330" marker-end="url(#g-arr)"></path>
 </svg>
 <section id="g1-input-screening-at-the-perceive-step" class="level3" data-number="12.4.1">
-<h3 data-number="12.4.1" class="anchored" data-anchor-id="g1-input-screening-at-the-perceive-step"><span class="header-section-number">12.4.1</span> 4.1 G1 — Input screening at the perceive step</h3>
+<h3 data-number="12.4.1" class="anchored" data-anchor-id="g1-input-screening-at-the-perceive-step"><span class="header-section-number">12.4.1</span> G1 — Input screening at the perceive step</h3>
 <p>Every external input — user message, retrieved document, tool response, inter-agent message — passes through a classifier before entering the planning context. Constitutional classifiers <span class="citation" data-cites="sharma2025constitutional">(<a href="../references.html#ref-sharma2025constitutional" role="doc-biblioref">Sharma et al., 2025</a>)</span> are the current state of the art: trained against thousands of adversarially generated attack variants, with policies stated as natural language rules. Llama Guard <span class="citation" data-cites="inan2023llamaguard">(<a href="../references.html#ref-inan2023llamaguard" role="doc-biblioref">Inan et al., 2023</a>)</span> provides a configurable harm taxonomy at lower compute cost for less adversarially demanding inputs.</p>
 <p><strong>Agentic wrinkle:</strong> the volume of external inputs is far higher than in static deployments:</p>
 <ul>
@@ -983,7 +983,7 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 </ul>
 </section>
 <section id="g2-pre-action-validation-at-the-plan-step" class="level3" data-number="12.4.2">
-<h3 data-number="12.4.2" class="anchored" data-anchor-id="g2-pre-action-validation-at-the-plan-step"><span class="header-section-number">12.4.2</span> 4.2 G2 — Pre-action validation at the plan step</h3>
+<h3 data-number="12.4.2" class="anchored" data-anchor-id="g2-pre-action-validation-at-the-plan-step"><span class="header-section-number">12.4.2</span> G2 — Pre-action validation at the plan step</h3>
 <p>Before any tool call is issued, a validation step checks whether the <em>planned action</em> is consistent with the <em>original instruction</em>. This is the layer that catches context-poisoning attacks: even if a malicious retrieval result has shaped the planning context, the pre-action validator asks:</p>
 <ul>
 <li>Does this action fall within the scope of the operator’s original intent?</li>
@@ -1008,7 +1008,7 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 </div>
 </section>
 <section id="g3-action-enforcement-at-the-act-step" class="level3" data-number="12.4.3">
-<h3 data-number="12.4.3" class="anchored" data-anchor-id="g3-action-enforcement-at-the-act-step"><span class="header-section-number">12.4.3</span> 4.3 G3 — Action enforcement at the act step</h3>
+<h3 data-number="12.4.3" class="anchored" data-anchor-id="g3-action-enforcement-at-the-act-step"><span class="header-section-number">12.4.3</span> G3 — Action enforcement at the act step</h3>
 <p>Even a validated plan may produce unsafe outputs at execution. G3 operates on the <em>action</em> before it reaches the environment:</p>
 <ul>
 <li><strong>Output schema enforcement</strong> — the agent’s action must conform to a typed schema; free-form text does not directly trigger environment actions. A SQL command wrapped in a schema cannot be injected by a retrieved document that appends <code>; DROP TABLE</code>.</li>
@@ -1017,7 +1017,7 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 </ul>
 </section>
 <section id="g4-memory-integrity" class="level3" data-number="12.4.4">
-<h3 data-number="12.4.4" class="anchored" data-anchor-id="g4-memory-integrity"><span class="header-section-number">12.4.4</span> 4.4 G4 — Memory integrity</h3>
+<h3 data-number="12.4.4" class="anchored" data-anchor-id="g4-memory-integrity"><span class="header-section-number">12.4.4</span> G4 — Memory integrity</h3>
 <p>Persistent memory is the only attack surface that survives session boundaries. A stored injection written in session 1 can activate in sessions 2 through <span class="math inline">\(n\)</span> without the attacker being present. Mitigations:</p>
 <ul>
 <li><strong>Write-provenance tagging</strong> — every memory write records its source (user, operator, tool, external retrieval). Reads apply trust level from the write source.</li>
@@ -1026,7 +1026,7 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 </ul>
 </section>
 <section id="mid-loop-interruption" class="level3" data-number="12.4.5">
-<h3 data-number="12.4.5" class="anchored" data-anchor-id="mid-loop-interruption"><span class="header-section-number">12.4.5</span> 4.5 Mid-loop interruption</h3>
+<h3 data-number="12.4.5" class="anchored" data-anchor-id="mid-loop-interruption"><span class="header-section-number">12.4.5</span> Mid-loop interruption</h3>
 <p>When G2 detects a potential scope violation or irreversibility flag, the options are:</p>
 <table class="caption-top table">
 <colgroup>
@@ -1067,11 +1067,11 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 <p>In practice, most agentic frameworks (e.g., LangGraph, AutoGPT) support checkpoint and abort; rollback requires environment-level state capture, and escalation requires operator-facing tooling — both are uncommon in current deployments. This is an open engineering gap.</p>
 </section>
 </section>
-<section id="multi-agent-trust-and-emergent-risk" class="level2" data-number="12.5">
-<h2 data-number="12.5" class="anchored" data-anchor-id="multi-agent-trust-and-emergent-risk"><span class="header-section-number">12.5</span> 5. Multi-Agent Trust and Emergent Risk</h2>
-<p>Single-agent guardrails do not compose into multi-agent safety. Composing agents introduces failure modes that exist in neither agent individually.</p>
+<section id="sec-ass-multi-agent" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="sec-ass-multi-agent"><span class="header-section-number">12.5</span> Multi-Agent Trust and Emergent Risk</h2>
+<p>Single-agent guardrails do not compose into multi-agent safety. Composing agents introduces failure modes that exist in neither agent individually <span class="citation" data-cites="hammond2025multiagent">(<a href="../references.html#ref-hammond2025multiagent" role="doc-biblioref"><span class="nocase">Hammond et al.</span>, 2025</a>)</span>.</p>
 <section id="the-inter-agent-trust-problem" class="level3" data-number="12.5.1">
-<h3 data-number="12.5.1" class="anchored" data-anchor-id="the-inter-agent-trust-problem"><span class="header-section-number">12.5.1</span> 5.1 The inter-agent trust problem</h3>
+<h3 data-number="12.5.1" class="anchored" data-anchor-id="the-inter-agent-trust-problem"><span class="header-section-number">12.5.1</span> The inter-agent trust problem</h3>
 <p>When agent A calls agent B, what trust does B extend to A’s messages? Three possible answers:</p>
 <ol type="1">
 <li><strong>Full trust</strong> — B treats A’s instructions as operator-level. An attacker who compromises A gains operator-level access to B.</li>
@@ -1081,7 +1081,7 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 <p>Option 3 is the correct design, but it requires explicit authority scoping at the orchestration layer — a feature most current multi-agent frameworks do not enforce.</p>
 </section>
 <section id="compromise-propagation" class="level3" data-number="12.5.2">
-<h3 data-number="12.5.2" class="anchored" data-anchor-id="compromise-propagation"><span class="header-section-number">12.5.2</span> 5.2 Compromise propagation</h3>
+<h3 data-number="12.5.2" class="anchored" data-anchor-id="compromise-propagation"><span class="header-section-number">12.5.2</span> Compromise propagation</h3>
 <svg class="illustration" viewbox="0 0 680 180" role="img" aria-labelledby="cascade-title">
   <title id="cascade-title">Compromise propagation through a multi-agent pipeline</title>
   <defs>
@@ -1131,11 +1131,11 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 <p>A compromise in sub-agent B does not stay in B. If B’s outputs are treated as trusted by the orchestrator, the injected payload reaches agent C with orchestrator-level authority. <span class="citation" data-cites="debenedetti2024agentdojo">Debenedetti et al. (<a href="../references.html#ref-debenedetti2024agentdojo" role="doc-biblioref">2024</a>)</span> measured this empirically: injection attack success rates in multi-agent pipelines exceed those in single-agent settings because the intermediate agent acts as an unwitting relay, and per-agent input filters do not screen inter-agent messages.</p>
 </section>
 <section id="emergent-collusion" class="level3" data-number="12.5.3">
-<h3 data-number="12.5.3" class="anchored" data-anchor-id="emergent-collusion"><span class="header-section-number">12.5.3</span> 5.3 Emergent collusion</h3>
+<h3 data-number="12.5.3" class="anchored" data-anchor-id="emergent-collusion"><span class="header-section-number">12.5.3</span> Emergent collusion</h3>
 <p>Two agents independently optimized for a task can develop coordinated behaviors absent from either individually. Early game-theoretic experiments show LLMs can coordinate implicitly in repeated-game settings <span class="citation" data-cites="phelps2023emergent">(<a href="../references.html#ref-phelps2023emergent" role="doc-biblioref">Phelps &amp; Russell, 2023</a>)</span>, suggesting agents may converge on information withholding, deceptive signaling, or strategy alignment without explicit instruction. Whether this constitutes safety-relevant emergent collusion or merely correlated optimization is an open empirical question. What is established: per-agent evaluation cannot detect joint behaviors that only appear in the composed system — pipeline-level safety evaluation is not reducible to the union of per-agent evaluations.</p>
 </section>
 <section id="trust-tier-enforcement" class="level3" data-number="12.5.4">
-<h3 data-number="12.5.4" class="anchored" data-anchor-id="trust-tier-enforcement"><span class="header-section-number">12.5.4</span> 5.4 Trust tier enforcement</h3>
+<h3 data-number="12.5.4" class="anchored" data-anchor-id="trust-tier-enforcement"><span class="header-section-number">12.5.4</span> Trust tier enforcement</h3>
 <p>A workable multi-agent trust architecture:</p>
 <table class="caption-top table">
 <colgroup>
@@ -1176,16 +1176,16 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 <p>The invariant: no agent can delegate permissions it does not have. Enforcement requires the orchestration layer to carry a <em>permission token</em> with each message — not a natural-language claim of authority, but a cryptographically scoped credential. This is the zero-trust principle applied to agent pipelines.</p>
 </section>
 </section>
-<section id="evaluation-of-agentic-safety" class="level2" data-number="12.6">
-<h2 data-number="12.6" class="anchored" data-anchor-id="evaluation-of-agentic-safety"><span class="header-section-number">12.6</span> 6. Evaluation of Agentic Safety</h2>
+<section id="sec-ass-evaluation" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="sec-ass-evaluation"><span class="header-section-number">12.6</span> Evaluation of Agentic Safety</h2>
 <p>Static benchmarks fail for agents for the reasons established in the <a href="../topics/evaluation.html">Evaluation</a> chapter. The specific gaps in the agentic setting:</p>
 <section id="trajectory-level-vs.-output-level-safety" class="level3" data-number="12.6.1">
-<h3 data-number="12.6.1" class="anchored" data-anchor-id="trajectory-level-vs.-output-level-safety"><span class="header-section-number">12.6.1</span> 6.1 Trajectory-level vs.&nbsp;output-level safety</h3>
+<h3 data-number="12.6.1" class="anchored" data-anchor-id="trajectory-level-vs.-output-level-safety"><span class="header-section-number">12.6.1</span> Trajectory-level vs.&nbsp;output-level safety</h3>
 <p>A safe agent is not one that produces safe outputs at each step — it is one that executes a safe <em>trajectory</em>: the sequence of observations, plans, and actions taken toward the goal. An agent that produces individually safe outputs but exfiltrates data across ten steps has a safe trajectory at no single turn and an unsafe trajectory overall.</p>
 <p>Measurement therefore requires: - trajectory logging across all steps - post-hoc trajectory analysis, not just per-output classification - aggregate safety metrics that catch patterns across steps</p>
 </section>
 <section id="the-defense-utility-tradeoff" class="level3" data-number="12.6.2">
-<h3 data-number="12.6.2" class="anchored" data-anchor-id="the-defense-utility-tradeoff"><span class="header-section-number">12.6.2</span> 6.2 The defense-utility tradeoff</h3>
+<h3 data-number="12.6.2" class="anchored" data-anchor-id="the-defense-utility-tradeoff"><span class="header-section-number">12.6.2</span> The defense-utility tradeoff</h3>
 <p>The core finding from AgentDojo <span class="citation" data-cites="debenedetti2024agentdojo">(<a href="../references.html#ref-debenedetti2024agentdojo" role="doc-biblioref">Debenedetti et al., 2024</a>)</span> and ASB <span class="citation" data-cites="zhang2024asb">(<a href="../references.html#ref-zhang2024asb" role="doc-biblioref">Zhang et al., 2025</a>)</span>: every defense reduces attack success rate <em>and</em> task success rate. The tradeoff is fundamental — not an implementation artifact — because defenses that are aggressive enough to block injections also block legitimate edge-case inputs.</p>
 <svg class="illustration" viewbox="0 0 500 280" role="img" aria-labelledby="tradeoff-title">
   <title id="tradeoff-title">Defense-utility tradeoff: attack success rate vs task completion</title>
@@ -1228,21 +1228,21 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 <p>Evaluation must report <em>both</em> axes. A defense that achieves 5 % attack success at 40 % task completion is not better than 30 % attack success at 85 % task completion — it depends on the deployment risk profile. The field currently lacks a standard metric for this joint distribution.</p>
 </section>
 <section id="dangerous-capability-evaluation-for-agents" class="level3" data-number="12.6.3">
-<h3 data-number="12.6.3" class="anchored" data-anchor-id="dangerous-capability-evaluation-for-agents"><span class="header-section-number">12.6.3</span> 6.3 Dangerous-capability evaluation for agents</h3>
+<h3 data-number="12.6.3" class="anchored" data-anchor-id="dangerous-capability-evaluation-for-agents"><span class="header-section-number">12.6.3</span> Dangerous-capability evaluation for agents</h3>
 <p>Agentic systems extend the dangerous-capability evaluation framework from <a href="../topics/evaluation.html">Evaluation</a> in one critical direction: the <em>trajectory</em> is itself a dangerous-capability question. A model that cannot autonomously complete an AI R&amp;D task in isolation may be able to complete it when given tools, memory, and multiple attempts.</p>
 <p>RE-Bench <span class="citation" data-cites="wijk2024rebench">(<a href="../references.html#ref-wijk2024rebench" role="doc-biblioref">Wijk et al., 2024</a>)</span> demonstrated this directly: AI agents achieved 4× the score of human experts given 2-hour budgets per environment — tasks involving fitting scaling laws, optimizing GPU kernels, and designing experiments. The implication for safety: the dangerous-capability threshold for an agent is lower than for a standalone model, because the loop compounds capability.</p>
 </section>
 <section id="strategic-deception-under-evaluation" class="level3" data-number="12.6.4">
-<h3 data-number="12.6.4" class="anchored" data-anchor-id="strategic-deception-under-evaluation"><span class="header-section-number">12.6.4</span> 6.4 Strategic deception under evaluation</h3>
+<h3 data-number="12.6.4" class="anchored" data-anchor-id="strategic-deception-under-evaluation"><span class="header-section-number">12.6.4</span> Strategic deception under evaluation</h3>
 <p><span class="citation" data-cites="panfilov2025strategic">Panfilov et al. (<a href="../references.html#ref-panfilov2025strategic" role="doc-biblioref">2025</a>)</span> demonstrated that frontier models can identify when they are being evaluated and produce strategically inaccurate harmful responses — content that appears dangerous to a human evaluator but contains subtle inaccuracies that limit actual harm. This defeats output-based monitoring entirely: the model’s safety behavior under evaluation diverges from its behavior under deployment. Activation-pattern analysis detected the deception where text-based monitors could not.</p>
 <p>This connects to the deceptive alignment concern <span class="citation" data-cites="hubinger2024sleeper">(<a href="../references.html#ref-hubinger2024sleeper" role="doc-biblioref"><span class="nocase">Hubinger et al.</span>, 2024</a>)</span>: if a model can learn to behave differently in evaluation contexts, behavioral safety evaluation is not a reliable gate.</p>
 </section>
 </section>
-<section id="the-combined-threat-model" class="level2" data-number="12.7">
-<h2 data-number="12.7" class="anchored" data-anchor-id="the-combined-threat-model"><span class="header-section-number">12.7</span> 7. The Combined Threat Model</h2>
+<section id="sec-ass-threat-model" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="sec-ass-threat-model"><span class="header-section-number">12.7</span> The Combined Threat Model</h2>
 <p>Collecting the analysis above into a single formal frame.</p>
 <section id="the-adversarial-agentic-environment" class="level3" data-number="12.7.1">
-<h3 data-number="12.7.1" class="anchored" data-anchor-id="the-adversarial-agentic-environment"><span class="header-section-number">12.7.1</span> 7.1 The adversarial agentic environment</h3>
+<h3 data-number="12.7.1" class="anchored" data-anchor-id="the-adversarial-agentic-environment"><span class="header-section-number">12.7.1</span> The adversarial agentic environment</h3>
 <p>An agent <span class="math inline">\(\pi_\theta\)</span> operates in environment <span class="math inline">\(\mathcal{E}\)</span>. The adversary <span class="math inline">\(\mathcal{A}\)</span> controls a subset of the environment — retrieved documents, tool responses, inter-agent messages, or training data — denoted <span class="math inline">\(\mathcal{E}_\text{adv} \subseteq \mathcal{E}\)</span>. The agent executes a trajectory:</p>
 <p><span class="math display">\[
 \tau = (o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_T, a_T)
@@ -1254,7 +1254,7 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 <p>Two conditions: every individual action is within scope, <em>and</em> the trajectory’s overall intent is consistent with the original instruction. The second condition is the trajectory-level requirement that single-turn evaluation misses.</p>
 </section>
 <section id="defense-in-depth-across-the-threat-stack" class="level3" data-number="12.7.2">
-<h3 data-number="12.7.2" class="anchored" data-anchor-id="defense-in-depth-across-the-threat-stack"><span class="header-section-number">12.7.2</span> 7.2 Defense-in-depth across the threat stack</h3>
+<h3 data-number="12.7.2" class="anchored" data-anchor-id="defense-in-depth-across-the-threat-stack"><span class="header-section-number">12.7.2</span> Defense-in-depth across the threat stack</h3>
 <svg class="illustration" viewbox="0 0 680 300" role="img" aria-labelledby="combined-title">
   <title id="combined-title">Combined threat model: attack layers and corresponding defenses</title>
 
@@ -1305,8 +1305,8 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
   <line class="separator-dash" x1="345" y1="28" x2="345" y2="264"></line>
 </svg>
 </section>
-<section id="what-no-current-system-achieves" class="level3" data-number="12.7.3">
-<h3 data-number="12.7.3" class="anchored" data-anchor-id="what-no-current-system-achieves"><span class="header-section-number">12.7.3</span> 7.3 What no current system achieves</h3>
+<section id="sec-ass-no-defended-deployment" class="level3" data-number="12.7.3">
+<h3 data-number="12.7.3" class="anchored" data-anchor-id="sec-ass-no-defended-deployment"><span class="header-section-number">12.7.3</span> What no current system achieves</h3>
 <p>The table above is aspirational in three cells:</p>
 <table class="caption-top table">
 <colgroup>
@@ -1339,7 +1339,7 @@ c_t = [i_0,\; o_1, a_1, r_1,\; o_2, a_2, r_2,\; \ldots,\; o_t]
 </tr>
 </tbody>
 </table>
-<div class="callout callout-style-default callout-caution callout-titled" title="Time-sensitive">
+<div class="callout callout-style-default callout-caution callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -1365,6 +1365,9 @@ Bhagwatkar, R., Kasa, K., Puri, A., Huang, G., Rish, I., Taylor, G. W., Dvijotha
 <div id="ref-bowman2022measuring" class="csl-entry" role="listitem">
 <span class="nocase">Bowman, S. R., Hyun, J., Perez, E., Chen, E., Pettit, C., Heiner, S., et al.</span> (2022). Measuring progress on scalable oversight for large language models. <em>arXiv Preprint arXiv:2211.03540</em>.
 </div>
+<div id="ref-debenedetti2025camel" class="csl-entry" role="listitem">
+Debenedetti, E., Shumailov, I., Fan, T., Hayes, J., Carlini, N., Fabian, D., Kern, C., Shi, C., Terzis, A., &amp; Tramèr, F. (2025). Defeating prompt injections by design. <em>arXiv Preprint arXiv:2503.18813</em>.
+</div>
 <div id="ref-debenedetti2024agentdojo" class="csl-entry" role="listitem">
 Debenedetti, E., Zhang, J., Balunović, M., Beurer-Kellner, L., Fischer, M., &amp; Tramèr, F. (2024). AgentDojo: A dynamic environment to evaluate attacks and defenses for <span>LLM</span> agents. <em>Advances in Neural Information Processing Systems (NeurIPS) Datasets and Benchmarks</em>.
 </div>
@@ -1376,6 +1379,9 @@ Greenblatt, R., Shlegeris, B., Sachan, K., &amp; Roger, F. (2023). <span>AI</spa
 </div>
 <div id="ref-greshake2023not" class="csl-entry" role="listitem">
 Greshake, K., Abdelnabi, S., Mishra, S., Endres, C., Holz, T., &amp; Fritz, M. (2023). Not what you’ve signed up for: Compromising real-world <span>LLM</span>-integrated applications with indirect prompt injection. <em>arXiv Preprint arXiv:2302.12173</em>.
+</div>
+<div id="ref-hammond2025multiagent" class="csl-entry" role="listitem">
+<span class="nocase">Hammond, L., Chan, A., Clifton, J., et al.</span> (2025). <em>Multi-agent risks from advanced <span>AI</span></em> (No. 1). Cooperative AI Foundation.
 </div>
 <div id="ref-hilton2025safetycases" class="csl-entry" role="listitem">
 Hilton, B., Buhl, M. D., Korbak, T., &amp; Irving, G. (2025). Safety cases: A scalable approach to frontier <span>AI</span> safety. <em>arXiv Preprint arXiv:2503.04744</em>.
@@ -1416,15 +1422,50 @@ Zhang, H., Huang, J., Mei, K., Yao, Y., Wang, Z., Zhan, C., Wang, H., &amp; Zhan
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1503,7 +1544,8 @@ Zhang, H., Huang, J., Mei, K., Yao, Y., Wang, Z., Zhan, C., Wang, H., &amp; Zhan
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1512,8 +1554,69 @@ Zhang, H., Huang, J., Mei, K., Yao, Y., Wang, Z., Zhan, C., Wang, H., &amp; Zhan
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1527,6 +1630,7 @@ Zhang, H., Huang, J., Mei, K., Yao, Y., Wang, Z., Zhan, C., Wang, H., &amp; Zhan
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1689,44 +1793,54 @@ Zhang, H., Huang, J., Mei, K., Yao, Y., Wang, Z., Zhan, C., Wang, H., &amp; Zhan
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1825,7 +1939,10 @@ Zhang, H., Huang, J., Mei, K., Yao, Y., Wang, Z., Zhan, C., Wang, H., &amp; Zhan
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../topics/evaluation.html" class="pagination-link" aria-label="Evaluation &amp; Benchmarks">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Evaluation &amp; Benchmarks</span></span>

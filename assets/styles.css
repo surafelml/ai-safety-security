@@ -37,6 +37,13 @@ p, li, td, th { font-size: 0.82rem; }
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: #64748b;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 0.25rem;
+  display: block;
+}
+
+[data-bs-theme="dark"] .sidebar-section > .sidebar-item > .sidebar-item-text {
+  border-bottom-color: #475569;
 }
 
 /* Right-side in-page TOC */

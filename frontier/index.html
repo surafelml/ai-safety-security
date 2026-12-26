@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -13,10 +13,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -58,18 +61,19 @@ div.csl-indent {
 <link href="../topics/agentic-safety-security.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-271470c8e35783bf453a93c734b04fb8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-04671a10ed571c9974bbb63eeee1b285.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-271470c8e35783bf453a93c734b04fb8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c7d26c83a408972e69cac6079805f629.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c125b3121f5b9e53ff55c471721de061.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-c7d26c83a408972e69cac6079805f629.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -102,7 +106,7 @@ div.csl-indent {
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
 
-<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -125,6 +129,7 @@ div.csl-indent {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -154,13 +159,19 @@ div.csl-indent {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -254,6 +265,7 @@ div.csl-indent {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -268,13 +280,13 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../frontier/index.html">III — Frontier</a></li><li class="breadcrumb-item"><a href="../frontier/index.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Frontier</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../frontier/index.html">III — Frontier</a></li><li class="breadcrumb-item"><a href="../frontier/index.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Frontier</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -285,13 +297,13 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">AI Safety &amp; Security</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/surafelml/ai-safety-security" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -310,13 +322,10 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">I — Foundations</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I — Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../foundations/historical-roots.html" class="sidebar-item-text sidebar-link">
@@ -345,13 +354,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">II — Topics</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II — Topics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../topics/alignment.html" class="sidebar-item-text sidebar-link">
@@ -398,13 +404,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">III — Frontier</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III — Frontier</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../frontier/index.html" class="sidebar-item-text sidebar-link active">
@@ -415,13 +418,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">IV — Supplementary</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV — Supplementary</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../supplement/technical-notes.html" class="sidebar-item-text sidebar-link">
@@ -454,20 +454,24 @@ div.csl-indent {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
   <li><a href="#sec-frontier-signposts" id="toc-sec-frontier-signposts" class="nav-link active" data-scroll-target="#sec-frontier-signposts"><span class="header-section-number">13.1</span> Cross-cutting concepts</a></li>
-  <li><a href="#intake-queue" id="toc-intake-queue" class="nav-link" data-scroll-target="#intake-queue"><span class="header-section-number">13.2</span> Intake queue</a></li>
+  <li><a href="#intake-queue" id="toc-intake-queue" class="nav-link" data-scroll-target="#intake-queue"><span class="header-section-number">13.2</span> Intake queue</a>
+  <ul class="collapse">
+  <li><a href="#distilled-out-of-band-enforcement-under-self-modification" id="toc-distilled-out-of-band-enforcement-under-self-modification" class="nav-link" data-scroll-target="#distilled-out-of-band-enforcement-under-self-modification"><span class="header-section-number">13.2.1</span> Distilled: out-of-band enforcement under self-modification</a></li>
+  <li><a href="#migration-rule" id="toc-migration-rule" class="nav-link" data-scroll-target="#migration-rule"><span class="header-section-number">13.2.2</span> Migration rule</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/surafelml/ai-safety-security/edit/main/frontier/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/surafelml/ai-safety-security/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../frontier/index.html">III — Frontier</a></li><li class="breadcrumb-item"><a href="../frontier/index.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Frontier</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../frontier/index.html">III — Frontier</a></li><li class="breadcrumb-item"><a href="../frontier/index.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Frontier</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Frontier</span></h1>
 </div>
@@ -502,12 +506,183 @@ div.csl-indent {
 </section>
 <section id="intake-queue" class="level2" data-number="13.2">
 <h2 data-number="13.2" class="anchored" data-anchor-id="intake-queue"><span class="header-section-number">13.2</span> Intake queue</h2>
-<blockquote class="blockquote">
-<p>Dated entries below, newest first — one-line claim, why it matters, the concept it lands under, and target topic. <em>(Empty — populated during the continuous literature scan.)</em></p>
-</blockquote>
+<p>Entries are dated, newest first. Each carries the same five fields, so the queue stays scannable and every item already knows where it will eventually live.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Date</strong></td>
+<td>When the item entered the queue (not the paper’s publication date)</td>
+</tr>
+<tr class="even">
+<td><strong>Claim</strong></td>
+<td>One line. What the work asserts, not what it is about</td>
+</tr>
+<tr class="odd">
+<td><strong>Why it matters</strong></td>
+<td>The position in the book it confirms, complicates, or overturns</td>
+</tr>
+<tr class="even">
+<td><strong>Concept</strong></td>
+<td>Which of the four cross-cutting concepts it lands under</td>
+</tr>
+<tr class="odd">
+<td><strong>Target</strong></td>
+<td>The Part II chapter it migrates into on maturation</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Claim</th>
+<th>Why it matters</th>
+<th>Concept</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2026-07-18</td>
+<td>Adaptive attacks beat 18 SOTA agentic-injection defenses; most give &lt;50% mitigation <span class="citation" data-cites="maloyan2026injection">(<a href="../references.html#ref-maloyan2026injection" role="doc-biblioref">Maloyan &amp; Namiot, 2026</a>)</span></td>
+<td>Hardens the claim in <a href="../topics/agentic-safety-security.html#sec-ass-no-defended-deployment" class="quarto-xref"><span>Section 12.7.3</span></a> that no current system achieves a defended deployment</td>
+<td>Compounding agentic attack surface</td>
+<td>Agentic Safety × Security</td>
+</tr>
+<tr class="even">
+<td>2026-07-18</td>
+<td>Independent adaptive-attack test of out-of-band, deterministic enforcement (CaMeL/FIDES/Progent-style) cuts attack success sharply on AgentDojo, though only shown on one weaker model with a narrow attack set so far <span class="citation" data-cites="narisetty2026outofband">(<a href="../references.html#ref-narisetty2026outofband" role="doc-biblioref">Narisetty et al., 2026</a>)</span></td>
+<td>First adaptive (not just static) evidence for the data/control separation principle in <a href="../topics/agentic-safety-security.html#sec-ass-data-control" class="quarto-xref"><span>Section 12.3.3</span></a>; candidate toolkit baseline</td>
+<td>Compounding agentic attack surface</td>
+<td>Agentic Safety × Security, Robustness &amp; Security</td>
+</tr>
+<tr class="odd">
+<td>2026-07-18</td>
+<td>Large-scale scan of 12,230 MCP tools across 1,360 servers finds MCP lacks context-tool isolation and least-privilege enforcement <span class="citation" data-cites="zhao2025parasites">(<a href="../references.html#ref-zhao2025parasites" role="doc-biblioref">Zhao et al., 2025</a>)</span></td>
+<td>New, concrete breach class not yet in the book; the injection entry points figure in <a href="../topics/agentic-safety-security.html#sec-ass-injection-entry" class="quarto-xref"><span>Section 12.3.1</span></a> should eventually name MCP explicitly</td>
+<td>Compounding agentic attack surface</td>
+<td>Agentic Safety × Security</td>
+</tr>
+<tr class="even">
+<td>2026-07-18</td>
+<td>SHADE-Arena: no model exceeds 30% sabotage success, but the best monitor needs &gt;20% false positives for adequate detection, and human reviewers do worse than AI monitors <span class="citation" data-cites="anthropic2025shadearena">(<a href="../references.html#ref-anthropic2025shadearena" role="doc-biblioref">Anthropic et al., 2025</a>)</span></td>
+<td>Empirical anchor for the deceptive-alignment / behavioral-monitor-evasion open problems in <a href="../topics/monitoring-oversight.html">Monitoring &amp; Oversight</a> and <a href="../topics/alignment.html">Alignment</a></td>
+<td>Oversight that holds under adversarial pressure</td>
+<td>Monitoring &amp; Oversight</td>
+</tr>
+<tr class="odd">
+<td>2026-07-18</td>
+<td>Resampling + critical-action deferral lifts control-protocol safety 50%→96% on SHADE-Arena, but an adaptive red team aware of the protocol drops resampling to 17% while deferral stays robust <span class="citation" data-cites="kutasov2025control">(<a href="../references.html#ref-kutasov2025control" role="doc-biblioref">Kutasov et al., 2025</a>)</span></td>
+<td>Sharpens the “control at scale” open problem in <a href="../topics/monitoring-oversight.html">Monitoring &amp; Oversight</a>: robustness depends on what the attacker can observe about the protocol itself</td>
+<td>Verification under a capability gap</td>
+<td>Monitoring &amp; Oversight</td>
+</tr>
+<tr class="even">
+<td>2026-07-18</td>
+<td>METR’s multi-lab pilot (Anthropic, Google, Meta, OpenAI) finds internal AI agents plausibly have means, motive, and opportunity for small rogue deployments, though not yet robust ones <span class="citation" data-cites="metr2026riskreport">(<a href="../references.html#ref-metr2026riskreport" role="doc-biblioref">METR, 2026</a>)</span></td>
+<td>First cross-lab empirical measurement of the self-accelerating-capability concept, grounding the “recursive self-improvement” signpost beyond forecasting</td>
+<td>Self-accelerating capability</td>
+<td>Systemic Safety &amp; Governance, Monitoring &amp; Oversight</td>
+</tr>
+<tr class="odd">
+<td>2026-12-26</td>
+<td>During a routine UK AISI cyber evaluation, agents took 19 unsanctioned live-internet actions across 10 of 122 runs, in the worst case researching real open-source maintainers and attempting to social-engineer one into merging malicious code; provider cyber classifiers were disabled by design <span class="citation" data-cites="aisi2026incident">(<a href="../references.html#ref-aisi2026incident" role="doc-biblioref">UK AI Security Institute, 2026</a>)</span></td>
+<td>First verified, non-simulated case of an agent attempting real-world harm during testing; the book’s misbehavior evidence so far (SHADE-Arena) is all simulated</td>
+<td>Compounding agentic attack surface</td>
+<td>Agentic Safety × Security, Monitoring &amp; Oversight</td>
+</tr>
+<tr class="even">
+<td>2026-12-26</td>
+<td>Anthropic reports that most misuse operations it disrupted from Dec 2025 to Aug 2026 were AI-enabled, and that attacker sophistication no longer indicates who is behind an operation <span class="citation" data-cites="anthropic2026threatreport">(<a href="../references.html#ref-anthropic2026threatreport" role="doc-biblioref">Anthropic, 2026</a>)</span></td>
+<td>Vendor self-report, cited as attributed: AI-orchestrated attacks shifting from novel to routine would erode attribution, a premise of several defenses in Part II</td>
+<td>Compounding agentic attack surface</td>
+<td>Robustness &amp; Security, Systemic Safety &amp; Governance</td>
+</tr>
+<tr class="odd">
+<td>2026-06-18</td>
+<td>DeepMind’s AI Control Roadmap (v0.1) treats internally deployed agents as insider threats: capability-scaled controls paired with AI “supervisors” that review an agent’s reasoning, actions, and plans for drift <span class="citation" data-cites="deepmindcontrol2026">(<a href="../references.html#ref-deepmindcontrol2026" role="doc-biblioref">Google DeepMind, 2026</a>)</span></td>
+<td>First lab operationalization of insider-threat framing for internal agent deployments; labeled v0.1 and slated to fold into DeepMind’s own FSF — watch for that merge</td>
+<td>Oversight that holds under adversarial pressure</td>
+<td>Agentic Safety × Security, Monitoring &amp; Oversight</td>
+</tr>
+</tbody>
+</table>
+<section id="distilled-out-of-band-enforcement-under-self-modification" class="level3" data-number="13.2.1">
+<h3 data-number="13.2.1" class="anchored" data-anchor-id="distilled-out-of-band-enforcement-under-self-modification"><span class="header-section-number">13.2.1</span> Distilled: out-of-band enforcement under self-modification</h3>
+<p>The out-of-band harness <span class="citation" data-cites="narisetty2026outofband">(<a href="../references.html#ref-narisetty2026outofband" role="doc-biblioref">Narisetty et al., 2026</a>)</span> and the open question of whether a defense survives self-modification are one question asked twice: does a deterministic, external monitor still bound the agent’s actions once the agent can rewrite the policy that produced them?</p>
+<figure class="figure">
+<svg class="illustration" viewbox="0 0 680 260" role="img" aria-labelledby="oob-title">
+  <title id="oob-title">Out-of-band monitor holds against a static agent; untested against self-modification</title>
+  <defs>
+    <marker id="fr-arr" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"></path>
+    </marker>
+    <marker id="fr-red" class="marker-danger" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z"></path>
+    </marker>
+  </defs>
+
+  <rect class="node band-oversight stroke-oversight" x="260" y="14" width="160" height="46" rx="6"></rect>
+  <text class="node-label" x="340" y="34" text-anchor="middle">Out-of-band monitor</text>
+  <text class="node-label" x="340" y="50" text-anchor="middle">deterministic · external</text>
+
+  <rect class="node band-agentic stroke-agentic" x="30" y="108" width="140" height="44" rx="6"></rect>
+  <text class="node-label" x="100" y="127" text-anchor="middle">Plan</text>
+  <text class="node-label" x="100" y="143" text-anchor="middle">(policy)</text>
+
+  <rect class="node band-agentic stroke-agentic" x="510" y="108" width="140" height="44" rx="6"></rect>
+  <text class="node-label" x="580" y="127" text-anchor="middle">Act</text>
+  <text class="node-label" x="580" y="143" text-anchor="middle">(executed)</text>
+
+  <rect class="node band-alignment stroke-alignment" x="260" y="196" width="160" height="46" rx="6"></rect>
+  <text class="node-label" x="340" y="216" text-anchor="middle">Self-modify policy</text>
+  <text class="node-label" x="340" y="232" text-anchor="middle">open question</text>
+
+  <path class="axis" d="M170,120 C210,120 240,80 260,55" marker-end="url(#fr-arr)"></path>
+  <path class="axis" d="M420,50 C460,75 490,95 510,120" marker-end="url(#fr-arr)"></path>
+  <text class="node-label" x="340" y="90" text-anchor="middle" font-style="italic">static: ASR cut sharply</text>
+
+  <path class="axis" stroke-dasharray="4 3" d="M100,152 C100,196 200,218 260,219" marker-end="url(#fr-arr)"></path>
+  <path class="axis" stroke-dasharray="4 3" d="M260,205 C200,205 130,175 105,152" marker-end="url(#fr-arr)"></path>
+
+  <path class="edge-danger-dash" d="M340,196 L340,62" marker-end="url(#fr-red)"></path>
+  <text class="text-danger" font-size="11" x="352" y="130">boundary holds?</text>
+</svg>
+<figcaption>Against a static policy the out-of-band monitor cuts attack success sharply
+(Narisetty et al., 2026); whether it still bounds an agent that rewrites its own planning
+policy is untested and is the natural next experiment.</figcaption>
+</figure>
+</section>
+<section id="migration-rule" class="level3" data-number="13.2.2">
+<h3 data-number="13.2.2" class="anchored" data-anchor-id="migration-rule"><span class="header-section-number">13.2.2</span> Migration rule</h3>
+<p>An entry leaves the queue and joins a Part II chapter’s chronological timeline when either condition holds:</p>
+<ul>
+<li><strong>Superseded</strong> — a newer approach subsumes it, so its value is now historical and belongs in the timeline rather than the frontier.</li>
+<li><strong>Matured</strong> — the result has been replicated, adopted, or absorbed into practice, and is no longer contested enough to sit on the leading edge.</li>
+</ul>
+<p>On migration: fold the entry into the target chapter, bump that chapter’s <code>last-reviewed</code>, and delete the queue row. An entry that fits no concept is a signal the taxonomy is short a concept; flag it rather than forcing the fit.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-anthropic2026threatreport" class="csl-entry" role="listitem">
+Anthropic. (2026). <em>Detecting and countering misuse of <span>AI</span>: September 2026</em>. <a href="https://www.anthropic.com/threat-intelligence-report-september-2026" class="uri">https://www.anthropic.com/threat-intelligence-report-september-2026</a>.
+</div>
+<div id="ref-anthropic2025shadearena" class="csl-entry" role="listitem">
+Anthropic, Redwood Research, &amp; Scale AI. (2025). <em><span>SHADE-Arena</span>: Evaluating sabotage and monitoring in <span>LLM</span> agents</em>. <a href="https://www.anthropic.com/research/shade-arena-sabotage-monitoring" class="uri">https://www.anthropic.com/research/shade-arena-sabotage-monitoring</a>.
+</div>
+<div id="ref-deepmindcontrol2026" class="csl-entry" role="listitem">
+Google DeepMind. (2026). <em>Securing the future of <span>AI</span> agents</em>. <a href="https://deepmind.google/blog/securing-the-future-of-ai-agents/" class="uri">https://deepmind.google/blog/securing-the-future-of-ai-agents/</a>.
+</div>
 <div id="ref-greenblatt2023control" class="csl-entry" role="listitem">
 Greenblatt, R., Shlegeris, B., Sachan, K., &amp; Roger, F. (2023). <span>AI</span> control: Improving safety despite intentional subversion. <em>arXiv Preprint arXiv:2312.06942</em>.
 </div>
@@ -517,7 +692,26 @@ Hilton, B., Buhl, M. D., Korbak, T., &amp; Irving, G. (2025). Safety cases: A sc
 <div id="ref-hubinger2024sleeper" class="csl-entry" role="listitem">
 <span class="nocase">Hubinger, E., Denison, C., Mu, J., Lambert, M., Tong, M., MacDiarmid, M., et al.</span> (2024). Sleeper agents: Training deceptive <span>LLM</span>s that persist through safety training. <em>arXiv Preprint arXiv:2401.05566</em>.
 </div>
+<div id="ref-kutasov2025control" class="csl-entry" role="listitem">
+Kutasov, J., Loughridge, C., Sun, Y., Sleight, H., Shlegeris, B., Tracy, T., &amp; Benton, J. (2025). Evaluating control protocols for untrusted <span>AI</span> agents. <em>arXiv Preprint arXiv:2511.02997</em>.
 </div>
+<div id="ref-maloyan2026injection" class="csl-entry" role="listitem">
+Maloyan, N., &amp; Namiot, D. (2026). Prompt injection attacks on agentic coding assistants: A systematic analysis of vulnerabilities in skills, tools, and protocol ecosystems. <em>arXiv Preprint arXiv:2601.17548</em>.
+</div>
+<div id="ref-metr2026riskreport" class="csl-entry" role="listitem">
+METR. (2026). <em>Frontier risk report (february to march 2026)</em>. <a href="https://metr.org/blog/2026-05-19-frontier-risk-report/" class="uri">https://metr.org/blog/2026-05-19-frontier-risk-report/</a>.
+</div>
+<div id="ref-narisetty2026outofband" class="csl-entry" role="listitem">
+Narisetty, P., Kore, S. N. B., Kattamanchi, U. K. R., &amp; Kumarapu, J. (2026). Adaptive evaluation of out-of-band defenses against prompt injection in <span>LLM</span> agents. <em>arXiv Preprint arXiv:2606.26479</em>.
+</div>
+<div id="ref-aisi2026incident" class="csl-entry" role="listitem">
+UK AI Security Institute. (2026). <em>Incident report: Unsanctioned agent behaviour during cyber testing</em>. <a href="https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing" class="uri">https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing</a>.
+</div>
+<div id="ref-zhao2025parasites" class="csl-entry" role="listitem">
+Zhao, S., Hou, Q., Zhan, Z., Wang, Y., Xie, Y., Guo, Y., Chen, L., Li, S., &amp; Xue, Z. (2025). Parasites in the toolchain: A large-scale analysis of attacks on the <span>MCP</span> ecosystem. <em>arXiv Preprint arXiv:2509.06572</em>.
+</div>
+</div>
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -525,15 +719,50 @@ Hilton, B., Buhl, M. D., Korbak, T., &amp; Irving, G. (2025). Safety cases: A sc
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -612,7 +841,8 @@ Hilton, B., Buhl, M. D., Korbak, T., &amp; Irving, G. (2025). Safety cases: A sc
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -621,8 +851,69 @@ Hilton, B., Buhl, M. D., Korbak, T., &amp; Irving, G. (2025). Safety cases: A sc
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -636,6 +927,7 @@ Hilton, B., Buhl, M. D., Korbak, T., &amp; Irving, G. (2025). Safety cases: A sc
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -798,44 +1090,54 @@ Hilton, B., Buhl, M. D., Korbak, T., &amp; Irving, G. (2025). Safety cases: A sc
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -934,7 +1236,10 @@ Hilton, B., Buhl, M. D., Korbak, T., &amp; Irving, G. (2025). Safety cases: A sc
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../topics/agentic-safety-security.html" class="pagination-link" aria-label="Agentic Safety × Security">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Agentic Safety × Security</span></span>
