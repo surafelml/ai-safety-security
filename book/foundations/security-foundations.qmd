@@ -95,7 +95,7 @@ being tenable.
 | **Structural focus** | Model capabilities & control boundaries — predictability, fairness, non-toxicity, staying within operational bounds | Data & architectural hardening — the CIA triad (confidentiality, integrity, availability) of the AI stack |
 | **Active research** | Scalable oversight [@bowman2022measuring; @burns2023weak]; mechanistic interpretability & weight auditing [@olah2020zoom; @lieberum2024gemmascope; @templeton2024monosemanticity] | Adversarial ML — jailbreaks [@zou2023universal], indirect prompt-injection propagation [@chang2026retrieval]; agentic attack benchmarks [@debenedetti2024agentdojo; @zhang2024asb]; data provenance; model inversion & extraction defense |
 | **Industry practice** | Responsible-AI GRC & red teaming — eval suites, toxicity filtering, compliance benchmarking, compute rate-limiting | AI-native DevSecOps (LLMOps) — runtime I/O firewalls, static model-file scanning, sandboxed execution |
-| **Reference standards** | NIST AI RMF [@nist2023airmf]; ISO/IEC 42001 [@iso42001]; EU AI Act [@euaiact2024]; frontier safety frameworks: Anthropic RSP [@anthropicrsp2026], DeepMind FSF [@deepmindfsf2026], OpenAI Preparedness; model/system cards | OWASP Top 10 for LLMs [@owasp2025llm] / for Agentic Applications [@owasp2026agentic]; MITRE ATLAS [@mitreatlas]; Google SAIF [@googlesaif] |
+| **Reference standards** | NIST AI RMF [@nist2023airmf]; ISO/IEC 42001 [@iso42001]; EU AI Act [@euaiact2024]; frontier safety frameworks: Anthropic RSP [@anthropicrsp2026], DeepMind FSF [@deepmindfsf2026], OpenAI Preparedness [@openai2026governance]; model/system cards | OWASP Top 10 for LLMs [@owasp2025llm] / for Agentic Applications [@owasp2026agentic]; MITRE ATLAS [@mitreatlas]; Google SAIF [@googlesaif] |
 
 ### The practitioner-facing parallel
 
@@ -368,7 +368,7 @@ the full **attack surface and defenses** → [Robustness & Security](../topics/r
 how all of this is **measured** → [Evaluation & Benchmarks](../topics/evaluation.qmd); and
 society-scale risk and **governance** → [Systemic Safety & Governance](../topics/systemic-safety.qmd).
 
-The global synthesis in the *International AI Safety Report* [@intlaisafety2025] frames why
+The global synthesis in the *International AI Safety Report* [@intlaisafety2025; @intlaisafety2026] frames why
 this matters at scale: risk spans malicious use, malfunction, and structural systemic
 failure — the same three bands the topic chapters return to. The systemic, catastrophic end
 of that spectrum is mapped in detail by the Center for AI Safety [@hendrycks2023catastrophic].

@@ -46,7 +46,7 @@ produce society-scale harm, and why the fifth pillar cannot be solved with a los
   the capability*, not in a model failure.
 - **Structural / systemic risk** — diffuse effects no single deployment is responsible
   for: labor displacement, erosion of the information ecosystem, concentration of power,
-  automation of high-stakes decisions [@hendrycks2023catastrophic; @intlaisafety2025].
+  automation of high-stakes decisions [@hendrycks2023catastrophic; @intlaisafety2025; @intlaisafety2026].
 - **Malfunction at scale** — a single fault replicated across millions of deployments
   becomes a societal exposure, echoing the system-safety lineage of complex socio-technical
   failure [@leveson1995; @dobbe2022].
@@ -107,7 +107,7 @@ governance, not engineering, is the operative instrument.
 
 The lab-side response: voluntary commitments tying deployment to *capability thresholds*.
 Anthropic's Responsible Scaling Policy (RSP) [@anthropicrsp2026], OpenAI's Preparedness
-Framework, and DeepMind's Frontier Safety Framework (FSF) [@deepmindfsf2026] share a
+Framework [@openai2026governance], and DeepMind's Frontier Safety Framework (FSF) [@deepmindfsf2026] share a
 structure — define dangerous-capability levels (CBRN,
 cyber, autonomy), commit to evaluations that detect when a model crosses one, and gate
 deployment on safeguards matched to that level. The [evaluation](evaluation.qmd) chapter
