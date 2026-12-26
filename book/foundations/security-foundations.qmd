@@ -2,7 +2,7 @@
 title: "Safety & Security: A Two-Track Foundation"
 description: "The structural taxonomy of AI safety vs. security, the agentic attack surface, the defensive modeling architectures, and the patterns that contain stochastic systems."
 created: 2026-05-25
-last-reviewed: 2026-05-26
+last-reviewed: 2026-07-18
 maturity: foundations
 jupyter: python3
 ---
