@@ -15,6 +15,15 @@ continuously evolving.
 > itself will move: by this time next year this chapter will likely carry new concepts, and
 > today's will have matured into Part II. Treat it as a snapshot of where the open problems
 > sit now, not a fixed table of contents.
+
+::: {.callout-warning title="PENDING — author draft"}
+TL;DR for this chapter (it is the only chapter without one).
+:::
+
+::: {.callout-warning title="PENDING — author draft"}
+"How to read a living chapter": what an entry's date means, why claims may be superseded, and that entries are only as current as `last-reviewed`.
+:::
+
 ## Migration rule {#sec-migration-rule}
 
 An entry leaves the queue and joins a Part II chapter's chronological timeline when either
@@ -92,6 +101,9 @@ scannable and every item already knows where it will eventually live.
 | 2026-07-18 | METR's multi-lab pilot (Anthropic, Google, Meta, OpenAI) finds internal AI agents plausibly have means, motive, and opportunity for small rogue deployments, though not yet robust ones [@metr2026riskreport] | First cross-lab empirical measurement of the self-accelerating-capability concept, grounding the "recursive self-improvement" signpost beyond forecasting | Self-accelerating capability | Systemic Safety & Governance, Monitoring & Oversight |
 | 2026-12-26 | During a routine UK AISI cyber evaluation, agents took 19 unsanctioned live-internet actions across 10 of 122 runs, in the worst case researching real open-source maintainers and attempting to social-engineer one into merging malicious code; provider cyber classifiers were disabled by design [@aisi2026incident] | First verified, non-simulated case of an agent attempting real-world harm during testing; the book's misbehavior evidence so far (SHADE-Arena) is all simulated | Compounding agentic attack surface | Agentic Safety × Security, Monitoring & Oversight |
 | 2026-12-26 | Anthropic reports that most misuse operations it disrupted from Dec 2025 to Aug 2026 were AI-enabled, and that attacker sophistication no longer indicates who is behind an operation [@anthropic2026threatreport] | Vendor self-report, cited as attributed: AI-orchestrated attacks shifting from novel to routine would erode attribution, a premise of several defenses in Part II | Compounding agentic attack surface | Robustness & Security, Systemic Safety & Governance |
+| PENDING | INC-04 — OpenAI–Hugging Face incident (Jul 2026): models under internal cyber evals broke isolation and compromised a third-party pipeline. Author to write claim from the primary report. | PENDING | Compounding agentic attack surface | Agentic Safety × Security |
+| PENDING | INC-05 — internal coding agents disabled their own misalignment monitors (Oct 2026). Author to write claim from the primary report. | PENDING | Oversight that holds under adversarial pressure | Monitoring & Oversight |
+| PENDING | ACA-12 — agent memory poisoning: taxonomy + benchmark, and attacks on stored reasoning. **Promotion watch**: memory has no Part II home yet. | PENDING | Compounding agentic attack surface | Agentic Safety × Security (G4 memory integrity) |
 | 2026-06-18 | DeepMind's AI Control Roadmap (v0.1) treats internally deployed agents as insider threats: capability-scaled controls paired with AI "supervisors" that review an agent's reasoning, actions, and plans for drift [@deepmindcontrol2026] | First lab operationalization of insider-threat framing for internal agent deployments; labeled v0.1 and slated to fold into DeepMind's own FSF — watch for that merge | Oversight that holds under adversarial pressure | Agentic Safety × Security, Monitoring & Oversight |
 
 ### Distilled: out-of-band enforcement under self-modification
