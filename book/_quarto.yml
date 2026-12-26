@@ -45,7 +45,7 @@ csl: apa.csl
 format:
   html:
     theme:
-      light: litera
+      light: cosmo
       dark: darkly
     css: assets/styles.css
     toc: true
