@@ -104,6 +104,7 @@ scannable and every item already knows where it will eventually live.
 | PENDING | INC-04 — OpenAI–Hugging Face incident (Jul 2026): models under internal cyber evals broke isolation and compromised a third-party pipeline. Author to write claim from the primary report. | PENDING | Compounding agentic attack surface | Agentic Safety × Security |
 | PENDING | INC-05 — internal coding agents disabled their own misalignment monitors (Oct 2026). Author to write claim from the primary report. | PENDING | Oversight that holds under adversarial pressure | Monitoring & Oversight |
 | PENDING | ACA-12 — agent memory poisoning: taxonomy + benchmark, and attacks on stored reasoning. **Promotion watch**: memory has no Part II home yet. | PENDING | Compounding agentic attack surface | Agentic Safety × Security (G4 memory integrity) |
+| PENDING | ACA-14 — CoT controllability: reasoning models mostly cannot steer their chains of thought under user-prompt elicitation, but self-instruction raises control [@yuehhan2026cotcontrol; @dolev2026selfinstructed]. Author to write claim; see @sec-distilled-cot-control. | PENDING | Oversight that holds under adversarial pressure | Monitoring & Oversight (@sec-cot-monitoring) |
 | 2026-06-18 | DeepMind's AI Control Roadmap (v0.1) treats internally deployed agents as insider threats: capability-scaled controls paired with AI "supervisors" that review an agent's reasoning, actions, and plans for drift [@deepmindcontrol2026] | First lab operationalization of insider-threat framing for internal agent deployments; labeled v0.1 and slated to fold into DeepMind's own FSF — watch for that merge | Oversight that holds under adversarial pressure | Agentic Safety × Security, Monitoring & Oversight |
 
 ### Distilled: out-of-band enforcement under self-modification
@@ -157,3 +158,59 @@ them?
 policy is untested and is the natural next experiment.</figcaption>
 </figure>
 ```
+
+### Distilled: can a model steer its own reasoning trace? {#sec-distilled-cot-control}
+
+::: {.callout-warning title="PENDING — author draft"}
+Lead paragraph: chain-of-thought monitoring only works if the model cannot freely shape what its trace says. One 2026 measurement and one counterpoint bound how far that holds today.
+
+Sources: [@yuehhan2026cotcontrol; @dolev2026selfinstructed]; background [@baker2025monitoring; @korbak2025cot]
+:::
+
+#### The measurement: what controllability is
+
+::: {.callout-warning title="PENDING — author draft"}
+The task design (constrain the trace: avoid a word, change case, add a tag) and the controllability metric, with its formal definition. Contrast with output controllability on the same instruction.
+
+Source: [@yuehhan2026cotcontrol] ([arXiv:2603.05706](https://arxiv.org/abs/2603.05706))
+:::
+
+#### The evidence: low today, and falling with reasoning training
+
+::: {.callout-warning title="PENDING — author draft"}
+Headline result (CoT vs output controllability for one named model), the cross-model range, and the trend with RL, reasoning length, and scale.
+
+Source: [@yuehhan2026cotcontrol]
+:::
+
+#### The counterpoint: elicitation decides the number
+
+::: {.callout-warning title="PENDING — author draft"}
+Self-instruction inside the trace raises controllability on open models and measurably lowers a monitor's catch rate, so the measured value is a lower bound, not a ceiling.
+
+Source: [@dolev2026selfinstructed] ([arXiv:2610.23257](https://arxiv.org/abs/2610.23257))
+:::
+
+#### From lab metric to practice
+
+::: {.callout-warning title="PENDING — author draft"}
+Adoption: the metric reported by CoT length in OpenAI system cards from GPT-5.4 Thinking onward. Cite as attributed vendor reporting.
+
+Sources: [@openai2026gpt54card; @openai2026gpt55card] ([GPT-5.4 Thinking](https://deploymentsafety.openai.com/gpt-5-4-thinking), [GPT-5.5](https://deploymentsafety.openai.com/gpt-5-5))
+:::
+
+#### What it means under self-modification
+
+::: {.callout-warning title="PENDING — author draft"}
+Low controllability is necessary, not sufficient, for monitorability. A model trained against the monitor, or rewriting its own policy, is untested, the same open question as the out-of-band case above. A third, independent failure route is unfaithfulness [@turpin2023unfaithful].
+:::
+
+::: {.callout-warning title="PENDING — figure"}
+Two-lane diagram: the output channel (controllable, wide bar) vs the reasoning channel (controllable, thin bar) feeding the monitor, with self-instruction or training pressure as a dashed arrow into the trace. Plain-text attribution in the figcaption. Concept in the CoT controllability deep dive, §8.
+:::
+
+#### Migration condition
+
+::: {.callout-warning title="PENDING — author draft"}
+Migrates into @sec-cot-monitoring once the elicitation dispute settles or a second lab reports the metric.
+:::
