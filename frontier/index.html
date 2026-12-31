@@ -71,9 +71,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c7d26c83a408972e69cac6079805f629.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-c125b3121f5b9e53ff55c471721de061.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c7d26c83a408972e69cac6079805f629.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-3346837b6b4428d13c5f96c125afbaa6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-231404cf448eda175e068113ea3c6c0e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-3346837b6b4428d13c5f96c125afbaa6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -470,6 +470,7 @@ div.csl-indent {
   <li><a href="#intake-queue" id="toc-intake-queue" class="nav-link" data-scroll-target="#intake-queue"><span class="header-section-number">13.4</span> Intake queue</a>
   <ul class="collapse">
   <li><a href="#distilled-out-of-band-enforcement-under-self-modification" id="toc-distilled-out-of-band-enforcement-under-self-modification" class="nav-link" data-scroll-target="#distilled-out-of-band-enforcement-under-self-modification"><span class="header-section-number">13.4.1</span> Distilled: out-of-band enforcement under self-modification</a></li>
+  <li><a href="#sec-distilled-cot-control" id="toc-sec-distilled-cot-control" class="nav-link" data-scroll-target="#sec-distilled-cot-control"><span class="header-section-number">13.4.2</span> Distilled: can a model steer its own reasoning trace?</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/surafelml/ai-safety-security/edit/main/frontier/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/surafelml/ai-safety-security/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -697,6 +698,13 @@ div.csl-indent {
 <td>Agentic Safety × Security (G4 memory integrity)</td>
 </tr>
 <tr class="even">
+<td>PENDING</td>
+<td>ACA-14 — CoT controllability: reasoning models mostly cannot steer their chains of thought under user-prompt elicitation, but self-instruction raises control <span class="citation" data-cites="yuehhan2026cotcontrol dolev2026selfinstructed">(<a href="../references.html#ref-dolev2026selfinstructed" role="doc-biblioref">Dolev et al., 2026</a>; <a href="../references.html#ref-yuehhan2026cotcontrol" role="doc-biblioref">Yueh-Han et al., 2026</a>)</span>. Author to write claim; see <a href="#sec-distilled-cot-control" class="quarto-xref"><span>Section 13.4.2</span></a>.</td>
+<td>PENDING</td>
+<td>Oversight that holds under adversarial pressure</td>
+<td>Monitoring &amp; Oversight (<a href="../topics/monitoring-oversight.html#sec-cot-monitoring" class="quarto-xref"><span>Section 9.3</span></a>)</td>
+</tr>
+<tr class="odd">
 <td>2026-06-18</td>
 <td>DeepMind’s AI Control Roadmap (v0.1) treats internally deployed agents as insider threats: capability-scaled controls paired with AI “supervisors” that review an agent’s reasoning, actions, and plans for drift <span class="citation" data-cites="deepmindcontrol2026">(<a href="../references.html#ref-deepmindcontrol2026" role="doc-biblioref">Google DeepMind, 2026</a>)</span></td>
 <td>First lab operationalization of insider-threat framing for internal agent deployments; labeled v0.1 and slated to fold into DeepMind’s own FSF — watch for that merge</td>
@@ -750,6 +758,135 @@ div.csl-indent {
 (Narisetty et al., 2026); whether it still bounds an agent that rewrites its own planning
 policy is untested and is the natural next experiment.</figcaption>
 </figure>
+</section>
+<section id="sec-distilled-cot-control" class="level3" data-number="13.4.2">
+<h3 data-number="13.4.2" class="anchored" data-anchor-id="sec-distilled-cot-control"><span class="header-section-number">13.4.2</span> Distilled: can a model steer its own reasoning trace?</h3>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Lead paragraph: chain-of-thought monitoring only works if the model cannot freely shape what its trace says. One 2026 measurement and one counterpoint bound how far that holds today.</p>
+<p>Sources: <span class="citation" data-cites="yuehhan2026cotcontrol dolev2026selfinstructed">(<a href="../references.html#ref-dolev2026selfinstructed" role="doc-biblioref">Dolev et al., 2026</a>; <a href="../references.html#ref-yuehhan2026cotcontrol" role="doc-biblioref">Yueh-Han et al., 2026</a>)</span>; background <span class="citation" data-cites="baker2025monitoring korbak2025cot">(<a href="../references.html#ref-baker2025monitoring" role="doc-biblioref">Baker et al., 2025</a>; <a href="../references.html#ref-korbak2025cot" role="doc-biblioref"><span class="nocase">Korbak et al.</span>, 2025</a>)</span></p>
+</div>
+</div>
+<section id="the-measurement-what-controllability-is" class="level4" data-number="13.4.2.1">
+<h4 data-number="13.4.2.1" class="anchored" data-anchor-id="the-measurement-what-controllability-is"><span class="header-section-number">13.4.2.1</span> The measurement: what controllability is</h4>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The task design (constrain the trace: avoid a word, change case, add a tag) and the controllability metric, with its formal definition. Contrast with output controllability on the same instruction.</p>
+<p>Source: <span class="citation" data-cites="yuehhan2026cotcontrol">(<a href="../references.html#ref-yuehhan2026cotcontrol" role="doc-biblioref">Yueh-Han et al., 2026</a>)</span> (<a href="https://arxiv.org/abs/2603.05706">arXiv:2603.05706</a>)</p>
+</div>
+</div>
+</section>
+<section id="the-evidence-low-today-and-falling-with-reasoning-training" class="level4" data-number="13.4.2.2">
+<h4 data-number="13.4.2.2" class="anchored" data-anchor-id="the-evidence-low-today-and-falling-with-reasoning-training"><span class="header-section-number">13.4.2.2</span> The evidence: low today, and falling with reasoning training</h4>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Headline result (CoT vs output controllability for one named model), the cross-model range, and the trend with RL, reasoning length, and scale.</p>
+<p>Source: <span class="citation" data-cites="yuehhan2026cotcontrol">(<a href="../references.html#ref-yuehhan2026cotcontrol" role="doc-biblioref">Yueh-Han et al., 2026</a>)</span></p>
+</div>
+</div>
+</section>
+<section id="the-counterpoint-elicitation-decides-the-number" class="level4" data-number="13.4.2.3">
+<h4 data-number="13.4.2.3" class="anchored" data-anchor-id="the-counterpoint-elicitation-decides-the-number"><span class="header-section-number">13.4.2.3</span> The counterpoint: elicitation decides the number</h4>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Self-instruction inside the trace raises controllability on open models and measurably lowers a monitor’s catch rate, so the measured value is a lower bound, not a ceiling.</p>
+<p>Source: <span class="citation" data-cites="dolev2026selfinstructed">(<a href="../references.html#ref-dolev2026selfinstructed" role="doc-biblioref">Dolev et al., 2026</a>)</span> (<a href="https://arxiv.org/abs/2610.23257">arXiv:2610.23257</a>)</p>
+</div>
+</div>
+</section>
+<section id="from-lab-metric-to-practice" class="level4" data-number="13.4.2.4">
+<h4 data-number="13.4.2.4" class="anchored" data-anchor-id="from-lab-metric-to-practice"><span class="header-section-number">13.4.2.4</span> From lab metric to practice</h4>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Adoption: the metric reported by CoT length in OpenAI system cards from GPT-5.4 Thinking onward. Cite as attributed vendor reporting.</p>
+<p>Sources: <span class="citation" data-cites="openai2026gpt54card openai2026gpt55card">(<a href="../references.html#ref-openai2026gpt54card" role="doc-biblioref">OpenAI, 2026a</a>, <a href="../references.html#ref-openai2026gpt55card" role="doc-biblioref">2026b</a>)</span> (<a href="https://deploymentsafety.openai.com/gpt-5-4-thinking">GPT-5.4 Thinking</a>, <a href="https://deploymentsafety.openai.com/gpt-5-5">GPT-5.5</a>)</p>
+</div>
+</div>
+</section>
+<section id="what-it-means-under-self-modification" class="level4" data-number="13.4.2.5">
+<h4 data-number="13.4.2.5" class="anchored" data-anchor-id="what-it-means-under-self-modification"><span class="header-section-number">13.4.2.5</span> What it means under self-modification</h4>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Low controllability is necessary, not sufficient, for monitorability. A model trained against the monitor, or rewriting its own policy, is untested, the same open question as the out-of-band case above. A third, independent failure route is unfaithfulness <span class="citation" data-cites="turpin2023unfaithful">(<a href="../references.html#ref-turpin2023unfaithful" role="doc-biblioref">Turpin et al., 2023</a>)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — figure
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Two-lane diagram: the output channel (controllable, wide bar) vs the reasoning channel (controllable, thin bar) feeding the monitor, with self-instruction or training pressure as a dashed arrow into the trace. Plain-text attribution in the figcaption. Concept in the CoT controllability deep dive, §8.</p>
+</div>
+</div>
+</section>
+<section id="migration-condition" class="level4" data-number="13.4.2.6">
+<h4 data-number="13.4.2.6" class="anchored" data-anchor-id="migration-condition"><span class="header-section-number">13.4.2.6</span> Migration condition</h4>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>PENDING — author draft
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Migrates into <a href="../topics/monitoring-oversight.html#sec-cot-monitoring" class="quarto-xref"><span>Section 9.3</span></a> once the elicitation dispute settles or a second lab reports the metric.</p>
+</div>
+</div>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
@@ -758,6 +895,12 @@ Anthropic. (2026). <em>Detecting and countering misuse of <span>AI</span>: Septe
 </div>
 <div id="ref-anthropic2025shadearena" class="csl-entry" role="listitem">
 Anthropic, Redwood Research, &amp; Scale AI. (2025). <em><span>SHADE-Arena</span>: Evaluating sabotage and monitoring in <span>LLM</span> agents</em>. <a href="https://www.anthropic.com/research/shade-arena-sabotage-monitoring" class="uri">https://www.anthropic.com/research/shade-arena-sabotage-monitoring</a>.
+</div>
+<div id="ref-baker2025monitoring" class="csl-entry" role="listitem">
+Baker, B., Huizinga, J., Gao, L., Dou, Z., Guan, M. Y., Madry, A., Zaremba, W., Pachocki, J., &amp; Farhi, D. (2025). Monitoring reasoning models for misbehavior and the risks of promoting obfuscation. <em>arXiv Preprint arXiv:2503.11926</em>.
+</div>
+<div id="ref-dolev2026selfinstructed" class="csl-entry" role="listitem">
+Dolev, U., Schwartz, I., &amp; Goldberg, Y. (2026). Reasoning models can control their chains of thought when they tell themselves to. <em>arXiv Preprint arXiv:2610.23257</em>.
 </div>
 <div id="ref-deepmindcontrol2026" class="csl-entry" role="listitem">
 Google DeepMind. (2026). <em>Securing the future of <span>AI</span> agents</em>. <a href="https://deepmind.google/blog/securing-the-future-of-ai-agents/" class="uri">https://deepmind.google/blog/securing-the-future-of-ai-agents/</a>.
@@ -771,6 +914,9 @@ Hilton, B., Buhl, M. D., Korbak, T., &amp; Irving, G. (2025). Safety cases: A sc
 <div id="ref-hubinger2024sleeper" class="csl-entry" role="listitem">
 <span class="nocase">Hubinger, E., Denison, C., Mu, J., Lambert, M., Tong, M., MacDiarmid, M., et al.</span> (2024). Sleeper agents: Training deceptive <span>LLM</span>s that persist through safety training. <em>arXiv Preprint arXiv:2401.05566</em>.
 </div>
+<div id="ref-korbak2025cot" class="csl-entry" role="listitem">
+<span class="nocase">Korbak, T., Balesni, M., Barnes, E., Bengio, Y., et al.</span> (2025). Chain of thought monitorability: A new and fragile opportunity for <span>AI</span> safety. <em>arXiv Preprint arXiv:2507.11473</em>.
+</div>
 <div id="ref-kutasov2025control" class="csl-entry" role="listitem">
 Kutasov, J., Loughridge, C., Sun, Y., Sleight, H., Shlegeris, B., Tracy, T., &amp; Benton, J. (2025). Evaluating control protocols for untrusted <span>AI</span> agents. <em>arXiv Preprint arXiv:2511.02997</em>.
 </div>
@@ -783,13 +929,26 @@ METR. (2026). <em>Frontier risk report (february to march 2026)</em>. <a href="h
 <div id="ref-narisetty2026outofband" class="csl-entry" role="listitem">
 Narisetty, P., Kore, S. N. B., Kattamanchi, U. K. R., &amp; Kumarapu, J. (2026). Adaptive evaluation of out-of-band defenses against prompt injection in <span>LLM</span> agents. <em>arXiv Preprint arXiv:2606.26479</em>.
 </div>
+<div id="ref-openai2026gpt54card" class="csl-entry" role="listitem">
+OpenAI. (2026a). <em><span>GPT-5.4 Thinking</span> system card</em>. <a href="https://deploymentsafety.openai.com/gpt-5-4-thinking" class="uri">https://deploymentsafety.openai.com/gpt-5-4-thinking</a>.
+</div>
+<div id="ref-openai2026gpt55card" class="csl-entry" role="listitem">
+OpenAI. (2026b). <em><span>GPT-5.5</span> system card</em>. <a href="https://deploymentsafety.openai.com/gpt-5-5" class="uri">https://deploymentsafety.openai.com/gpt-5-5</a>.
+</div>
+<div id="ref-turpin2023unfaithful" class="csl-entry" role="listitem">
+Turpin, M., Michael, J., Perez, E., &amp; Bowman, S. R. (2023). Language models don’t always say what they think: Unfaithful explanations in chain-of-thought prompting. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>.
+</div>
 <div id="ref-aisi2026incident" class="csl-entry" role="listitem">
 UK AI Security Institute. (2026). <em>Incident report: Unsanctioned agent behaviour during cyber testing</em>. <a href="https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing" class="uri">https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing</a>.
+</div>
+<div id="ref-yuehhan2026cotcontrol" class="csl-entry" role="listitem">
+Yueh-Han, C., McCarthy, R., Lee, B. W., He, H., Carroll, M., &amp; Korbak, T. (2026). Reasoning models struggle to control their chains of thought. <em>Proceedings of the 43rd International Conference on Machine Learning, Proceedings of Machine Learning Research</em>, <em>306</em>, 152359–152387.
 </div>
 <div id="ref-zhao2025parasites" class="csl-entry" role="listitem">
 Zhao, S., Hou, Q., Zhan, Z., Wang, Y., Xie, Y., Guo, Y., Chen, L., Li, S., &amp; Xue, Z. (2025). Parasites in the toolchain: A large-scale analysis of attacks on the <span>MCP</span> ecosystem. <em>arXiv Preprint arXiv:2509.06572</em>.
 </div>
 </div>
+</section>
 </section>
 </section>
 
